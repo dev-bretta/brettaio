@@ -549,6 +549,9 @@ for (const file of discoveryFiles) {
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
+    setHeaders(response, file) {
+      if (/\.(xml|json)$/.test(file)) response.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+    },
     index: false,
     redirect: false,
   }),

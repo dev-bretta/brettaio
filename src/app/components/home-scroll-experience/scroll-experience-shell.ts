@@ -12,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { SERVICE_PAGE } from '../../site/service-context';
 import { RouterLink } from '@angular/router';
 
 import { AnalyticsService } from '../../core/analytics/analytics.service';
@@ -206,12 +207,21 @@ const DEFAULT_FRAGMENT_SHADER = `
                   }
 
                   <div class="space-y-1 sm:space-y-2">
+                    @if (page && frameIndex === 0) {
+                      <h1 class="max-w-5xl break-words text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+                        @for (line of frame.titleLines; track $index) {
+                          <span class="block">{{ line }} </span>
+                        }
+                        <span class="sr-only">in {{ page.location }}</span>
+                      </h1>
+                    } @else {
                     @for (line of frame.titleLines; track $index) {
                       <h2
-                        class="max-w-5xl text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+                        class="max-w-5xl break-words text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
                       >
                         {{ line }}
                       </h2>
+                    }
                     }
                   </div>
 
@@ -279,6 +289,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   @ViewChild('shaderCanvas', { static: true })
   private readonly canvasRef?: ElementRef<HTMLCanvasElement>;
 
+  protected readonly page = inject(SERVICE_PAGE, { optional: true });
   readonly config = input.required<ScrollExperienceConfig>();
 
   protected readonly scrollProgress = signal(0);
@@ -293,7 +304,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   }));
 
   protected readonly continueAction = computed<ScrollExperienceAction>(() => ({
-    label: this.config().secondaryCtaLabel,
+    label: this.page ? 'Ask about this service' : this.config().secondaryCtaLabel,
     href: this.config().secondaryCtaHref,
     variant: 'outline',
   }));
@@ -307,7 +318,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   });
 
   protected readonly frames = computed<ScrollExperienceFrame[]>(() => {
-    const frames = this.config().frames;
+    const frames = this.page?.frames ?? this.config().frames;
     const actions = this.inlineActions();
 
     return frames.map((frame, index) => {
@@ -490,12 +501,12 @@ export class ScrollExperienceShell implements AfterViewInit {
   }
 
   private buildDesktopMailtoHref(): string {
-    const subject = encodeURIComponent('Conversation — bretta.io');
+    const subject = encodeURIComponent(this.page?.name ?? 'Conversation — bretta.io');
     const body = encodeURIComponent(
       [
         'Hi Brett,',
         '',
-        "I'm reaching out about connection, belonging, systems, or the work you are building.",
+        this.page?.url ?? "I'm reaching out about connection, belonging, systems, or the work you are building.",
         '',
         'Name:',
         'Context:',

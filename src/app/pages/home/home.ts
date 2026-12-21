@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { SERVICE_PAGE, applyServiceHead } from '../../site/service-context';
+import { Component, inject } from '@angular/core';
 
 import { HomeScrollExperienceHost } from '../../components/home-scroll-experience/home-scroll-experience-host';
 import { LeadForm } from '../../components/lead-form/lead-form';
@@ -6,6 +8,10 @@ import { LeadForm } from '../../components/lead-form/lead-form';
 @Component({
   selector: 'bretta-home',
   imports: [HomeScrollExperienceHost, LeadForm],
+  providers: [{
+    provide: SERVICE_PAGE,
+    useFactory: () => inject(ActivatedRoute).snapshot.data['servicePage'] ?? null,
+  }],
   template: `
     <main class="bg-black text-white">
       <bretta-home-scroll-experience-host />
@@ -58,4 +64,9 @@ import { LeadForm } from '../../components/lead-form/lead-form';
   `,
   styles: [],
 })
-export class Home {}
+export class Home {
+  constructor() {
+    const page = inject(SERVICE_PAGE, { optional: true });
+    if (page) applyServiceHead(page);
+  }
+}

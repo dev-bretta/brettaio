@@ -1,0 +1,22 @@
+{
+  "Web Development": "Do you need separate pages for {a} and {b}? If the offer and price are the same, I’d start with one page and spend the difference on the enquiry form.",
+  "Web Design": "On the first screen, tell {city} customers what they can book. If availability differs in {a} or {b}, show that before they tap the contact button.",
+  "Website Redesign": "Check which existing pages bring in {city} enquiries. Keep links for {a} and {b} working where you already serve those areas.",
+  "SEO": "Check how you appear for a search in {city}. If you also serve {a} or {b}, identify what a customer there needs to know before you add another page.",
+  "Digital Marketing": "Start with a {city} campaign. If {a} and {b} are also in range, compare the cost of a qualified enquiry in each area before dividing your budget.",
+  "Landing Page Design": "Would someone in {a} or {b} qualify for the same offer as a customer in {city}? Put the answer beside the action button.",
+  "Lead Generation": "If a {city} campaign draws interest from {a} or {b}, decide whether to accept, refer or decline those requests before they reach your team.",
+  "Website Audit": "Try finding your {city} service from the homepage. If you also cover {a} or {b}, check whether visitors can confirm that without calling.",
+  "Web Application Development": "If your {city} team also serves {a} and {b}, test whether a request goes to the right person when the customer changes their address.",
+  "Business Intelligence": "If a sale is booked in {city} and delivered in {a} or {b}, which area gets the revenue? Agree on a rule before comparing totals.",
+  "UX Design": "Ask someone in {city} to choose a location. If {a} and {b} are options, check whether the selection survives a return to the previous screen.",
+  "Website Maintenance": "When your {city} hours change, check the contact page and booking tool together. If {a} or {b} have different schedules, keep those separate.",
+  "Website Performance": "Use the page your {city} customers actually visit. If {a} and {b} have separate pages, compare their largest images and scripts with the same test settings.",
+  "Email Marketing": "If a message is specific to {city}, check whether subscribers in {a} and {b} should receive it. Let people update their preferences.",
+  "Marketing Analytics": "A visit from {a} or {b} may become a sale in {city}. Keep campaign targeting and confirmed customer location in separate fields.",
+  "Conversion Tracking": "Keep the {city} landing page attached to each enquiry. A request for work in {a} or {b} should retain its actual destination too.",
+  "Workflow Automation": "Test a {city} record and one from {a} or {b}. If the handoff rules differ, make that decision explicit and flag unknown locations for review.",
+  "Dashboard Development": "Compare {city} with {a} and {b} only where you have records. A missing area needs a no-data label so it cannot be mistaken for zero sales.",
+  "Data Integration": "Check whether both systems use the same codes for {city}, {a} and {b}. Agree on a mapping before unmatched records reach your reports.",
+  "Website Hosting": "After a hosting change, test the {city} contact path. If you route enquiries from {a} or {b} differently, check each destination separately."
+}

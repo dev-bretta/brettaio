@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
+import { SERVICE_PAGE } from '../../site/service-context';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -36,21 +37,26 @@ type ContactResponse = {
           </p>
 
           <h2 class="mt-6 text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
-            What are you trying to teach, fix, build, or understand?
+            {{ page ? page.name : 'What are you trying to teach, fix, build, or understand?' }}
           </h2>
 
           <p class="mt-7 max-w-3xl text-lg leading-8 text-white/68">
+            @if (page) {
+              I’ll reply by email. Please leave out passwords and private customer details.
+            } @else {
             Use this form if you are trying to make something clearer for people:
             a coaching idea, leadership problem, parent education resource,
             team system, service offer, workflow, website, digital product, or
             something hard to explain that needs structure.
+            }
           </p>
         </div>
 
-        <div class="grid gap-0 overflow-hidden border border-white/12 bg-black/20 lg:grid-cols-[0.78fr_1.22fr]">
+        <div [class]="page ? 'mx-auto max-w-3xl overflow-hidden rounded-3xl' : 'grid gap-0 overflow-hidden rounded-3xl border border-white/12 bg-black/20 lg:grid-cols-[0.78fr_1.22fr]'">
+          @if (!page) {
           <aside class="border-b border-white/12 bg-[#07111F] p-6 sm:p-8 lg:border-b-0 lg:border-r lg:border-white/12">
             <p class="text-sm font-semibold text-white">
-              I am useful when you need to:
+              {{ page ? 'How we can work together' : 'I am useful when you need to:' }}
             </p>
 
             <div class="mt-7 space-y-6">
@@ -95,16 +101,17 @@ type ContactResponse = {
             </div>
           </aside>
 
+          }
           <form
             id="belonging-systems-form"
-            name="belonging-systems-conversation"
+            [attr.name]="formName"
             (submit)="onSubmit($event)"
             class="bg-[#FCF5EF] p-5 text-[#07111F] sm:p-7 lg:p-9"
           >
             <input
               type="hidden"
               name="formName"
-              value="belonging-systems-conversation"
+              [value]="formName"
             />
 
             <p class="hidden">
@@ -114,6 +121,7 @@ type ContactResponse = {
               </label>
             </p>
 
+            @if (!page) {
             <div class="flex flex-col gap-3 border-b border-[#07111F]/12 pb-7 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.28em] text-[#0077FF]">
@@ -129,6 +137,7 @@ type ContactResponse = {
               </p>
             </div>
 
+            }
             <div class="mt-8 grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-[#07111F]/15 sm:grid-cols-2">
               <div class="border-b border-[#07111F]/12 bg-white px-5 py-4 sm:border-r">
                 <label for="name" class="block text-sm font-semibold">
@@ -160,6 +169,7 @@ type ContactResponse = {
                 />
               </div>
 
+              @if (!page) {
               <div class="border-b border-[#07111F]/12 bg-white px-5 py-4 sm:border-r">
                 <label for="phone" class="block text-sm font-semibold">
                   Phone
@@ -267,16 +277,17 @@ type ContactResponse = {
                 />
               </div>
 
+              }
               <div class="border-t border-[#07111F]/12 bg-white px-5 py-4 sm:col-span-2">
                 <label for="message" class="block text-sm font-semibold">
-                  Tell me what you are trying to teach, fix, build, or understand.
+                  {{ page ? page.brief : 'Tell me what you are trying to teach, fix, build, or understand.' }}
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  rows="8"
+                  [rows]="page ? 3 : 8"
                   required
-                  placeholder="What is happening now? Who is it for? What do people need to understand, feel, do, or use differently? What would a better version make possible?"
+                  [placeholder]="page ? 'A sentence or two is enough.' : 'What is happening now? Who is it for? What do people need to understand, feel, do, or use differently? What would a better version make possible?'"
                   class="mt-2 block w-full resize-y border-0 bg-transparent px-0 py-2.5 text-base leading-7 text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
                 ></textarea>
               </div>
@@ -318,6 +329,8 @@ type ContactResponse = {
   styles: [],
 })
 export class LeadForm {
+  protected readonly page = inject(SERVICE_PAGE, { optional: true });
+  protected readonly formName = this.page ? this.page.keyword : 'belonging-systems-conversation';
   private readonly analytics = inject(AnalyticsService);
   private readonly http = inject(HttpClient);
   private readonly platformId = inject(PLATFORM_ID);
@@ -343,16 +356,26 @@ export class LeadForm {
 
     if (!form.reportValidity()) {
       this.analytics.trackEvent('contact_form_validation_error', {
-        form_name: 'belonging-systems-conversation',
+        form_name: this.formName,
       });
       return;
     }
 
     const formData = new FormData(form);
+    if (this.page) {
+      for (const key of ['keyword', 'service', 'adjective', 'city', 'province', 'location', 'region', 'slug', 'url'] as const) {
+        formData.set(key, this.page[key]);
+      }
+      const query = new URLSearchParams(window.location.search);
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+        const value = query.get(key);
+        if (value) formData.set(key, value.slice(0, 150));
+      }
+    }
     const payload = Object.fromEntries(formData.entries());
 
     this.analytics.trackEvent('contact_form_submit_attempt', {
-      form_name: 'belonging-systems-conversation',
+      form_name: this.formName,
     });
 
     this.isSubmitting.set(true);
@@ -365,13 +388,13 @@ export class LeadForm {
           if (!response.ok) {
             this.submitError.set('Something went wrong. Please try again.');
             this.analytics.trackEvent('contact_form_submit_error', {
-              form_name: 'belonging-systems-conversation',
+              form_name: this.formName,
               error_type: response.error || 'unknown',
             });
             return;
           }
 
-          this.analytics.trackLeadGenerated('belonging-systems-conversation');
+          this.analytics.trackLeadGenerated(this.formName);
           void this.router.navigateByUrl('/thank-you');
         },
         error: () => {
@@ -379,7 +402,7 @@ export class LeadForm {
             'The message could not be sent right now. Please try again shortly.',
           );
           this.analytics.trackEvent('contact_form_submit_error', {
-            form_name: 'belonging-systems-conversation',
+            form_name: this.formName,
             error_type: 'request_failed',
           });
         },

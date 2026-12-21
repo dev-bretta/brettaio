@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
->
-  <!-- Add future restaurant landing pages as separate canonical URLs. -->
-  <url>
-    <loc>https://bretta.io/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://bretta.io/sitemaps/main.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/web-development.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/web-design.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/website-redesign.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/seo.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/digital-marketing.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/landing-page-design.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/lead-generation.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/website-audit.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/web-application-development.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/business-intelligence.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/ux-design.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/website-maintenance.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/website-performance.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/email-marketing.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/marketing-analytics.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/conversion-tracking.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/workflow-automation.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/dashboard-development.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/data-integration.xml</loc></sitemap>
+  <sitemap><loc>https://bretta.io/sitemaps/website-hosting.xml</loc></sitemap>
+</sitemapindex>

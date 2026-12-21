@@ -1,0 +1,652 @@
+[
+  {
+    "service": "Web Development",
+    "adjective": "Affordable",
+    "summary": "A site that explains your services and brings in enquiries, within a budget you set.",
+    "decision": [
+      "What do you need now?",
+      "What can wait?"
+    ],
+    "explanation": "Keep your domain, photos and any pages that already bring in work. I’ll price the enquiry path first and list extras separately.",
+    "check": "Compare the first year",
+    "verification": "Line up design, hosting, maintenance and renewal costs. A small launch should still leave you in control of the domain and your content.",
+    "question": "What does the first version of your website need to do?"
+  },
+  {
+    "service": "Web Development",
+    "adjective": "Custom",
+    "summary": "A website that follows your business rules from the first click to the staff handoff.",
+    "decision": [
+      "What can’t your site",
+      "do today?"
+    ],
+    "explanation": "Show me the task your team still handles by email. I’ll map the inputs, the rules and the result before choosing how to build it.",
+    "check": "Test a real request",
+    "verification": "Check one complete submission from the customer’s phone to the staff member who acts on it, including missing details.",
+    "question": "What should a visitor be able to do on your site?"
+  },
+  {
+    "service": "Web Development",
+    "adjective": "Small Business",
+    "summary": "A practical website you can keep current between busy weeks.",
+    "decision": [
+      "Make the phone ring",
+      "for the right work."
+    ],
+    "explanation": "Give each service a clear description, a useful example and one way to contact you. Set expectations before you answer the phone.",
+    "check": "Keep updates simple",
+    "verification": "I’ll show you how to change opening hours, add a service and replace a photo without commissioning another rebuild.",
+    "question": "Which service would you like more enquiries about?"
+  },
+  {
+    "service": "Web Design",
+    "adjective": "Professional",
+    "summary": "A clear first impression that helps prospective customers decide whether to contact you.",
+    "decision": [
+      "What earns trust",
+      "on the first screen?"
+    ],
+    "explanation": "Lead with the work you do, a recognisable example and an easy way to ask a question. Put credentials beside the promise they support.",
+    "check": "Try a five-second test",
+    "verification": "Show the draft to someone new. Ask what you sell, who it helps and how to reach you. Rework whatever they miss.",
+    "question": "What should a new visitor understand immediately?"
+  },
+  {
+    "service": "Web Design",
+    "adjective": "Mobile-First",
+    "summary": "A phone-friendly site designed around calls, bookings and short enquiries.",
+    "decision": [
+      "Can a customer",
+      "reach you one-handed?"
+    ],
+    "explanation": "I lay out the smallest screen first, keeping the offer, tap targets and contact details easy to reach with the keyboard open.",
+    "check": "Test on a phone",
+    "verification": "Try the menu, call link and enquiry form on a narrow screen over a slow connection. Check that a validation error never hides the next step.",
+    "question": "Which mobile task frustrates your customers?"
+  },
+  {
+    "service": "Web Design",
+    "adjective": "Service Business",
+    "summary": "A service website that helps customers choose the right work to request.",
+    "decision": [
+      "Give each service",
+      "a clear starting point."
+    ],
+    "explanation": "I group related jobs by the questions customers actually ask. Each page explains what’s included, who it suits and what to send for a quote.",
+    "check": "Filter poor fits early",
+    "verification": "State service limits and the details needed for an estimate. Review whether the next ten requests contain enough information to respond.",
+    "question": "Which jobs would you like to attract or screen out?"
+  },
+  {
+    "service": "Website Redesign",
+    "adjective": "SEO-Friendly",
+    "summary": "A website rebuild with a migration plan for your existing search traffic.",
+    "decision": [
+      "Which pages already",
+      "bring you customers?"
+    ],
+    "explanation": "Before changing URLs, I inventory search traffic, incoming links and enquiry pages. Every useful old address gets a destination.",
+    "check": "Rehearse the move",
+    "verification": "Test redirects, canonical links and forms on staging. After launch, compare search clicks and leads with the original baseline.",
+    "question": "Which site are you replacing and which pages matter most?"
+  },
+  {
+    "service": "Website Redesign",
+    "adjective": "Conversion-Focused",
+    "summary": "A redesign centred on one measurable action, from booking a call to requesting a quote.",
+    "decision": [
+      "Where do visitors",
+      "give up?"
+    ],
+    "explanation": "I trace the path from your busiest landing page to a completed enquiry. The first redesign targets the step with the clearest evidence of friction.",
+    "check": "Compare like for like",
+    "verification": "Keep the traffic source and offer consistent. Compare qualified enquiries per visit before and after the change.",
+    "question": "Which action should more visitors complete?"
+  },
+  {
+    "service": "Website Redesign",
+    "adjective": "Small Business",
+    "summary": "A cleaner site that keeps useful content and removes the parts customers struggle with.",
+    "decision": [
+      "What still deserves",
+      "a place on your site?"
+    ],
+    "explanation": "We sort the old pages into keep, rewrite and retire. Your strongest work stays visible while outdated offers and confusing navigation go.",
+    "check": "Check every contact",
+    "verification": "I test the phone links, quote forms and inbox delivery before switching over, then provide a short list of routine updates.",
+    "question": "What is out of date on your existing site?"
+  },
+  {
+    "service": "SEO",
+    "adjective": "Local",
+    "summary": "Local search work grounded in the areas you actually serve.",
+    "decision": [
+      "Can nearby customers",
+      "tell you serve them?"
+    ],
+    "explanation": "I compare your business profile, service pages and contact details. We correct mismatches and show coverage with real service information.",
+    "check": "Measure local intent",
+    "verification": "Separate branded searches from service searches. Review calls and qualified enquiries alongside impressions for each area.",
+    "question": "What service and area should people find you for?"
+  },
+  {
+    "service": "SEO",
+    "adjective": "Technical",
+    "summary": "A technical review of the obstacles between your pages and search results.",
+    "decision": [
+      "Can search engines",
+      "read the right page?"
+    ],
+    "explanation": "I inspect status codes, rendered HTML, internal links and canonical tags. You get examples of affected URLs grouped by the fix they need.",
+    "check": "Verify each repair",
+    "verification": "Repeat the crawl after deployment and inspect representative URLs in Search Console for the selected canonical and indexing status.",
+    "question": "Which site or indexing issue should I investigate?"
+  },
+  {
+    "service": "SEO",
+    "adjective": "Small Business",
+    "summary": "A focused search plan for a small team with limited time.",
+    "decision": [
+      "Which searches",
+      "could lead to a sale?"
+    ],
+    "explanation": "We start with the services that pay for your time. I match buyer questions to the strongest existing pages and identify useful gaps.",
+    "check": "Work in priority order",
+    "verification": "Improve one page, measure search clicks and ask whether the enquiries fit. Use those answers to decide where to invest next.",
+    "question": "Which service is most valuable to your business?"
+  },
+  {
+    "service": "Digital Marketing",
+    "adjective": "Local",
+    "summary": "A local campaign plan tied to the work you actually win.",
+    "decision": [
+      "Which channel",
+      "brings good enquiries?"
+    ],
+    "explanation": "Connect each campaign to a relevant page and a clear offer. Keep the original source when an enquiry turns into a sales conversation.",
+    "check": "Follow the outcome",
+    "verification": "Compare spend with qualified leads, quoted work and sales. Flag channels with plenty of clicks and little customer interest.",
+    "question": "Which local offer are you promoting?"
+  },
+  {
+    "service": "Digital Marketing",
+    "adjective": "Small Business",
+    "summary": "A manageable marketing test with a budget and a clear decision at the end.",
+    "decision": [
+      "Where should the next",
+      "dollar go?"
+    ],
+    "explanation": "I review your current channels, sales cycle and available capacity. Pick one audience and one offer for a manageable test.",
+    "check": "Set a stopping rule",
+    "verification": "Agree on a spend limit and an acceptable cost per qualified lead before launch. Review the results before adding another channel.",
+    "question": "What are you spending time or money on today?"
+  },
+  {
+    "service": "Digital Marketing",
+    "adjective": "Data-Driven",
+    "summary": "Consistent campaign reporting from first visit to recorded revenue.",
+    "decision": [
+      "Which numbers",
+      "can you trust?"
+    ],
+    "explanation": "I compare campaign totals with actual enquiries. Duplicate conversions, missing tags and inconsistent source names get resolved before budget decisions.",
+    "check": "Reconcile the funnel",
+    "verification": "Match a sample of campaign clicks to leads and closed work. Keep unknown sources visible instead of guessing where they came from.",
+    "question": "Which marketing reports disagree?"
+  },
+  {
+    "service": "Landing Page Design",
+    "adjective": "Lead Generation",
+    "summary": "A focused enquiry page for one offer and one audience.",
+    "decision": [
+      "One offer.",
+      "One next step."
+    ],
+    "explanation": "I match the headline to the promise that brought someone here. A short form asks only for information you will use in the first reply.",
+    "check": "Watch form completion",
+    "verification": "Compare page views, form starts, completed requests and qualified leads. A shorter form earns its place when useful enquiries increase.",
+    "question": "What should someone request on this page?"
+  },
+  {
+    "service": "Landing Page Design",
+    "adjective": "Campaign",
+    "summary": "A campaign destination that keeps the promise made in your ad.",
+    "decision": [
+      "Does the page match",
+      "the ad they clicked?"
+    ],
+    "explanation": "Carry the offer, key terms and eligibility details from the campaign into the landing page. Make the action unmistakable on mobile.",
+    "check": "Keep the source",
+    "verification": "Preserve campaign tags through the form and test every ad destination so you can compare results by message.",
+    "question": "Which campaign needs a dedicated page?"
+  },
+  {
+    "service": "Landing Page Design",
+    "adjective": "Service Area",
+    "summary": "Location pages that answer real coverage and booking questions.",
+    "decision": [
+      "Where can customers",
+      "book your service?"
+    ],
+    "explanation": "Show availability, travel limits and the information needed to confirm coverage. Only include local examples you can substantiate.",
+    "check": "Check the boundary",
+    "verification": "Test a request inside your area and one just outside it. Both customers should understand what happens next.",
+    "question": "How do you decide whether an address is in range?"
+  },
+  {
+    "service": "Lead Generation",
+    "adjective": "Local",
+    "summary": "A local enquiry system designed around the customers you can serve.",
+    "decision": [
+      "Which enquiries",
+      "are worth a call?"
+    ],
+    "explanation": "Define a good lead by service, timing and location. I connect that definition to your page and route requests to the right inbox.",
+    "check": "Count accepted leads",
+    "verification": "Review the first replies and record why leads qualify or fall outside your service. Adjust the page using those reasons.",
+    "question": "What makes an enquiry a good fit?"
+  },
+  {
+    "service": "Lead Generation",
+    "adjective": "B2B",
+    "summary": "A business enquiry process that connects marketing to sales meetings.",
+    "decision": [
+      "Give buyers a reason",
+      "to start a conversation."
+    ],
+    "explanation": "I turn one business problem into a useful offer, such as a scoping call. Explain who should attend and what they will take away.",
+    "check": "Track sales progress",
+    "verification": "Separate initial interest from booked meetings, proposals and signed work. Keep the original campaign attached through the sales cycle.",
+    "question": "Which decision-maker are you trying to reach?"
+  },
+  {
+    "service": "Lead Generation",
+    "adjective": "Inbound",
+    "summary": "A path from helpful search content to a relevant sales conversation.",
+    "decision": [
+      "Answer the question",
+      "before asking for details."
+    ],
+    "explanation": "Identify the questions people ask before buying. I turn the best ones into practical pages with an invitation to discuss the next step.",
+    "check": "Find useful content",
+    "verification": "Compare which articles lead to service visits and qualified conversations. Update the answers that leave buyers uncertain.",
+    "question": "What do prospects ask before they buy?"
+  },
+  {
+    "service": "Website Audit",
+    "adjective": "Technical",
+    "summary": "A prioritised list of technical faults with steps to verify the fixes.",
+    "decision": [
+      "What is failing",
+      "behind the page?"
+    ],
+    "explanation": "I check broken links, response codes, mobile rendering and form errors. Each issue includes the affected page and a way to reproduce it.",
+    "check": "Prioritise by impact",
+    "verification": "Fix anything that blocks an enquiry first. Retest the original failure and keep the result with the issue list.",
+    "question": "Which URL and error should I check first?"
+  },
+  {
+    "service": "Website Audit",
+    "adjective": "SEO",
+    "summary": "A search visibility audit with page-level evidence and next steps.",
+    "decision": [
+      "What is missing",
+      "from search results?"
+    ],
+    "explanation": "I compare sitemap URLs with crawlable pages, page titles and actual search queries. Look for duplicate targets and missing service coverage.",
+    "check": "Inspect a sample",
+    "verification": "Check the page Google selected against the one you intended. Document redirects, noindex tags and competing pages before changing copy.",
+    "question": "Which pages should be appearing in search?"
+  },
+  {
+    "service": "Website Audit",
+    "adjective": "Conversion",
+    "summary": "A customer journey review focused on lost enquiries and abandoned forms.",
+    "decision": [
+      "Try your website",
+      "as a new customer."
+    ],
+    "explanation": "I follow a real buying task on mobile and desktop, recording confusing choices, hidden costs and points where a visitor can get stuck.",
+    "check": "Fix the first obstacle",
+    "verification": "Choose one change with a measurable outcome. Retest the journey and compare completion rates against the original path.",
+    "question": "Which journey should I test on your site?"
+  },
+  {
+    "service": "Web Application Development",
+    "adjective": "Custom",
+    "summary": "A purpose-built application shaped around one recurring business process.",
+    "decision": [
+      "Where does the work",
+      "leave your software?"
+    ],
+    "explanation": "Map the task that sends people back to email or spreadsheets. I prototype the most important screen with sample data and real rules.",
+    "check": "Try the exceptions",
+    "verification": "Test an incomplete request, a duplicate and an approval before expanding the prototype. Confirm who can see and edit each record.",
+    "question": "Which workflow needs its own application?"
+  },
+  {
+    "service": "Web Application Development",
+    "adjective": "Angular",
+    "summary": "An Angular application with reusable components and a clear rendering strategy.",
+    "decision": [
+      "What should the first",
+      "screen deliver?"
+    ],
+    "explanation": "I plan routes, reusable components and data loading around the first useful interaction. Public pages can arrive as HTML while interactive features load.",
+    "check": "Check the build",
+    "verification": "Measure initial transfer, route changes and mobile interaction. Include a direct page refresh in the acceptance tests.",
+    "question": "What are you building or changing in Angular?"
+  },
+  {
+    "service": "Web Application Development",
+    "adjective": "Customer Portal",
+    "summary": "A customer portal for updates, requests and fewer routine status calls.",
+    "decision": [
+      "What can customers",
+      "check themselves?"
+    ],
+    "explanation": "Start with the status update people call about most. I design a signed-in view with clear ownership, permissions and a fallback contact.",
+    "check": "Test account boundaries",
+    "verification": "Use separate test accounts to verify that each person sees only their own records and can request a correction.",
+    "question": "What should customers see when they sign in?"
+  },
+  {
+    "service": "Business Intelligence",
+    "adjective": "Custom",
+    "summary": "A dashboard built around the decisions your team makes each week.",
+    "decision": [
+      "Three reports.",
+      "Which total is right?"
+    ],
+    "explanation": "Pick one number that changes a decision. I trace it to the underlying records and agree on how to handle revisions, cancellations and duplicates.",
+    "check": "Reconcile a closed week",
+    "verification": "Compare the dashboard with the source system. Explain each difference and flag late records before scheduling the next refresh.",
+    "question": "Which recurring report takes the longest to prepare?"
+  },
+  {
+    "service": "Business Intelligence",
+    "adjective": "Sales",
+    "summary": "Sales reporting that follows opportunities from enquiry to order.",
+    "decision": [
+      "Where are deals",
+      "slowing down?"
+    ],
+    "explanation": "I connect enquiries, quotes and orders using stable identifiers. Agree on what counts as a win and which date determines the reporting period.",
+    "check": "Compare the pipeline",
+    "verification": "Review conversion and time in each stage by source. Distinguish open quotes from lost work before comparing sales performance.",
+    "question": "Which part of your sales pipeline is hard to see?"
+  },
+  {
+    "service": "Business Intelligence",
+    "adjective": "Operational",
+    "summary": "An operational dashboard that makes overdue work and exceptions visible.",
+    "decision": [
+      "Which exception",
+      "needs attention today?"
+    ],
+    "explanation": "Start with the decision a supervisor makes at the beginning of a shift. I bring late work, missing records and capacity limits into one view.",
+    "check": "Assign the next action",
+    "verification": "Give each exception an owner and a due time. Check whether the dashboard helps resolve problems sooner.",
+    "question": "What do you check before assigning the day’s work?"
+  },
+  {
+    "service": "UX Design",
+    "adjective": "Website",
+    "summary": "A simpler route through your website based on observable customer behaviour.",
+    "decision": [
+      "What are visitors",
+      "trying to finish?"
+    ],
+    "explanation": "I map the clicks from arrival to enquiry. Menus, labels and page order are tested against the words customers use when asking for help.",
+    "check": "Watch someone try it",
+    "verification": "Give a new visitor a task without instructions. Record hesitation and failed clicks, then retest the revised layout.",
+    "question": "What do visitors struggle to find?"
+  },
+  {
+    "service": "UX Design",
+    "adjective": "Application",
+    "summary": "Application screens designed around frequent tasks and real exceptions.",
+    "decision": [
+      "How many steps",
+      "does one task take?"
+    ],
+    "explanation": "I watch a typical workflow with sample records. Group related inputs, remove repeated entry and show the next action beside each status.",
+    "check": "Time a complete task",
+    "verification": "Check the prototype with a routine case and a correction. Compare effort, completion time and errors with the existing screen.",
+    "question": "Which screen slows your team down?"
+  },
+  {
+    "service": "Website Maintenance",
+    "adjective": "Ongoing",
+    "summary": "Routine updates and documented checks for the pages your business depends on.",
+    "decision": [
+      "Who checks the site",
+      "after an update?"
+    ],
+    "explanation": "I inventory dependencies, backups and critical customer journeys. Agree on a maintenance schedule and how to reverse a failed release.",
+    "check": "Test the essentials",
+    "verification": "After each change, check the main pages, enquiry delivery and mobile navigation. Keep a record of what changed and when.",
+    "question": "What platform is your website running on?"
+  },
+  {
+    "service": "Website Maintenance",
+    "adjective": "Preventive",
+    "summary": "Scheduled checks for broken customer journeys and recovery readiness.",
+    "decision": [
+      "Would you notice",
+      "a broken form?"
+    ],
+    "explanation": "Identify the pages and integrations that cannot silently fail. Plan safe test requests and define who needs an alert when a check fails.",
+    "check": "Rehearse recovery",
+    "verification": "Restore a sample backup in isolation and confirm the contact path works. Document the steps and the time required.",
+    "question": "Which part of your website must stay available?"
+  },
+  {
+    "service": "Website Performance",
+    "adjective": "Mobile",
+    "summary": "Faster mobile pages with attention to loading, layout and interaction.",
+    "decision": [
+      "What loads before",
+      "the first useful screen?"
+    ],
+    "explanation": "I inspect the images, fonts and scripts competing with your headline and contact button. Reduce unnecessary downloads on the first visit.",
+    "check": "Measure on a slow link",
+    "verification": "Test the same device profile before and after each change. Check that the page stays stable and the first tap responds promptly.",
+    "question": "Which page feels slow on your phone?"
+  },
+  {
+    "service": "Website Performance",
+    "adjective": "Core Web Vitals",
+    "summary": "A practical investigation into LCP, INP and CLS across your key pages.",
+    "decision": [
+      "Is it slow to load",
+      "or slow to respond?"
+    ],
+    "explanation": "Separate loading time, interaction delay and layout movement. I use available field data and repeatable lab tests to isolate affected templates.",
+    "check": "Verify the change",
+    "verification": "Compare equivalent test runs and monitor real visits where data is available. Keep any remaining uncertainty visible.",
+    "question": "Which page or performance metric needs attention?"
+  },
+  {
+    "service": "Email Marketing",
+    "adjective": "Automated",
+    "summary": "A permission-based email sequence with clear entry and exit rules.",
+    "decision": [
+      "What happens after",
+      "someone signs up?"
+    ],
+    "explanation": "I map a welcome sequence around the reason someone subscribed. Define the trigger, timing and the event that stops the sequence.",
+    "check": "Test the exit",
+    "verification": "Use test addresses to confirm unsubscribed contacts stay excluded and customers leave the sequence when the goal is complete.",
+    "question": "What should trigger your first email?"
+  },
+  {
+    "service": "Email Marketing",
+    "adjective": "Customer Retention",
+    "summary": "Relevant customer reminders tied to repeat business.",
+    "decision": [
+      "When is a reminder",
+      "actually helpful?"
+    ],
+    "explanation": "Start with a genuine repeat purchase or renewal date. Segment opted-in customers and exclude anyone who has already returned.",
+    "check": "Measure return visits",
+    "verification": "Connect campaign links to repeat orders and review opt-outs alongside replies. Adjust timing before increasing frequency.",
+    "question": "When do customers usually need you again?"
+  },
+  {
+    "service": "Marketing Analytics",
+    "adjective": "Campaign",
+    "summary": "A campaign report that connects marketing costs to recorded sales.",
+    "decision": [
+      "Which campaign",
+      "paid for itself?"
+    ],
+    "explanation": "I connect spend, tagged visits, qualified enquiries and recorded sales. Keep unmatched revenue separate so it cannot inflate a campaign’s return.",
+    "check": "Trace a single sale",
+    "verification": "Follow one order back to its original enquiry. Check campaign names, duplicate events and the date used to assign revenue.",
+    "question": "Which campaigns do you need to compare?"
+  },
+  {
+    "service": "Marketing Analytics",
+    "adjective": "GA4",
+    "summary": "A measurement plan and tested events for the actions your business values.",
+    "decision": [
+      "Is one enquiry",
+      "counted twice?"
+    ],
+    "explanation": "I inspect page views, form submissions and key events. Separate button clicks from confirmed submissions and remove duplicate triggers.",
+    "check": "Run a test journey",
+    "verification": "Use a tagged test visit and verify the source survives navigation. Confirm failed submissions never count as successful leads.",
+    "question": "Which GA4 event or report looks wrong?"
+  },
+  {
+    "service": "Conversion Tracking",
+    "adjective": "Website",
+    "summary": "Website events that distinguish interest from a completed enquiry.",
+    "decision": [
+      "A click is easy.",
+      "Was the form received?"
+    ],
+    "explanation": "I separate form starts, validation failures and confirmed delivery. Count the enquiry only after the server accepts the submission.",
+    "check": "Check the edge cases",
+    "verification": "Test a retry, a refresh and a failed request. Compare the recorded events with the test submissions received.",
+    "question": "What should count as a successful conversion?"
+  },
+  {
+    "service": "Conversion Tracking",
+    "adjective": "Lead Source",
+    "summary": "Source attribution that stays attached to the enquiry through follow-up.",
+    "decision": [
+      "Where did this",
+      "enquiry begin?"
+    ],
+    "explanation": "Capture available campaign tags and the original landing page. Retain them with the enquiry without exposing contact details in analytics.",
+    "check": "Audit attribution",
+    "verification": "Compare a tagged campaign visit, a referral and an untagged visit. Leave genuinely unknown sources unassigned.",
+    "question": "Which lead sources are missing from your reports?"
+  },
+  {
+    "service": "Workflow Automation",
+    "adjective": "Business",
+    "summary": "A small automation pilot with review steps and a manual fallback.",
+    "decision": [
+      "What gets retyped",
+      "every week?"
+    ],
+    "explanation": "I map the trigger, handoff and checks for one repetitive task. Automate the predictable steps and route exceptions to a person.",
+    "check": "Pilot with a sample",
+    "verification": "Compare handling time and corrections before and after the pilot. Check that replaying a record never doubles the work.",
+    "question": "Which task would you most like to stop repeating?"
+  },
+  {
+    "service": "Workflow Automation",
+    "adjective": "Reporting",
+    "summary": "Repeatable reporting with fewer manual imports and visible exceptions.",
+    "decision": [
+      "How many files",
+      "make one report?"
+    ],
+    "explanation": "I map file names, columns and arrival schedules. Validate the inputs before combining them and stop a refresh when a required file is missing.",
+    "check": "Rebuild last week",
+    "verification": "Run the same inputs twice. Check that totals reconcile, duplicates are flagged and a late file can be processed safely.",
+    "question": "Which files do you combine by hand?"
+  },
+  {
+    "service": "Dashboard Development",
+    "adjective": "Power BI",
+    "summary": "A Power BI report with documented measures and reliable filters.",
+    "decision": [
+      "Which decision",
+      "belongs on page one?"
+    ],
+    "explanation": "I define measures, relationships and refresh rules before laying out the report. Put the headline number beside the detail that explains it.",
+    "check": "Validate every filter",
+    "verification": "Test totals by period, team and location against source records. Check viewing permissions with a representative user.",
+    "question": "Which decision should your Power BI report support?"
+  },
+  {
+    "service": "Dashboard Development",
+    "adjective": "Executive",
+    "summary": "A concise view of targets, trends and the decisions behind them.",
+    "decision": [
+      "What changed since",
+      "the last review?"
+    ],
+    "explanation": "Choose the handful of measures management acts on. I pair each result with its target, previous period and the exception behind the change.",
+    "check": "Prepare the meeting",
+    "verification": "Trace an unexpected result to its owner and source. Agree on what action the next review should revisit.",
+    "question": "Which numbers do you review with leadership?"
+  },
+  {
+    "service": "Data Integration",
+    "adjective": "API",
+    "summary": "A documented connection between systems with a plan for failed updates.",
+    "decision": [
+      "Which system owns",
+      "each field?"
+    ],
+    "explanation": "I map identifiers, update rules and conflicts between applications. Decide what happens when a record is missing or arrives out of order.",
+    "check": "Replay a failed update",
+    "verification": "Use sample records to test retries, duplicate protection and error reporting. Reconcile destination counts against the source.",
+    "question": "Which two applications need to exchange data?"
+  },
+  {
+    "service": "Data Integration",
+    "adjective": "CRM",
+    "summary": "A reliable handoff from web forms to customer records and follow-up.",
+    "decision": [
+      "Can you follow a lead",
+      "into your CRM?"
+    ],
+    "explanation": "Map form fields, lead ownership and campaign tags to the CRM. Check existing contacts before creating records and flag uncertain matches.",
+    "check": "Test a returning lead",
+    "verification": "Submit a sample request twice with a changed detail. Verify the history is preserved and the correct person receives the task.",
+    "question": "Which CRM and enquiry source need connecting?"
+  },
+  {
+    "service": "Website Hosting",
+    "adjective": "Managed",
+    "summary": "A hosting plan with clear ownership, monitoring and recovery responsibilities.",
+    "decision": [
+      "Who controls",
+      "your website?"
+    ],
+    "explanation": "I inventory your domain, DNS, hosting and backups. Document ownership and access before agreeing on monitoring and support responsibilities.",
+    "check": "Plan for recovery",
+    "verification": "Confirm which files and data a restore needs. Test a recovery copy and record who handles a service interruption.",
+    "question": "What do you need managed alongside hosting?"
+  },
+  {
+    "service": "Website Hosting",
+    "adjective": "Business",
+    "summary": "A migration plan that accounts for domains, contact forms and business email.",
+    "decision": [
+      "Moving hosts?",
+      "Keep the inbox working."
+    ],
+    "explanation": "I map the current site, DNS and email records. Prepare a staging copy and a rollback plan before changing where the domain points.",
+    "check": "Verify the switch",
+    "verification": "Check HTTPS, redirects, forms and email delivery after cutover. Keep the previous environment available through verification.",
+    "question": "What are you moving and when does the current plan renew?"
+  }
+]

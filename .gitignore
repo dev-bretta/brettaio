@@ -47,3 +47,9 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Rebuilt by prestart and prebuild
+/.generated/
+/public/service-data/
+/public/sitemaps/
+/src/app/site/service-slugs.json
