@@ -1,0 +1,646 @@
+[
+  {
+    "city": "London",
+    "areaA": "Byron",
+    "areaB": "Masonville",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "St. Thomas",
+    "areaA": "Port Stanley",
+    "areaB": "London",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Aylmer",
+    "areaA": "St. Thomas",
+    "areaB": "Tillsonburg",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Port Stanley",
+    "areaA": "St. Thomas",
+    "areaB": "Port Bruce",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Belmont",
+    "areaA": "London",
+    "areaB": "Aylmer",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Dutton",
+    "areaA": "West Lorne",
+    "areaB": "St. Thomas",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "West Lorne",
+    "areaA": "Rodney",
+    "areaB": "Dutton",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Rodney",
+    "areaA": "West Lorne",
+    "areaB": "Ridgetown",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Strathroy",
+    "areaA": "Mount Brydges",
+    "areaB": "London",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Mount Brydges",
+    "areaA": "Komoka",
+    "areaB": "Strathroy",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Komoka",
+    "areaA": "Kilworth",
+    "areaB": "London",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Kilworth",
+    "areaA": "Komoka",
+    "areaB": "Delaware",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Delaware",
+    "areaA": "London",
+    "areaB": "Mount Brydges",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Dorchester",
+    "areaA": "London",
+    "areaB": "Ingersoll",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Thorndale",
+    "areaA": "London",
+    "areaB": "St. Marys",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Lucan",
+    "areaA": "London",
+    "areaB": "Exeter",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Ilderton",
+    "areaA": "London",
+    "areaB": "Lucan",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Glencoe",
+    "areaA": "Strathroy",
+    "areaB": "Wardsville",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Parkhill",
+    "areaA": "Grand Bend",
+    "areaB": "Strathroy",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Woodstock",
+    "areaA": "Ingersoll",
+    "areaB": "Tillsonburg",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Ingersoll",
+    "areaA": "Woodstock",
+    "areaB": "Dorchester",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Tillsonburg",
+    "areaA": "Aylmer",
+    "areaB": "Woodstock",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Norwich",
+    "areaA": "Woodstock",
+    "areaB": "Tillsonburg",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Tavistock",
+    "areaA": "Stratford",
+    "areaB": "Woodstock",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Stratford",
+    "areaA": "St. Marys",
+    "areaB": "Mitchell",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "St. Marys",
+    "areaA": "Stratford",
+    "areaB": "London",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Mitchell",
+    "areaA": "Stratford",
+    "areaB": "Seaforth",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Listowel",
+    "areaA": "Wingham",
+    "areaB": "Palmerston",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Goderich",
+    "areaA": "Clinton",
+    "areaB": "Bayfield",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Clinton",
+    "areaA": "Goderich",
+    "areaB": "Seaforth",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Exeter",
+    "areaA": "Grand Bend",
+    "areaB": "Lucan",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Bayfield",
+    "areaA": "Goderich",
+    "areaB": "Grand Bend",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Wingham",
+    "areaA": "Listowel",
+    "areaB": "Clinton",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Sarnia",
+    "areaA": "Point Edward",
+    "areaB": "Corunna",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Point Edward",
+    "areaA": "Sarnia",
+    "areaB": "Brights Grove",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Petrolia",
+    "areaA": "Sarnia",
+    "areaB": "Wyoming",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Grand Bend",
+    "areaA": "Exeter",
+    "areaB": "Bayfield",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Forest",
+    "areaA": "Sarnia",
+    "areaB": "Grand Bend",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Chatham",
+    "areaA": "Blenheim",
+    "areaB": "Wallaceburg",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Wallaceburg",
+    "areaA": "Chatham",
+    "areaB": "Dresden",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Blenheim",
+    "areaA": "Chatham",
+    "areaB": "Ridgetown",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Windsor",
+    "areaA": "Tecumseh",
+    "areaB": "LaSalle",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "LaSalle",
+    "areaA": "Windsor",
+    "areaB": "Amherstburg",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Tecumseh",
+    "areaA": "Windsor",
+    "areaB": "Lakeshore",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Amherstburg",
+    "areaA": "LaSalle",
+    "areaB": "Harrow",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Essex",
+    "areaA": "Kingsville",
+    "areaB": "Windsor",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Kingsville",
+    "areaA": "Leamington",
+    "areaB": "Essex",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Leamington",
+    "areaA": "Kingsville",
+    "areaB": "Wheatley",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Belle River",
+    "areaA": "Tecumseh",
+    "areaB": "Windsor",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Harrow",
+    "areaA": "Kingsville",
+    "areaB": "Amherstburg",
+    "region": "Southwestern Ontario"
+  },
+  {
+    "city": "Toronto",
+    "areaA": "Scarborough",
+    "areaB": "Etobicoke",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Mississauga",
+      "Markham",
+      "Pickering"
+    ]
+  },
+  {
+    "city": "Mississauga",
+    "areaA": "Port Credit",
+    "areaB": "Streetsville",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Brampton",
+    "areaA": "Bramalea",
+    "areaB": "Mississauga",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Caledon",
+    "areaA": "Bolton",
+    "areaB": "Brampton",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Vaughan",
+    "areaA": "Woodbridge",
+    "areaB": "Maple",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Markham",
+    "areaA": "Unionville",
+    "areaB": "Thornhill",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Richmond Hill",
+    "areaA": "Vaughan",
+    "areaB": "Aurora",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Aurora",
+    "areaA": "Newmarket",
+    "areaB": "Richmond Hill",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Newmarket",
+    "areaA": "Aurora",
+    "areaB": "East Gwillimbury",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Stouffville",
+    "areaA": "Markham",
+    "areaB": "Uxbridge",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Pickering",
+    "areaA": "Ajax",
+    "areaB": "Scarborough",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Ajax",
+    "areaA": "Pickering",
+    "areaB": "Whitby",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Whitby",
+    "areaA": "Brooklin",
+    "areaB": "Oshawa",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Oshawa",
+    "areaA": "Whitby",
+    "areaB": "Courtice",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Bowmanville",
+    "areaA": "Courtice",
+    "areaB": "Newcastle",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Oshawa"
+    ]
+  },
+  {
+    "city": "Oakville",
+    "areaA": "Burlington",
+    "areaB": "Mississauga",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Milton",
+    "areaA": "Georgetown",
+    "areaB": "Oakville",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Burlington",
+    "areaA": "Oakville",
+    "areaB": "Hamilton",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Georgetown",
+    "areaA": "Milton",
+    "areaB": "Acton",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Hamilton",
+    "areaA": "Dundas",
+    "areaB": "Stoney Creek",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Grimsby",
+    "areaA": "Beamsville",
+    "areaB": "Stoney Creek",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Hamilton",
+      "St. Catharines"
+    ]
+  },
+  {
+    "city": "St. Catharines",
+    "areaA": "Thorold",
+    "areaB": "Niagara Falls",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Niagara Falls",
+    "areaA": "Welland",
+    "areaB": "St. Catharines",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Welland",
+    "areaA": "Port Colborne",
+    "areaB": "Pelham",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Fort Erie",
+    "areaA": "Ridgeway",
+    "areaB": "Niagara Falls",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Barrie",
+    "areaA": "Innisfil",
+    "areaB": "Oro-Medonte",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Orillia",
+    "areaA": "Barrie",
+    "areaB": "Gravenhurst",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Collingwood",
+    "areaA": "Wasaga Beach",
+    "areaB": "Stayner",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Barrie"
+    ]
+  },
+  {
+    "city": "Midland",
+    "areaA": "Penetanguishene",
+    "areaB": "Tay",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Orillia"
+    ]
+  },
+  {
+    "city": "Innisfil",
+    "areaA": "Barrie",
+    "areaB": "Bradford",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Orangeville",
+    "areaA": "Shelburne",
+    "areaB": "Caledon",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Peterborough",
+    "areaA": "Lakefield",
+    "areaB": "Cavan",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Lindsay",
+    "areaA": "Bobcaygeon",
+    "areaB": "Peterborough",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Cobourg",
+    "areaA": "Port Hope",
+    "areaB": "Grafton",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Peterborough"
+    ]
+  },
+  {
+    "city": "Belleville",
+    "areaA": "Trenton",
+    "areaB": "Prince Edward County",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Cobourg"
+    ]
+  },
+  {
+    "city": "Kingston",
+    "areaA": "Amherstview",
+    "areaB": "Gananoque",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Brockville"
+    ]
+  },
+  {
+    "city": "Brockville",
+    "areaA": "Prescott",
+    "areaB": "Gananoque",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Kingston"
+    ]
+  },
+  {
+    "city": "Cornwall",
+    "areaA": "Long Sault",
+    "areaB": "Alexandria",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Brockville"
+    ]
+  },
+  {
+    "city": "Ottawa",
+    "areaA": "Kanata",
+    "areaB": "Orléans",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Carleton Place"
+    ]
+  },
+  {
+    "city": "Carleton Place",
+    "areaA": "Almonte",
+    "areaB": "Perth",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Ottawa",
+      "Smiths Falls"
+    ]
+  },
+  {
+    "city": "Smiths Falls",
+    "areaA": "Perth",
+    "areaB": "Merrickville",
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Carleton Place",
+      "Brockville"
+    ]
+  },
+  {
+    "city": "Pembroke",
+    "areaA": "Petawawa",
+    "areaB": "Renfrew",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Huntsville",
+    "areaA": "Bracebridge",
+    "areaB": "Dwight",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Bracebridge",
+    "areaA": "Gravenhurst",
+    "areaB": "Huntsville",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "North Bay",
+    "areaA": "Callander",
+    "areaB": "Sturgeon Falls",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Sudbury",
+    "areaA": "Lively",
+    "areaB": "Val Caron",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Sault Ste. Marie",
+    "areaA": "Echo Bay",
+    "areaB": "Goulais River",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Timmins",
+    "areaA": "South Porcupine",
+    "areaB": "Porcupine",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Thunder Bay",
+    "areaA": "Fort William",
+    "areaB": "Port Arthur",
+    "region": "Rest of Ontario"
+  },
+  {
+    "city": "Kenora",
+    "areaA": "Keewatin",
+    "areaB": "Vermilion Bay",
+    "region": "Rest of Ontario"
+  }
+]

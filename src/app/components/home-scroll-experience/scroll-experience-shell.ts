@@ -12,6 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { SERVICE_PAGE } from '../../site/service-context';
 import { RouterLink } from '@angular/router';
 
 import { AnalyticsService } from '../../core/analytics/analytics.service';
@@ -162,6 +163,8 @@ const DEFAULT_FRAGMENT_SHADER = `
   template: `
     <section
       #heroSection
+      [class.commercial]="!!page"
+      [class.reading]="reading()"
       class="relative z-10 text-white"
       [style.min-height]="sceneHeight()"
     >
@@ -182,7 +185,7 @@ const DEFAULT_FRAGMENT_SHADER = `
           class="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-transparent to-black/65"
         ></div>
 
-        <div class="absolute inset-0">
+        <div class="absolute inset-0 story">
           <div
             class="mx-auto flex h-full max-w-7xl items-start px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 md:items-end md:pt-36 md:pb-24 lg:px-8 lg:pb-32"
           >
@@ -206,12 +209,21 @@ const DEFAULT_FRAGMENT_SHADER = `
                   }
 
                   <div class="space-y-1 sm:space-y-2">
+                    @if (page && frameIndex === 0) {
+                      <h1 class="max-w-5xl break-words text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+                        @for (line of frame.titleLines; track $index) {
+                          <span class="block">{{ line }} </span>
+                        }
+                        <span class="sr-only">in {{ page.location }}</span>
+                      </h1>
+                    } @else {
                     @for (line of frame.titleLines; track $index) {
                       <h2
-                        class="max-w-5xl text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+                        class="max-w-5xl break-words text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
                       >
                         {{ line }}
                       </h2>
+                    }
                     }
                   </div>
 
@@ -228,6 +240,7 @@ const DEFAULT_FRAGMENT_SHADER = `
 
                   @if (frame.actions?.length) {
                     <div
+                      [attr.inert]="!reading() && frameStates()[frameIndex].ctaOpacity < 0.1 ? '' : null"
                       class="mt-10 flex flex-wrap items-center gap-3 sm:gap-4"
                       [style.opacity]="frameStates()[frameIndex].ctaOpacity"
                     >
@@ -268,9 +281,23 @@ const DEFAULT_FRAGMENT_SHADER = `
       </div>
     </section>
   `,
-  styles: [],
+  styles: `
+    .reading, .reading .story > div > div { min-height: 0 !important }
+    .reading .sticky, .reading .story, .reading article {
+      position: relative; height: auto; opacity: 1 !important;
+      transform: none !important; filter: none !important; pointer-events: auto !important;
+    }
+    .reading canvas { display: none }
+    .reading .story > div { height: auto; padding-bottom: 22vh }
+    .reading article { margin-bottom: 3rem }
+    .reading article > div { opacity: 1 !important }
+    @media (max-width: 420px) {
+      .commercial article h1, .commercial article h2 { font-size: clamp(1.65rem, 8vw, 2.25rem) }
+    }
+  `,
 })
 export class ScrollExperienceShell implements AfterViewInit {
+  protected readonly reading = signal(false);
   private isDestroyed = false;
 
   @ViewChild('heroSection', { static: true })
@@ -279,6 +306,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   @ViewChild('shaderCanvas', { static: true })
   private readonly canvasRef?: ElementRef<HTMLCanvasElement>;
 
+  protected readonly page = inject(SERVICE_PAGE, { optional: true });
   readonly config = input.required<ScrollExperienceConfig>();
 
   protected readonly scrollProgress = signal(0);
@@ -293,7 +321,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   }));
 
   protected readonly continueAction = computed<ScrollExperienceAction>(() => ({
-    label: this.config().secondaryCtaLabel,
+    label: this.page ? 'Ask about this service' : this.config().secondaryCtaLabel,
     href: this.config().secondaryCtaHref,
     variant: 'outline',
   }));
@@ -307,7 +335,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   });
 
   protected readonly frames = computed<ScrollExperienceFrame[]>(() => {
-    const frames = this.config().frames;
+    const frames = this.page?.frames ?? this.config().frames;
     const actions = this.inlineActions();
 
     return frames.map((frame, index) => {
@@ -383,6 +411,18 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     this.updateViewportWidth();
 
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 660px)');
+    const updateMode = () => {
+      this.reading.set(motion.matches);
+      if (!motion.matches && !this.gl) this.startShaderScene();
+    };
+    motion.addEventListener('change', updateMode);
+    this.destroyRef.onDestroy(() => motion.removeEventListener('change', updateMode));
+    if (motion.matches) {
+      this.reading.set(true);
+      return;
+    }
+
     const start = () => {
       if (this.isDestroyed) {
         return;
@@ -398,7 +438,7 @@ export class ScrollExperienceShell implements AfterViewInit {
             return;
           }
 
-          this.startShaderScene();
+          if (!this.reading() && !this.gl) this.startShaderScene();
         });
       });
     };
@@ -457,6 +497,7 @@ export class ScrollExperienceShell implements AfterViewInit {
       return;
     }
 
+    if (this.page) element.focus({ preventScroll: true });
     const absoluteTop = window.scrollY + element.getBoundingClientRect().top;
 
     if (targetId === 'project-inquiry-panel' && this.isMobile()) {
@@ -471,7 +512,7 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     window.scrollTo({
       top: Math.max(0, absoluteTop - headerOffset),
-      behavior: 'smooth',
+      behavior: this.reading() ? 'auto' : 'smooth',
     });
   }
 
@@ -490,12 +531,12 @@ export class ScrollExperienceShell implements AfterViewInit {
   }
 
   private buildDesktopMailtoHref(): string {
-    const subject = encodeURIComponent('Conversation — bretta.io');
+    const subject = encodeURIComponent(this.page?.name ?? 'Conversation — bretta.io');
     const body = encodeURIComponent(
       [
         'Hi Brett,',
         '',
-        "I'm reaching out about connection, belonging, systems, or the work you are building.",
+        this.page?.url ?? "I'm reaching out about connection, belonging, systems, or the work you are building.",
         '',
         'Name:',
         'Context:',
@@ -538,6 +579,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     });
 
     if (!gl) {
+      this.reading.set(true);
       return;
     }
 
@@ -553,12 +595,14 @@ export class ScrollExperienceShell implements AfterViewInit {
     );
 
     if (!vertexShader || !fragmentShader) {
+      this.reading.set(true);
       return;
     }
 
     const program = this.createProgram(gl, vertexShader, fragmentShader);
 
     if (!program) {
+      this.reading.set(true);
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
       return;
@@ -567,6 +611,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     const positionBuffer = gl.createBuffer();
 
     if (!positionBuffer) {
+      this.reading.set(true);
       gl.deleteProgram(program);
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
@@ -590,6 +635,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     this.resolutionLocation = gl.getUniformLocation(program, 'iResolution');
 
     const onScroll = (): void => {
+      if (this.reading()) return;
       this.updateSceneFromScroll();
       this.scheduleRender();
     };
@@ -763,6 +809,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     const program = gl.createProgram();
 
     if (!program) {
+      this.reading.set(true);
       return null;
     }
 

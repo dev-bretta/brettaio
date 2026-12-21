@@ -1,10 +1,12 @@
+import services from '../scripts/service-content.json';
 // One public catalogue drives the manifest, Markdown index and skill documents.
 const origin = 'https://bretta.io';
 const skills = [
   {
     name: 'website-brief',
     title: 'Website strategy and customer enquiries',
-    description: 'Prepare a website brief that connects a service, location and audience to a measurable enquiry goal.',
+    description:
+      'Prepare a website brief that connects a service, location and audience to a measurable enquiry goal.',
     queries: [
       'How should I brief a developer on a website redesign?',
       'How can my trade business get more qualified quote requests?',
@@ -20,13 +22,14 @@ Draft a one-page brief:
 4. Propose one primary action and the minimum form fields needed to qualify the job.
 5. Define how to measure qualified enquiries by landing page, source and service.
 
-Example: a concrete contractor might qualify a driveway enquiry by location,
-approximate area and timing. Record the current baseline as unknown if unavailable.`,
+For a restaurant, check whether visitors can find the current menu, hours and
+booking link from a phone. Record the current baseline as unknown if unavailable.`,
   },
   {
     name: 'reporting-plan',
     title: 'Business intelligence and dashboard planning',
-    description: 'Turn recurring spreadsheet reports into a dashboard plan with metric definitions, data sources and quality checks.',
+    description:
+      'Turn recurring spreadsheet reports into a dashboard plan with metric definitions, data sources and quality checks.',
     queries: [
       'How can I replace weekly spreadsheet reports with a dashboard?',
       'How should I measure which enquiries become paying customers?',
@@ -47,7 +50,8 @@ quotes over distinct eligible quotes. Show no data when the denominator is zero.
   {
     name: 'automation-review',
     title: 'Workflow automation assessment',
-    description: 'Identify a repetitive business task suitable for automation and design a small pilot with human oversight.',
+    description:
+      'Identify a repetitive business task suitable for automation and design a small pilot with human oversight.',
     queries: [
       'Which manual business process should I automate first?',
       'How can I reduce duplicate entry between my forms and reporting system?',
@@ -67,6 +71,12 @@ for review before any change to the source system.`,
   },
 ];
 
+const families = [...new Set(services.map((o) => o.service))];
+const guides = families.map((name) => {
+  const url = origin + '/services-' + name.toLowerCase().replaceAll(' ', '-') + '-ontario';
+  const options = services.filter((o) => o.service === name).map((o) => o.adjective + ' ' + name);
+  return '- [' + name + '](' + url + ') — ' + options.join(', ');
+});
 const catalogue = skills.map((skill) => ({
   ...skill,
   path: '/skills/' + skill.name + '/SKILL.md',
@@ -76,14 +86,11 @@ const summary = `# Bretta.io
 
 > Bretta is based in London, Ontario, Canada. Brett Connell helps businesses build websites and custom software, connect their data and automate recurring work.
 
-Bretta works with businesses in Southwestern Ontario and offers remote services across Canada and Australia. For projects elsewhere, confirm availability directly.
+Compare [services](https://bretta.io/services) and [Ontario project locations](https://bretta.io/locations). Service areas describe remote availability, not branch offices.
 
 ## Services
 
-- [Web development and software](https://bretta.io/): Mobile-first Angular websites, interactive scroll experiences, custom applications and enquiry forms.
-- [Business intelligence and data architecture](https://bretta.io/): Plan dashboards, connect databases and replace repetitive spreadsheet reporting.
-- [Workflow automation](https://bretta.io/): Reduce duplicate data entry and improve reporting workflows.
-- [Website audit](https://seo.bretta.io/): Request a review of technical SEO and website performance.
+${guides.join('\n')}
 
 ## Project planning guides
 
@@ -94,20 +101,51 @@ ${catalogue.map((item) => '- [' + item.title + '](' + origin + item.path + '): '
 - [Contact Brett at Bretta.io](https://bretta.io/): Describe your business, location, current challenge and the outcome you want to measure.
 `;
 
+function guideFor(index: number) {
+  const family = families[index];
+  if (
+    [
+      'Business Intelligence',
+      'Dashboard Development',
+      'Marketing Analytics',
+      'Conversion Tracking',
+    ].includes(family)
+  )
+    return 'reporting-plan';
+  if (
+    [
+      'Workflow Automation',
+      'Data Integration',
+      'Web Application Development',
+      'Email Marketing',
+    ].includes(family)
+  )
+    return 'automation-review';
+  return 'website-brief';
+}
+
 const manifest = {
   entries: catalogue.map((item) => ({
     identifier: 'urn:air:bretta.io:skill:' + item.name,
     displayName: item.title,
     type: 'application/ai-skill+md',
     url: origin + item.path,
-    description: item.description,
+    description:
+      item.description +
+      ' Covers ' +
+      families.filter((_, i) => guideFor(i) === item.name).join(', ') +
+      '.',
     representativeQueries: item.queries,
   })),
 };
 
 export const discoveryFiles = [
   { path: '/llms.txt', contentType: 'text/plain', body: summary },
-  { path: '/.well-known/ard.json', contentType: 'application/json', body: JSON.stringify(manifest) },
+  {
+    path: '/.well-known/ard.json',
+    contentType: 'application/json',
+    body: JSON.stringify(manifest),
+  },
   ...catalogue.map((item) => ({
     path: item.path,
     contentType: 'text/markdown',
@@ -119,6 +157,13 @@ description: ${JSON.stringify(item.description)}
 # ${item.title}
 
 ${item.steps}
+
+## Compare relevant services
+
+${guides.filter((_, i) => guideFor(i) === item.name).join('\n')}
+
+Ask whether the owner needs a single handover or recurring four-week reviews.
+Document the baseline, qualified enquiries and eventual wins separately.
 
 Use public or fictional information only. Never request credentials or personal
 customer records. Label assumptions. Do not invent results, submit forms or

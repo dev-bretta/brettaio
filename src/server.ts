@@ -450,7 +450,7 @@ app.post('/api/contact', async (req, res) => {
   const name = fallbackName || `${firstName} ${lastName}`.trim();
   const email = getStringField(body, 'email', 320);
 
-  if (!name || !isValidEmail(email)) {
+  if (!name || !isValidEmail(email) || (getStringField(body, 'slug') && !getStringField(body, 'message'))) {
     res.status(400).json({ ok: false, error: 'invalid_submission' });
     return;
   }
@@ -549,6 +549,9 @@ for (const file of discoveryFiles) {
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
+    setHeaders(response, file) {
+      if (/\.(xml|json|html|txt|webmanifest)$/.test(file)) response.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+    },
     index: false,
     redirect: false,
   }),

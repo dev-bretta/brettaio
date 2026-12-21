@@ -1,3 +1,4 @@
+import { resolveServicePage } from './site/service-context';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
@@ -14,6 +15,11 @@ export const routes: Routes = [
     path: 'thank-you',
     loadComponent: () =>
       import('./pages/thank-you/thank-you').then((m) => m.ThankYou),
+  },
+  {
+    path: ':serviceSlug',
+    resolve: { servicePage: resolveServicePage },
+    loadComponent: () => import('./pages/home/home').then(m => m.Home),
   },
   {
     path: '**',

@@ -1,0 +1,162 @@
+{
+  "Web Development": {
+    "intro": "Need a site you can actually run? Compare a fixed first release, a custom quote process and a site your own team can edit.",
+    "related": [
+      "Website Hosting",
+      "Web Design"
+    ],
+    "coverage": "Do you need separate pages for {a} and {b}? If the offer and price are the same, I’d start with one page and spend the difference on the enquiry form."
+  },
+  "Web Design": {
+    "intro": "Choose the design problem first. Buyers may need stronger evidence, an easier mobile booking process or clearer job requirements.",
+    "related": [
+      "UX Design",
+      "Web Development"
+    ],
+    "coverage": "On the first screen, tell {city} customers what they can book. If availability differs in {a} or {b}, show that before they tap the contact button."
+  },
+  "Website Redesign": {
+    "intro": "A rebuild can put working links, leads and daily operations at risk. Choose the project around what you most need to protect or improve.",
+    "related": [
+      "Website Audit",
+      "Website Maintenance"
+    ],
+    "coverage": "Check which existing pages bring in {city} enquiries. Keep links for {a} and {b} working where you already serve those areas."
+  },
+  "SEO": {
+    "intro": "Start with where discovery breaks down. Wrong listing details, missing pages and unanswered searches need different kinds of work.",
+    "related": [
+      "Website Audit",
+      "Website Redesign"
+    ],
+    "coverage": "Check how you appear for a search in {city}. If you also serve {a} or {b}, identify what a customer there needs to know before you add another page."
+  },
+  "Digital Marketing": {
+    "intro": "Match the marketing plan to the constraint on growth. Compare travel costs, staff capacity and evidence for shifting spend between channels.",
+    "related": [
+      "Lead Generation",
+      "Marketing Analytics"
+    ],
+    "coverage": "Start with a {city} campaign. If {a} and {b} are also in range, compare the cost of a qualified enquiry in each area before dividing your budget."
+  },
+  "Landing Page Design": {
+    "intro": "Decide what a visitor should know before responding. A quote request, time-limited promotion and coverage check call for different pages.",
+    "related": [
+      "Conversion Tracking",
+      "Digital Marketing"
+    ],
+    "coverage": "Would someone in {a} or {b} qualify for the same offer as a customer in {city}? Put the answer beside the action button."
+  },
+  "Lead Generation": {
+    "intro": "Decide what counts as a suitable opportunity before paying for traffic. Local bookings, business meetings and longer research journeys need different follow-up.",
+    "related": [
+      "Landing Page Design",
+      "Conversion Tracking"
+    ],
+    "coverage": "If a {city} campaign draws interest from {a} or {b}, decide whether to accept, refer or decline those requests before they reach your team."
+  },
+  "Website Audit": {
+    "intro": "Choose an audit by the decision it should support. Is something broken, is search visibility slipping or are visitors leaving without acting?",
+    "related": [
+      "Website Performance",
+      "SEO"
+    ],
+    "coverage": "Try finding your {city} service from the homepage. If you also cover {a} or {b}, check whether visitors can confirm that without calling."
+  },
+  "Web Application Development": {
+    "intro": "Compare a new approval tool, an extension to an existing Angular product and a customer portal by who needs access and what they can change.",
+    "related": [
+      "UX Design",
+      "Data Integration"
+    ],
+    "coverage": "If your {city} team also serves {a} and {b}, test whether a request goes to the right person when the customer changes their address."
+  },
+  "Business Intelligence": {
+    "intro": "Start with the decision your reports fail to support. Resolve disputed totals, inspect sales history or identify an operational bottleneck.",
+    "related": [
+      "Dashboard Development",
+      "Data Integration"
+    ],
+    "coverage": "If a sale is booked in {city} and delivered in {a} or {b}, which area gets the revenue? Agree on a rule before comparing totals."
+  },
+  "UX Design": {
+    "intro": "A visitor trying to find a service and a staff member entering a hundred records need different tests. Choose the task to observe first.",
+    "related": [
+      "Web Design",
+      "Web Application Development"
+    ],
+    "coverage": "Ask someone in {city} to choose a location. If {a} and {b} are options, check whether the selection survives a return to the previous screen."
+  },
+  "Website Maintenance": {
+    "intro": "Decide whether you need someone to ship frequent updates or a scheduled programme of checks and recovery tests. Agree who responds to problems.",
+    "related": [
+      "Website Hosting",
+      "Website Performance"
+    ],
+    "coverage": "When your {city} hours change, check the contact page and booking tool together. If {a} or {b} have different schedules, keep those separate."
+  },
+  "Website Performance": {
+    "intro": "Choose a phone-first investigation for a specific slow journey or a field measurement review for persistent loading, interaction or layout issues.",
+    "related": [
+      "Website Audit",
+      "Website Maintenance"
+    ],
+    "coverage": "Use the page your {city} customers actually visit. If {a} and {b} have separate pages, compare their largest images and scripts with the same test settings."
+  },
+  "Email Marketing": {
+    "intro": "Choose between event-based follow-up and a planned return campaign. Both need permission records, a clear reason to write and a way to stop.",
+    "related": [
+      "Workflow Automation",
+      "Marketing Analytics"
+    ],
+    "coverage": "If a message is specific to {city}, check whether subscribers in {a} and {b} should receive it. Let people update their preferences."
+  },
+  "Marketing Analytics": {
+    "intro": "Use a campaign comparison to decide where to spend. Start with a GA4 review if you cannot trust the events behind that comparison.",
+    "related": [
+      "Conversion Tracking",
+      "Business Intelligence"
+    ],
+    "coverage": "A visit from {a} or {b} may become a sale in {city}. Keep campaign targeting and confirmed customer location in separate fields."
+  },
+  "Conversion Tracking": {
+    "intro": "Separate the moment an enquiry succeeds from the work of tracing it to a sale. Fix counting first if your lead totals disagree.",
+    "related": [
+      "Marketing Analytics",
+      "Data Integration"
+    ],
+    "coverage": "Keep the {city} landing page attached to each enquiry. A request for work in {a} or {b} should retain its actual destination too."
+  },
+  "Workflow Automation": {
+    "intro": "Choose a handoff that consumes staff time or a report that repeatedly runs late. Define what happens when an input is missing before automating.",
+    "related": [
+      "Data Integration",
+      "Business Intelligence"
+    ],
+    "coverage": "Test a {city} record and one from {a} or {b}. If the handoff rules differ, make that decision explicit and flag unknown locations for review."
+  },
+  "Dashboard Development": {
+    "intro": "Choose between building the reporting model in Power BI and refining the decisions on a leadership screen. Check who will own the numbers.",
+    "related": [
+      "Business Intelligence",
+      "Workflow Automation"
+    ],
+    "coverage": "Compare {city} with {a} and {b} only where you have records. A missing area needs a no-data label so it cannot be mistaken for zero sales."
+  },
+  "Data Integration": {
+    "intro": "A reliable sync starts with ownership. Compare a connector between products with a CRM handoff that must recognise returning customers.",
+    "related": [
+      "Workflow Automation",
+      "Web Application Development"
+    ],
+    "coverage": "Check whether both systems use the same codes for {city}, {a} and {b}. Agree on a mapping before unmatched records reach your reports."
+  },
+  "Website Hosting": {
+    "intro": "Compare day-to-day operational responsibility with the cost of capacity for your busiest periods. Confirm who controls the domain, backups and mail.",
+    "related": [
+      "Website Maintenance",
+      "Website Performance"
+    ],
+    "coverage": "After a hosting change, test the {city} contact path. If you route enquiries from {a} or {b} differently, check each destination separately."
+  }
+}

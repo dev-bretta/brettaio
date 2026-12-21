@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
+import { SERVICE_PAGE } from '../../site/service-context';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -15,7 +16,7 @@ type ContactResponse = {
   selector: 'bretta-lead-form',
   template: `
     <section
-      id="project-inquiry-panel"
+      id="project-inquiry-panel" tabindex="-1"
       class="relative isolate overflow-hidden bg-[#05070D] px-6 py-24 text-white sm:py-32 lg:px-8"
     >
       <div class="absolute inset-0 -z-10" aria-hidden="true">
@@ -35,22 +36,27 @@ type ContactResponse = {
             Work with me
           </p>
 
-          <h2 class="mt-6 text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
-            What are you trying to teach, fix, build, or understand?
+          <h2 class="mt-6 break-words text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            {{ page ? page.name : 'What are you trying to teach, fix, build, or understand?' }}
           </h2>
 
           <p class="mt-7 max-w-3xl text-lg leading-8 text-white/68">
+            @if (page) {
+              Include your budget range, timing and whether you need ongoing help. I’ll reply by email. Please leave out passwords and private customer details.
+            } @else {
             Use this form if you are trying to make something clearer for people:
             a coaching idea, leadership problem, parent education resource,
             team system, service offer, workflow, website, digital product, or
             something hard to explain that needs structure.
+            }
           </p>
         </div>
 
-        <div class="grid gap-0 overflow-hidden border border-white/12 bg-black/20 lg:grid-cols-[0.78fr_1.22fr]">
+        <div [class]="page ? 'mx-auto max-w-3xl overflow-hidden rounded-3xl' : 'grid gap-0 overflow-hidden rounded-3xl border border-white/12 bg-black/20 lg:grid-cols-[0.78fr_1.22fr]'">
+          @if (!page) {
           <aside class="border-b border-white/12 bg-[#07111F] p-6 sm:p-8 lg:border-b-0 lg:border-r lg:border-white/12">
             <p class="text-sm font-semibold text-white">
-              I am useful when you need to:
+              {{ page ? 'How we can work together' : 'I am useful when you need to:' }}
             </p>
 
             <div class="mt-7 space-y-6">
@@ -95,18 +101,24 @@ type ContactResponse = {
             </div>
           </aside>
 
+          }
           <form
-            id="belonging-systems-form"
-            name="belonging-systems-conversation"
+            id="belonging-systems-form" method="post" action="/api/contact"
+            [attr.name]="formName"
             (submit)="onSubmit($event)"
             class="bg-[#FCF5EF] p-5 text-[#07111F] sm:p-7 lg:p-9"
           >
             <input
               type="hidden"
               name="formName"
-              value="belonging-systems-conversation"
+              [value]="formName"
             />
 
+            @if (page) {
+              @for (key of attribution; track key) {
+                <input type="hidden" [name]="key" [value]="page[key]" />
+              }
+            }
             <p class="hidden">
               <label>
                 Do not fill this out if you're human:
@@ -114,6 +126,7 @@ type ContactResponse = {
               </label>
             </p>
 
+            @if (!page) {
             <div class="flex flex-col gap-3 border-b border-[#07111F]/12 pb-7 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.28em] text-[#0077FF]">
@@ -129,6 +142,7 @@ type ContactResponse = {
               </p>
             </div>
 
+            }
             <div class="mt-8 grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-[#07111F]/15 sm:grid-cols-2">
               <div class="border-b border-[#07111F]/12 bg-white px-5 py-4 sm:border-r">
                 <label for="name" class="block text-sm font-semibold">
@@ -141,7 +155,7 @@ type ContactResponse = {
                   autocomplete="name"
                   required
                   placeholder="Your name"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -156,10 +170,11 @@ type ContactResponse = {
                   autocomplete="email"
                   required
                   placeholder="you@example.com"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
+              @if (!page) {
               <div class="border-b border-[#07111F]/12 bg-white px-5 py-4 sm:border-r">
                 <label for="phone" class="block text-sm font-semibold">
                   Phone
@@ -171,7 +186,7 @@ type ContactResponse = {
                   autocomplete="tel"
                   required
                   placeholder="Your phone number"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -184,7 +199,7 @@ type ContactResponse = {
                   name="role"
                   type="text"
                   placeholder="Coach, founder, parent, leader, operator..."
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -198,7 +213,7 @@ type ContactResponse = {
                     id="interest"
                     name="interest"
                     required
-                    class="col-start-1 row-start-1 w-full appearance-none border-0 bg-transparent px-0 py-2.5 pr-10 text-base text-[#07111F] outline-none focus:ring-0"
+                    class="col-start-1 row-start-1 w-full appearance-none border-0 bg-transparent px-0 py-2.5 pr-10 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] focus:ring-0"
                   >
                     <option value="">Choose one</option>
                     <option value="teach-clearly">
@@ -243,7 +258,7 @@ type ContactResponse = {
                 <select
                   id="stage"
                   name="stage"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] focus:ring-0"
                 >
                   <option value="">Choose one</option>
                   <option value="idea">Idea / early shape</option>
@@ -263,28 +278,29 @@ type ContactResponse = {
                   name="website"
                   type="text"
                   placeholder="Optional URL or reference"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
+              }
               <div class="border-t border-[#07111F]/12 bg-white px-5 py-4 sm:col-span-2">
                 <label for="message" class="block text-sm font-semibold">
-                  Tell me what you are trying to teach, fix, build, or understand.
+                  {{ page ? page.brief : 'Tell me what you are trying to teach, fix, build, or understand.' }}
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  rows="8"
+                  [rows]="page ? 3 : 8"
                   required
-                  placeholder="What is happening now? Who is it for? What do people need to understand, feel, do, or use differently? What would a better version make possible?"
-                  class="mt-2 block w-full resize-y border-0 bg-transparent px-0 py-2.5 text-base leading-7 text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  [placeholder]="page ? 'A sentence or two is enough.' : 'What is happening now? Who is it for? What do people need to understand, feel, do, or use differently? What would a better version make possible?'"
+                  class="mt-2 block w-full resize-y border-0 bg-transparent px-0 py-2.5 text-base leading-7 text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 ></textarea>
               </div>
             </div>
 
             @if (submitError()) {
               <div
-                class="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-700"
+                role="alert" class="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-700"
               >
                 {{ submitError() }}
               </div>
@@ -292,14 +308,18 @@ type ContactResponse = {
 
             <div class="mt-8 flex flex-col gap-5 border-t border-[#07111F]/12 pt-7 sm:flex-row sm:items-center sm:justify-between">
               <p class="max-w-lg text-sm leading-6 text-[#26384F]">
-                You do not need a polished brief. Start with the situation. I
-                will read it directly and reply like a person.
+                @if (page) {
+                  {{ page.city === 'London' ? 'Based in London, Ontario.' : 'Remote delivery from London, Ontario.' }}
+                  Ask for a project estimate or a four-week support plan.
+                } @else {
+                  You do not need a polished brief. Start with the situation. I will read it directly and reply like a person.
+                }
               </p>
 
               <button
                 type="submit"
                 [disabled]="isSubmitting()"
-                class="group inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#FE7235] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_18px_48px_rgba(254,114,53,0.30)] transition hover:-translate-y-0.5 hover:bg-[#FEA735] hover:text-[#07111F] disabled:cursor-not-allowed disabled:opacity-60"
+                class="group inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#FE7235] px-7 py-3.5 text-sm font-semibold text-[#07111F] shadow-[0_18px_48px_rgba(254,114,53,0.30)] transition hover:-translate-y-0.5 hover:bg-[#FEA735] hover:text-[#07111F] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {{ isSubmitting() ? 'Sending…' : 'Send enquiry' }}
                 <span
@@ -318,6 +338,9 @@ type ContactResponse = {
   styles: [],
 })
 export class LeadForm {
+  protected readonly attribution = ['keyword', 'service', 'adjective', 'city', 'province', 'location', 'region', 'slug', 'url'] as const;
+  protected readonly page = inject(SERVICE_PAGE, { optional: true });
+  protected readonly formName = this.page ? this.page.keyword : 'belonging-systems-conversation';
   private readonly analytics = inject(AnalyticsService);
   private readonly http = inject(HttpClient);
   private readonly platformId = inject(PLATFORM_ID);
@@ -343,16 +366,22 @@ export class LeadForm {
 
     if (!form.reportValidity()) {
       this.analytics.trackEvent('contact_form_validation_error', {
-        form_name: 'belonging-systems-conversation',
+        form_name: this.formName,
       });
       return;
     }
 
     const formData = new FormData(form);
+    if (this.page) {
+      for (const key of this.attribution) {
+        formData.set(key, this.page[key]);
+      }
+      for (const [key, value] of Object.entries(this.analytics.campaign)) formData.set(key, value);
+    }
     const payload = Object.fromEntries(formData.entries());
 
     this.analytics.trackEvent('contact_form_submit_attempt', {
-      form_name: 'belonging-systems-conversation',
+      form_name: this.formName,
     });
 
     this.isSubmitting.set(true);
@@ -362,16 +391,16 @@ export class LeadForm {
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: (response) => {
-          if (!response.ok) {
+          if (!response?.ok) {
             this.submitError.set('Something went wrong. Please try again.');
             this.analytics.trackEvent('contact_form_submit_error', {
-              form_name: 'belonging-systems-conversation',
-              error_type: response.error || 'unknown',
+              form_name: this.formName,
+              error_type: response?.error || 'unknown',
             });
             return;
           }
 
-          this.analytics.trackLeadGenerated('belonging-systems-conversation');
+          this.analytics.trackLeadGenerated(this.formName, this.page);
           void this.router.navigateByUrl('/thank-you');
         },
         error: () => {
@@ -379,7 +408,7 @@ export class LeadForm {
             'The message could not be sent right now. Please try again shortly.',
           );
           this.analytics.trackEvent('contact_form_submit_error', {
-            form_name: 'belonging-systems-conversation',
+            form_name: this.formName,
             error_type: 'request_failed',
           });
         },

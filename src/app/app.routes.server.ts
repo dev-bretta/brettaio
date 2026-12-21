@@ -1,4 +1,5 @@
-import { RenderMode, ServerRoute } from '@angular/ssr';
+import slugs from './site/service-slugs.json';
+import { RenderMode, ServerRoute, PrerenderFallback } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
   {
@@ -12,6 +13,14 @@ export const serverRoutes: ServerRoute[] = [
   {
     path: 'restaurants/:slug',
     renderMode: RenderMode.Server,
+  },
+  {
+    path: ':serviceSlug',
+    renderMode: RenderMode.Prerender,
+    fallback: PrerenderFallback.None,
+    async getPrerenderParams() {
+      return slugs.map(serviceSlug => ({ serviceSlug }));
+    },
   },
   {
     path: '**',

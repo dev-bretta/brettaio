@@ -1,3 +1,4 @@
+import type { ServicePage } from '../../site/service-pages';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
@@ -20,9 +21,32 @@ export class AnalyticsService {
   private readonly title = inject(Title);
   private readonly document = inject(DOCUMENT);
 
+  readonly campaign: Record<string, string> = {};
+
   constructor() {
     if (!isPlatformBrowser(this.platformId)) {
       return;
+    }
+
+    // Keep the most recent tagged entry across plain links in this tab.
+    const query = new URLSearchParams(window.location.search);
+    const tags = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    for (const key of tags) {
+      const value = query.get(key)?.trim();
+      if (value) this.campaign[key] = value.slice(0, 150);
+    }
+    try {
+      if (Object.keys(this.campaign).length) {
+        this.campaign['campaign_entry'] = window.location.pathname;
+        sessionStorage.setItem('brettaCampaign', JSON.stringify(this.campaign));
+      } else {
+        const saved = JSON.parse(sessionStorage.getItem('brettaCampaign') ?? '{}');
+        for (const key of [...tags, 'campaign_entry']) {
+          if (typeof saved[key] === 'string') this.campaign[key] = saved[key].slice(0, 150);
+        }
+      }
+    } catch {
+      // Storage can be unavailable. Direct tagged visits still work.
     }
 
     this.router.events
@@ -67,9 +91,13 @@ export class AnalyticsService {
     });
   }
 
-  trackLeadGenerated(source = 'project-inquiry'): void {
+  trackLeadGenerated(source = 'project-inquiry', page?: ServicePage | null): void {
     this.trackEvent('generate_lead', {
       form_name: source,
+      service: page?.service,
+      adjective: page?.adjective,
+      service_city: page?.city,
+      landing_page: page?.slug,
     });
   }
 
