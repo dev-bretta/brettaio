@@ -5,6 +5,7 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import { discoveryFiles } from './discovery';
 import { createTransport } from 'nodemailer';
 import {
   existsSync,
@@ -535,6 +536,15 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
+
+// Keep these endpoints behind the existing blocklist and request logging.
+// Explicit routes avoid serving hidden directories and the static one-year cache.
+for (const file of discoveryFiles) {
+  app.get(file.path, (_req, res) => {
+    res.set('Cache-Control', 'public, max-age=300');
+    res.type(file.contentType).send(file.body);
+  });
+}
 
 app.use(
   express.static(browserDistFolder, {
