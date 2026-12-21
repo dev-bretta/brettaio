@@ -16,7 +16,7 @@ type ContactResponse = {
   selector: 'bretta-lead-form',
   template: `
     <section
-      id="project-inquiry-panel"
+      id="project-inquiry-panel" tabindex="-1"
       class="relative isolate overflow-hidden bg-[#05070D] px-6 py-24 text-white sm:py-32 lg:px-8"
     >
       <div class="absolute inset-0 -z-10" aria-hidden="true">
@@ -36,13 +36,13 @@ type ContactResponse = {
             Work with me
           </p>
 
-          <h2 class="mt-6 text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <h2 class="mt-6 break-words text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
             {{ page ? page.name : 'What are you trying to teach, fix, build, or understand?' }}
           </h2>
 
           <p class="mt-7 max-w-3xl text-lg leading-8 text-white/68">
             @if (page) {
-              I’ll reply by email. Please leave out passwords and private customer details.
+              Include your budget range, timing and whether you need ongoing help. I’ll reply by email. Please leave out passwords and private customer details.
             } @else {
             Use this form if you are trying to make something clearer for people:
             a coaching idea, leadership problem, parent education resource,
@@ -103,7 +103,7 @@ type ContactResponse = {
 
           }
           <form
-            id="belonging-systems-form"
+            id="belonging-systems-form" method="post" action="/api/contact"
             [attr.name]="formName"
             (submit)="onSubmit($event)"
             class="bg-[#FCF5EF] p-5 text-[#07111F] sm:p-7 lg:p-9"
@@ -114,6 +114,11 @@ type ContactResponse = {
               [value]="formName"
             />
 
+            @if (page) {
+              @for (key of attribution; track key) {
+                <input type="hidden" [name]="key" [value]="page[key]" />
+              }
+            }
             <p class="hidden">
               <label>
                 Do not fill this out if you're human:
@@ -150,7 +155,7 @@ type ContactResponse = {
                   autocomplete="name"
                   required
                   placeholder="Your name"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -165,7 +170,7 @@ type ContactResponse = {
                   autocomplete="email"
                   required
                   placeholder="you@example.com"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -181,7 +186,7 @@ type ContactResponse = {
                   autocomplete="tel"
                   required
                   placeholder="Your phone number"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -194,7 +199,7 @@ type ContactResponse = {
                   name="role"
                   type="text"
                   placeholder="Coach, founder, parent, leader, operator..."
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -208,7 +213,7 @@ type ContactResponse = {
                     id="interest"
                     name="interest"
                     required
-                    class="col-start-1 row-start-1 w-full appearance-none border-0 bg-transparent px-0 py-2.5 pr-10 text-base text-[#07111F] outline-none focus:ring-0"
+                    class="col-start-1 row-start-1 w-full appearance-none border-0 bg-transparent px-0 py-2.5 pr-10 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] focus:ring-0"
                   >
                     <option value="">Choose one</option>
                     <option value="teach-clearly">
@@ -253,7 +258,7 @@ type ContactResponse = {
                 <select
                   id="stage"
                   name="stage"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] focus:ring-0"
                 >
                   <option value="">Choose one</option>
                   <option value="idea">Idea / early shape</option>
@@ -273,7 +278,7 @@ type ContactResponse = {
                   name="website"
                   type="text"
                   placeholder="Optional URL or reference"
-                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full border-0 bg-transparent px-0 py-2.5 text-base text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 />
               </div>
 
@@ -288,14 +293,14 @@ type ContactResponse = {
                   [rows]="page ? 3 : 8"
                   required
                   [placeholder]="page ? 'A sentence or two is enough.' : 'What is happening now? Who is it for? What do people need to understand, feel, do, or use differently? What would a better version make possible?'"
-                  class="mt-2 block w-full resize-y border-0 bg-transparent px-0 py-2.5 text-base leading-7 text-[#07111F] outline-none placeholder:text-[#607089] focus:ring-0"
+                  class="mt-2 block w-full resize-y border-0 bg-transparent px-0 py-2.5 text-base leading-7 text-[#07111F] focus-visible:outline-2 focus-visible:outline-[#0056a6] placeholder:text-[#607089] focus:ring-0"
                 ></textarea>
               </div>
             </div>
 
             @if (submitError()) {
               <div
-                class="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-700"
+                role="alert" class="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-700"
               >
                 {{ submitError() }}
               </div>
@@ -303,14 +308,18 @@ type ContactResponse = {
 
             <div class="mt-8 flex flex-col gap-5 border-t border-[#07111F]/12 pt-7 sm:flex-row sm:items-center sm:justify-between">
               <p class="max-w-lg text-sm leading-6 text-[#26384F]">
-                You do not need a polished brief. Start with the situation. I
-                will read it directly and reply like a person.
+                @if (page) {
+                  {{ page.city === 'London' ? 'Based in London, Ontario.' : 'Remote delivery from London, Ontario.' }}
+                  Ask for a project estimate or a four-week support plan.
+                } @else {
+                  You do not need a polished brief. Start with the situation. I will read it directly and reply like a person.
+                }
               </p>
 
               <button
                 type="submit"
                 [disabled]="isSubmitting()"
-                class="group inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#FE7235] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_18px_48px_rgba(254,114,53,0.30)] transition hover:-translate-y-0.5 hover:bg-[#FEA735] hover:text-[#07111F] disabled:cursor-not-allowed disabled:opacity-60"
+                class="group inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#FE7235] px-7 py-3.5 text-sm font-semibold text-[#07111F] shadow-[0_18px_48px_rgba(254,114,53,0.30)] transition hover:-translate-y-0.5 hover:bg-[#FEA735] hover:text-[#07111F] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {{ isSubmitting() ? 'Sending…' : 'Send enquiry' }}
                 <span
@@ -329,6 +338,7 @@ type ContactResponse = {
   styles: [],
 })
 export class LeadForm {
+  protected readonly attribution = ['keyword', 'service', 'adjective', 'city', 'province', 'location', 'region', 'slug', 'url'] as const;
   protected readonly page = inject(SERVICE_PAGE, { optional: true });
   protected readonly formName = this.page ? this.page.keyword : 'belonging-systems-conversation';
   private readonly analytics = inject(AnalyticsService);
@@ -363,14 +373,10 @@ export class LeadForm {
 
     const formData = new FormData(form);
     if (this.page) {
-      for (const key of ['keyword', 'service', 'adjective', 'city', 'province', 'location', 'region', 'slug', 'url'] as const) {
+      for (const key of this.attribution) {
         formData.set(key, this.page[key]);
       }
-      const query = new URLSearchParams(window.location.search);
-      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
-        const value = query.get(key);
-        if (value) formData.set(key, value.slice(0, 150));
-      }
+      for (const [key, value] of Object.entries(this.analytics.campaign)) formData.set(key, value);
     }
     const payload = Object.fromEntries(formData.entries());
 
@@ -385,16 +391,16 @@ export class LeadForm {
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: (response) => {
-          if (!response.ok) {
+          if (!response?.ok) {
             this.submitError.set('Something went wrong. Please try again.');
             this.analytics.trackEvent('contact_form_submit_error', {
               form_name: this.formName,
-              error_type: response.error || 'unknown',
+              error_type: response?.error || 'unknown',
             });
             return;
           }
 
-          this.analytics.trackLeadGenerated(this.formName);
+          this.analytics.trackLeadGenerated(this.formName, this.page);
           void this.router.navigateByUrl('/thank-you');
         },
         error: () => {

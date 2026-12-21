@@ -163,6 +163,8 @@ const DEFAULT_FRAGMENT_SHADER = `
   template: `
     <section
       #heroSection
+      [class.commercial]="!!page"
+      [class.reading]="reading()"
       class="relative z-10 text-white"
       [style.min-height]="sceneHeight()"
     >
@@ -183,7 +185,7 @@ const DEFAULT_FRAGMENT_SHADER = `
           class="absolute inset-0 bg-gradient-to-b from-slate-950/20 via-transparent to-black/65"
         ></div>
 
-        <div class="absolute inset-0">
+        <div class="absolute inset-0 story">
           <div
             class="mx-auto flex h-full max-w-7xl items-start px-6 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16 md:items-end md:pt-36 md:pb-24 lg:px-8 lg:pb-32"
           >
@@ -238,6 +240,7 @@ const DEFAULT_FRAGMENT_SHADER = `
 
                   @if (frame.actions?.length) {
                     <div
+                      [attr.inert]="!reading() && frameStates()[frameIndex].ctaOpacity < 0.1 ? '' : null"
                       class="mt-10 flex flex-wrap items-center gap-3 sm:gap-4"
                       [style.opacity]="frameStates()[frameIndex].ctaOpacity"
                     >
@@ -278,9 +281,23 @@ const DEFAULT_FRAGMENT_SHADER = `
       </div>
     </section>
   `,
-  styles: [],
+  styles: `
+    .reading, .reading .story > div > div { min-height: 0 !important }
+    .reading .sticky, .reading .story, .reading article {
+      position: relative; height: auto; opacity: 1 !important;
+      transform: none !important; filter: none !important; pointer-events: auto !important;
+    }
+    .reading canvas { display: none }
+    .reading .story > div { height: auto; padding-bottom: 22vh }
+    .reading article { margin-bottom: 3rem }
+    .reading article > div { opacity: 1 !important }
+    @media (max-width: 420px) {
+      .commercial article h1, .commercial article h2 { font-size: clamp(1.65rem, 8vw, 2.25rem) }
+    }
+  `,
 })
 export class ScrollExperienceShell implements AfterViewInit {
+  protected readonly reading = signal(false);
   private isDestroyed = false;
 
   @ViewChild('heroSection', { static: true })
@@ -394,6 +411,18 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     this.updateViewportWidth();
 
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 660px)');
+    const updateMode = () => {
+      this.reading.set(motion.matches);
+      if (!motion.matches && !this.gl) this.startShaderScene();
+    };
+    motion.addEventListener('change', updateMode);
+    this.destroyRef.onDestroy(() => motion.removeEventListener('change', updateMode));
+    if (motion.matches) {
+      this.reading.set(true);
+      return;
+    }
+
     const start = () => {
       if (this.isDestroyed) {
         return;
@@ -409,7 +438,7 @@ export class ScrollExperienceShell implements AfterViewInit {
             return;
           }
 
-          this.startShaderScene();
+          if (!this.reading() && !this.gl) this.startShaderScene();
         });
       });
     };
@@ -468,6 +497,7 @@ export class ScrollExperienceShell implements AfterViewInit {
       return;
     }
 
+    if (this.page) element.focus({ preventScroll: true });
     const absoluteTop = window.scrollY + element.getBoundingClientRect().top;
 
     if (targetId === 'project-inquiry-panel' && this.isMobile()) {
@@ -482,7 +512,7 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     window.scrollTo({
       top: Math.max(0, absoluteTop - headerOffset),
-      behavior: 'smooth',
+      behavior: this.reading() ? 'auto' : 'smooth',
     });
   }
 
@@ -549,6 +579,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     });
 
     if (!gl) {
+      this.reading.set(true);
       return;
     }
 
@@ -564,12 +595,14 @@ export class ScrollExperienceShell implements AfterViewInit {
     );
 
     if (!vertexShader || !fragmentShader) {
+      this.reading.set(true);
       return;
     }
 
     const program = this.createProgram(gl, vertexShader, fragmentShader);
 
     if (!program) {
+      this.reading.set(true);
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
       return;
@@ -578,6 +611,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     const positionBuffer = gl.createBuffer();
 
     if (!positionBuffer) {
+      this.reading.set(true);
       gl.deleteProgram(program);
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
@@ -601,6 +635,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     this.resolutionLocation = gl.getUniformLocation(program, 'iResolution');
 
     const onScroll = (): void => {
+      if (this.reading()) return;
       this.updateSceneFromScroll();
       this.scheduleRender();
     };
@@ -774,6 +809,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     const program = gl.createProgram();
 
     if (!program) {
+      this.reading.set(true);
       return null;
     }
 

@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject, DOCUMENT } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'bretta-thank-you',
   imports: [RouterLink],
   template: `
-    <main class="min-h-screen bg-black text-white">
+    <div class="min-h-screen bg-black text-white">
       <section class="relative isolate flex min-h-screen items-center overflow-hidden px-6 py-24 lg:px-8">
         <!-- Background surfaces -->
         <div class="absolute inset-0 bg-[#08040f]"></div>
@@ -56,8 +56,15 @@ import { RouterLink } from '@angular/router';
           </div>
         </div>
       </section>
-    </main>
+    </div>
   `,
   styles: [],
 })
-export class ThankYou {}
+export class ThankYou {
+  constructor() {
+    const doc = inject(DOCUMENT);
+    const robots = doc.querySelector<HTMLMetaElement>('meta[name="robots"]')!;
+    robots.content = 'noindex, follow';
+    inject(DestroyRef).onDestroy(() => robots.content = 'index, follow, max-image-preview:large');
+  }
+}

@@ -303,7 +303,12 @@
     "city": "Toronto",
     "areaA": "Scarborough",
     "areaB": "Etobicoke",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Mississauga",
+      "Markham",
+      "Pickering"
+    ]
   },
   {
     "city": "Mississauga",
@@ -387,7 +392,10 @@
     "city": "Bowmanville",
     "areaA": "Courtice",
     "areaB": "Newcastle",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Oshawa"
+    ]
   },
   {
     "city": "Oakville",
@@ -423,7 +431,11 @@
     "city": "Grimsby",
     "areaA": "Beamsville",
     "areaB": "Stoney Creek",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Hamilton",
+      "St. Catharines"
+    ]
   },
   {
     "city": "St. Catharines",
@@ -465,13 +477,19 @@
     "city": "Collingwood",
     "areaA": "Wasaga Beach",
     "areaB": "Stayner",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Barrie"
+    ]
   },
   {
     "city": "Midland",
     "areaA": "Penetanguishene",
     "areaB": "Tay",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Orillia"
+    ]
   },
   {
     "city": "Innisfil",
@@ -501,49 +519,75 @@
     "city": "Cobourg",
     "areaA": "Port Hope",
     "areaB": "Grafton",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Peterborough"
+    ]
   },
   {
     "city": "Belleville",
     "areaA": "Trenton",
     "areaB": "Prince Edward County",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Cobourg"
+    ]
   },
   {
     "city": "Kingston",
     "areaA": "Amherstview",
     "areaB": "Gananoque",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Brockville"
+    ]
   },
   {
     "city": "Brockville",
     "areaA": "Prescott",
     "areaB": "Gananoque",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Kingston"
+    ]
   },
   {
     "city": "Cornwall",
     "areaA": "Long Sault",
     "areaB": "Alexandria",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Brockville"
+    ]
   },
   {
     "city": "Ottawa",
     "areaA": "Kanata",
     "areaB": "Orléans",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Carleton Place"
+    ]
   },
   {
     "city": "Carleton Place",
     "areaA": "Almonte",
     "areaB": "Perth",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Ottawa",
+      "Smiths Falls"
+    ]
   },
   {
     "city": "Smiths Falls",
     "areaA": "Perth",
     "areaB": "Merrickville",
-    "region": "Rest of Ontario"
+    "region": "Rest of Ontario",
+    "nearby": [
+      "Carleton Place",
+      "Brockville"
+    ]
   },
   {
     "city": "Pembroke",

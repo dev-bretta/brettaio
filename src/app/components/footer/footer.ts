@@ -4,7 +4,11 @@ import { Component } from '@angular/core';
   selector: 'bretta-footer',
   template: `
     <footer class="border-t border-white/10 bg-[#05070D]">
-      <div class="mx-auto max-w-7xl overflow-hidden px-6 py-6">
+      <div class="mx-auto max-w-7xl overflow-hidden px-6 pt-6 pb-48 md:pb-6">
+        <nav aria-label="Explore Bretta" class="mb-6 flex flex-wrap justify-center gap-6 text-white">
+          <a class="py-3 underline" href="/services">Compare services</a>
+          <a class="py-3 underline" href="/locations">Ontario locations</a>
+        </nav>
         <p class="text-center text-sm/6 text-[#9FB2C7]">
           © 2026 Bretta Etc Ltd. All rights reserved.
         </p>
