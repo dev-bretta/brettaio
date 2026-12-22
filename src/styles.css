@@ -1,11 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+
 
 @import 'tailwindcss';
 
 html { scroll-padding-top: 5rem }
 @media (max-width: 767px) {
   html { scroll-padding-bottom: 10rem }
-  bretta-catalogue, bretta-lead-form { overflow-wrap: anywhere }
+  bretta-lead-form { overflow-wrap: anywhere }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important }

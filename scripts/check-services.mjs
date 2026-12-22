@@ -1,191 +1,201 @@
-// Run after npm run build. Inspect the rendered DOM, never the hydration payload.
+// Run after npm run build. Compare rendered markup independently of Angular transfer state.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { gunzipSync } from 'node:zlib';
 import { parse } from 'parse5';
-import { JSDOM } from 'jsdom';
+import { reqHandler } from '../dist/brettaio/server/server.mjs';
+
+import { execFileSync } from 'node:child_process';
+import { availableParallelism } from 'node:os';
+import { isMainThread, Worker, workerData, parentPort } from 'node:worker_threads';
+import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const read = (path) => readFileSync(path, 'utf8');
-const base = 'https://bretta.io/';
-const output = 'dist/brettaio/browser/';
-const pages = JSON.parse(read('.generated/service-pages.json'));
-const hubs = JSON.parse(read('.generated/directories.json'));
-const all = [...hubs, ...pages];
-const paths = new Set(['/', ...all.map((p) => '/' + p.slug)]);
-const unique = (items, key) => new Set(items.map((p) => p[key])).size;
-assert.equal(paths.size, 5123);
-assert.equal(pages.length, 5000);
-assert.equal(unique(pages, 'service'), 20);
-assert.equal(unique(pages, 'keyword'), 50);
-assert.equal(unique(pages, 'city'), 100);
-assert.equal(pages.filter((p) => p.region === 'Southwestern Ontario').length, 2500);
-for (const key of ['title', 'description', 'url']) assert.equal(unique(all, key), all.length, key);
-assert.equal(unique(pages, 'pricing'), 50);
-assert.equal(unique(pages, 'brief'), 50);
-assert.equal(new Set(pages.map((p) => JSON.stringify(p.frames))).size, 5000);
-assert.equal(new Set(pages.map((p) => p.frames[2].bodyLines[0])).size, 5000);
-
-// Compare substantive offer copy without labels, locations or URL strings.
-const intents = new Map();
-for (const p of pages) {
-  const core = [0, 1, 3].map(i => p.frames[i].bodyLines.join(' ')).join(' ').toLowerCase();
-  const group = intents.get(core) ?? [];
-  group.push(p);
-  intents.set(core, group);
-}
-assert.equal(intents.size, 50, 'Different offers must have distinct core narratives');
-for (const group of intents.values()) {
-  assert.equal(unique(group, 'city'), 100);
-  assert.equal(unique(group, 'keyword'), 1);
-  assert(group.every(p => !p.indexable), 'Review shared market content before indexing');
-}
-assert.match(read(output+'thank-you/index.html'), /name="robots" content="noindex/);
-
-function locations(path, root) {
-  const { window } = new JSDOM(read(output + path), { contentType: 'text/xml' });
-  const doc = window.document;
-  assert.equal(doc.documentElement.localName, root);
-  assert.equal(doc.documentElement.namespaceURI, 'http://www.sitemaps.org/schemas/sitemap/0.9');
-  const urls = Array.from(doc.querySelectorAll('loc'), (n) => n.textContent);
-  window.close();
-  assert.ok(urls.length && urls.every((u) => u.startsWith(base)), path);
-  assert.equal(new Set(urls).size, urls.length, path);
-  return urls;
-}
-const maps = locations('sitemap.xml', 'sitemapindex');
-assert.equal(maps.length, 21);
-const listed = maps.flatMap((url) => locations(url.slice(base.length), 'urlset'));
-assert.equal(listed.length, 23);
-assert.deepEqual(
-  new Set(listed),
-  new Set([base, ...all.filter((p) => p.indexable).map((p) => p.url)]),
-);
-assert.match(read(output + 'robots.txt'), /Sitemap: https:\/\/bretta\.io\/sitemap.xml/);
-
-function elements(html) {
-  const tags = new Map();
-  function walk(node) {
-    if (node.nodeName === '#text') return node.value;
-    if (node.tagName === 'style') return '';
-    const text = (node.childNodes ?? []).map(walk).join('').replace(/\s+/g, ' ');
-    if (node.tagName) {
-      if (!tags.has(node.tagName)) tags.set(node.tagName, []);
-      tags
-        .get(node.tagName)
-        .push({
-          text: text.trim(),
-          ...Object.fromEntries(node.attrs.map((a) => [a.name, a.value])),
-        });
+const dist = 'dist/brettaio/';
+const manifest = JSON.parse(read(dist + 'server/commercial/manifest.json'));
+const { markets, offers } = JSON.parse(read('scripts/content/baseline.json'));
+const report = '.generated/sitemap-audit.json';
+const server = createServer(reqHandler);
+let base;
+async function structure(path, page) {
+  const response = await fetch(base + path, { redirect: 'manual' });
+  assert.equal(response.status, 200, path);
+  assert.match(response.headers.get('content-type') ?? '', /^text\/html\b/, path);
+  assert.doesNotMatch(response.headers.get('x-robots-tag') ?? '', /noindex|none/i, path);
+  const html = await response.text();
+  assert.ok(html.includes('rel="canonical" href="https://bretta.io' + path + '"'), path);
+  assert.doesNotMatch(html, /BreadcrumbList|bretta-catalogue|href="\/(services|locations)/);
+  const tags = [];
+  const articles = [];
+  const meta = {};
+  const headings = [];
+  const schemas = [];
+  let title;
+  const text = (node) =>
+    node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join(' ');
+  function visit(node) {
+    if (node.tagName === 'meta') {
+      const attrs = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
+      meta[attrs.name ?? attrs.property] = attrs.content;
     }
-    return node.tagName === 'script' ? '' : text;
+    if (node.tagName === 'title' && node.namespaceURI.includes('xhtml')) title = text(node);
+    if (node.tagName === 'h1') headings.push(text(node).trim());
+    if (node.tagName === 'script' && node.attrs.some((a) => a.value === 'application/ld+json'))
+      schemas.push(JSON.parse(text(node)));
+    if (node.tagName === 'article') articles.push(node);
+    if (node.tagName === 'script' || node.tagName === 'style') return;
+    if (node.tagName)
+      tags.push(node.tagName + ':' + (node.attrs.find((a) => a.name === 'class')?.value ?? ''));
+    for (const child of node.childNodes ?? []) visit(child);
+    if (node.tagName) tags.push('/');
   }
-  walk(parse(html));
-  return (name) => tags.get(name) ?? [];
+  visit(parse(html));
+  assert.equal(tags.filter((t) => t.startsWith('bretta-home:')).length, 1);
+  assert.equal(tags.filter((t) => t.startsWith('article:')).length, 5);
+  if (page) {
+    assert.equal(title, page.title, path);
+    assert.deepEqual(headings, [page.name], path);
+    assert.match(meta.robots, /^index,/, path);
+    assert.doesNotMatch(meta.robots, /noindex|none/i, path);
+    for (const prefix of ['og:', 'twitter:']) {
+      assert.equal(meta[prefix + 'title'], page.title, path);
+      assert.equal(meta[prefix + 'url'], page.url, path);
+      assert.equal(meta[prefix + 'description'], page.description, path);
+      assert.ok(meta[prefix + 'image:alt'].includes(page.name), path);
+    }
+    assert.equal(meta.description, page.description, path);
+    const service = schemas.flatMap((s) => s['@graph'] ?? []).find((s) => s['@type'] === 'Service');
+    assert.equal(service?.url, page.url, path);
+    assert.equal(service.serviceType, page.service, path);
+    assert.equal(service.areaServed.name, page.city + ', Ontario, Canada', path);
+    assert.doesNotMatch(articles.map(text).join(' '), /[{}]/, path);
+    const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+    assert.equal(page.slug, path.slice(1));
+    assert.equal(page.frames.length, articles.length);
+    articles.forEach((article, i) => {
+      const frame = page.frames[i];
+      const rendered = normalize(text(article));
+      assert.ok(frame.eyebrow.trim() && rendered.startsWith(frame.eyebrow), path);
+      for (const line of [frame.eyebrow, ...frame.titleLines, ...frame.bodyLines]) {
+        assert.ok(rendered.includes(normalize(line)), path + ' frame ' + i);
+      }
+    });
+  }
+  return tags;
 }
-const graph = new Map();
-let maxBytes = 0;
-for (const p of [{ slug: '', url: base, indexable: true }, ...all]) {
-  const html = read(output + (p.slug ? p.slug + '/' : '') + 'index.html');
-  maxBytes = Math.max(maxBytes, Buffer.byteLength(html));
-  const tags = elements(html);
-  function one(nodes) {
-    assert.equal(nodes.length, 1, p.url);
-    return nodes[0];
-  }
-  const meta = (key) => one(tags('meta').filter((m) => (m.property || m.name) === key)).content;
-  const heading = one(tags('h1')).text;
-  const title = one(tags('title')).text;
-  const desc = meta('description');
-  assert.equal(one(tags('link').filter((l) => l.rel === 'canonical')).href, p.url, p.slug);
-  assert.equal(meta('robots').split(',')[0], p.indexable ? 'index' : 'noindex', p.slug);
-  for (const prefix of ['og:', 'twitter:']) {
-    for (const [key, value] of Object.entries({
-      url: p.url,
-      title,
-      description: desc,
-      image: base + 'qualified-1024.webp',
-      'image:alt': 'Illustration of website screens connected across a map at dusk',
-    }))
-      assert.equal(meta(prefix + key), value, p.slug + ' ' + key);
-  }
-  assert.equal(meta('og:image:height'), '683');
-  assert.equal(meta('og:image:width'), '1024');
-  assert.equal(meta('twitter:card'), 'summary_large_image');
-  const schema = JSON.parse(
-    one(tags('script').filter((s) => s.type === 'application/ld+json')).text,
-  )['@graph'];
-  const type = (name) => one(schema.filter((e) => e['@type'] === name));
-  const org = type('Organization');
-  assert.equal(org['@id'], base + '#organization');
-  const links = new Set(
-    tags('a')
-      .map((a) => a.href?.split('#')[0])
-      .filter((h) => h?.startsWith('/')),
+async function retiredChecks() {
+  const services = new Set(
+    Object.values(JSON.parse(read('scripts/content/legacy.json'))).map((o) => o.service),
   );
-  for (const path of links) assert(paths.has(path), p.url + ' -> ' + path);
-  graph.set('/' + p.slug, links);
-  if (!p.slug) continue;
-  assert.equal(heading, p.name, p.slug);
-  assert.equal(title, p.title, p.slug);
-  assert.equal(desc, p.description, p.slug);
-  assert.deepEqual(
-    type('BreadcrumbList').itemListElement,
-    p.crumbs.map((c, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: c.name,
-      item: base + c.path.slice(1),
-    })),
+  const retired = [
+    '/services',
+    '/locations',
+    ...markets.map((city) => '/locations-' + city + '-ontario'),
+    ...Array.from(services, (service) => '/services-' + service + '-ontario'),
+  ];
+  assert.equal(retired.length, 122);
+  for (const path of [
+    ...retired,
+    '/services/compare',
+    '/compare-ontario',
+    '/api/commercial/services-web-development-ontario',
+  ]) {
+    const res = await fetch(base + path, { redirect: 'manual' });
+    assert.equal(res.status, 404, path);
+    await res.body.cancel();
+  }
+}
+async function checkPairs(pairs) {
+  const home = await structure('/');
+  let count = 0;
+  for (const pair of pairs) {
+    const data = gunzipSync(readFileSync(dist + 'server/commercial/' + pair + '.json.gz'));
+    assert.equal(createHash('sha256').update(data).digest('hex'), manifest.fingerprints[pair]);
+    const pages = new Map(JSON.parse(data).map((p) => [p.slug, p]));
+    assert.equal(pages.size, 100);
+    for (const city of markets) {
+      const slug = pair + '-' + city + '-ontario';
+      const page = pages.get(slug);
+      assert.ok(page && page.indexable && page.url === 'https://bretta.io/' + slug, slug);
+      assert.deepEqual(await structure('/' + slug, page), home, slug);
+      count++;
+    }
+  }
+  return count;
+}
+async function validate() {
+  const audit = JSON.parse(
+    execFileSync('python3', ['scripts/check-sitemaps.py'], { encoding: 'utf8' }),
   );
-  if (p.service) {
-    const service = type('Service');
-    assert.equal(service.provider['@id'], org['@id']);
-    assert.equal(service.url, p.url);
-    assert.equal(service.serviceType, p.keyword ?? p.service);
-    assert.equal(
-      service.areaServed.name,
-      p.city ? p.city + ', Ontario, Canada' : 'Ontario, Canada',
+  for (const file of [...audit.files, 'robots.txt']) {
+    const res = await fetch(base + '/' + file, { redirect: 'manual' });
+    assert.equal(res.status, 200, file);
+    assert.match(
+      res.headers.get('content-type'),
+      file.endsWith('.xml') ? /^(application|text)\/xml\b/ : /^text\/plain\b/,
+      file,
     );
+    assert.equal(await res.text(), read(dist + 'browser/' + file), file);
   }
-  if (p.kind === 'directory') {
-    for (const g of p.groups) for (const item of g.links) assert(links.has(item.path), p.slug);
-    continue;
-  }
-  assert.equal(tags('article').length, 5, p.slug);
-  p.frames.forEach((f, i) => {
-    for (const line of [f.eyebrow, ...f.titleLines, ...f.bodyLines])
-      assert(tags('article')[i].text.includes(line), p.slug + ' ' + line);
-  });
-  assert(
-    tags('details').some((d) => d.text.includes(p.pricing)),
-    p.slug,
+  assert.equal(offers.length * markets.length, 5000);
+  assert.ok(offers.every((pair) => manifest.pairs.includes(pair)));
+  await retiredChecks();
+  const n = Math.min(6, availableParallelism());
+  console.log('Validating', manifest.pairs.length * markets.length, 'rendered routes with', n, 'workers');
+  const tasks = Array.from(
+    { length: n },
+    (_, i) =>
+      new Promise((resolve, reject) => {
+        const worker = new Worker(new URL(import.meta.url), {
+          workerData: manifest.pairs.filter((_, j) => j % n === i),
+          stdout: true,
+        });
+        // Keep per-request access logs out of the test output.
+        worker.stdout.resume();
+        worker.on('error', reject);
+        let count;
+        worker.on('message', (value) => (count = value));
+        worker.on('exit', (code) =>
+          code || !count ? reject(new Error('Failed render worker ' + i)) : resolve(count),
+        );
+      }),
   );
-  assert(
-    tags('details').some((d) => d.text.includes(p.answer)),
-    p.slug,
+  const validated = (await Promise.all(tasks)).reduce((a, b) => a + b, 0);
+  assert.equal(validated, manifest.pairs.length * 100);
+  const result = {
+    ...audit,
+    validated,
+    original: 5000,
+    retired404: 122,
+    frames: validated * 5,
+    workers: n,
+    passed: true,
+  };
+  writeFileSync(report, JSON.stringify(result, null, 2) + '\n');
+  console.log(
+    'PASS',
+    validated,
+    'Home DOM, content, metadata and canonical URLs,',
+    audit.uniqueUrls,
+    'mapped URLs,',
+    audit.files.length,
+    'XML files',
   );
-  for (const item of [p.market, ...p.nearby, ...p.related]) assert(links.has(item.path), item.path);
-  assert.equal(one(tags('form')).name, p.keyword);
-  const inputs = [...tags('input'), ...tags('textarea'), ...tags('select')];
-  assert.deepEqual(
-    inputs.filter((i) => i.type !== 'hidden' && i.name !== 'bot-field').map((i) => i.name),
-    ['name', 'email', 'message'],
-  );
-  for (const key of ['name', 'email', 'message']) {
-    assert('required' in one(inputs.filter((i) => i.name === key)));
-    const label = one(tags('label').filter((l) => l.for === key));
-    if (key === 'message') assert.equal(label.text, p.brief);
-  }
-  for (const key of ['keyword', 'service', 'city', 'adjective', 'location', 'slug', 'url'])
-    assert.equal(one(inputs.filter((i) => i.name === key)).value, p[key], p.slug + ' ' + key);
 }
-const reached = new Set(['/']);
-for (const from of reached) for (const path of graph.get(from)) reached.add(path);
-assert.equal(reached.size, paths.size);
-console.log('PASS', {
-  pages: pages.length,
-  hubs: hubs.length,
-  reachable: reached.size,
-  indexable: listed.length,
-  maps: maps.length,
-  maxBytes,
-});
+try {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  base = 'http://127.0.0.1:' + server.address().port;
+  if (isMainThread) await validate();
+  else parentPort.postMessage(await checkPairs(workerData));
+} catch (error) {
+  if (isMainThread)
+    writeFileSync(report, JSON.stringify({ passed: false, error: String(error.stack) }, null, 2));
+  console.error(error);
+  process.exitCode = 1;
+} finally {
+  server.close();
+}

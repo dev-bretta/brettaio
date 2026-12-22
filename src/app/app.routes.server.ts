@@ -17,13 +17,9 @@ export const serverRoutes: ServerRoute[] = [
   {
     path: ':serviceSlug',
     renderMode: RenderMode.Prerender,
-    fallback: PrerenderFallback.None,
+    fallback: PrerenderFallback.Server,
     async getPrerenderParams() {
       return slugs.map(serviceSlug => ({ serviceSlug }));
     },
-  },
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender,
   },
 ];

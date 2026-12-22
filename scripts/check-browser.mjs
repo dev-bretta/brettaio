@@ -1,0 +1,184 @@
+// Optional developer tooling. Resolve Playwright from the workspace or local testing cache.
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { writeFileSync, globSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { reqHandler } from '../dist/brettaio/server/server.mjs';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(
+  require.resolve('playwright-core', { paths: [process.cwd(), '.generated/testing'] }),
+);
+const server = createServer(reqHandler).listen(0, '127.0.0.1');
+await once(server, 'listening');
+const base = 'http://127.0.0.1:' + server.address().port;
+const ids = ['connection', 'gratitude', 'kindness', 'presence', 'systems-belonging'];
+const slugs = [
+  'affordable-web-development-london-ontario',
+  'professional-web-design-toronto-ontario',
+  'mobile-first-web-design-london-ontario',
+  'reliable-website-maintenance-london-ontario',
+];
+const report = { checks: [], transfers: [] };
+let browser;
+try {
+  browser = await chromium.launch({
+    executablePath:
+      process.env.CHROME_PATH ||
+      globSync(
+        process.env.HOME +
+          '/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell',
+      )
+        .sort()
+        .at(-1),
+    args: ['--enable-unsafe-swiftshader'],
+  });
+  const records = await Promise.all(
+    slugs.map(async (slug) => {
+      const res = await fetch(base + '/api/commercial/' + slug);
+      assert.equal(res.status, 200, slug);
+      return res.json();
+    }),
+  );
+  for (const width of [390, 1280]) {
+    for (const [i, id] of ids.entries()) {
+      const tab = await browser.newPage({
+        viewport: { width, height: 850 },
+        serviceWorkers: 'block',
+      });
+      tab.setDefaultTimeout(10000);
+      const errors = [];
+      tab.on('pageerror', (e) => errors.push(e.message));
+      tab.on('console', (m) => {
+        if (m.type() === 'error' && /NG\d+/.test(m.text())) errors.push(m.text());
+      });
+      await tab.route('**/*', (r) =>
+        r
+          .request()
+          .url()
+          .startsWith(base + '/') && r.request().method() === 'GET'
+          ? r.continue()
+          : r.abort(),
+      );
+      // Cover every random branch deterministically without modifying app code.
+      await tab.addInitScript((value) => (Math.random = () => value), (i + 0.5) / ids.length);
+      const structure = () =>
+        tab
+          .locator('bretta-home')
+          .evaluate((el) =>
+            Array.from(el.querySelectorAll('*'), (n) => [
+              n.tagName,
+              n.className.toString(),
+              n.children.length,
+            ]),
+          );
+      const assertWidth = async () =>
+        assert.equal(
+          await tab.evaluate(() => document.documentElement.scrollWidth),
+          width,
+          tab.url(),
+        );
+      const head = async () =>
+        tab.evaluate(() => [
+          document.title,
+          document.querySelector('link[rel=canonical]').href,
+          document.querySelector('meta[name=description]').content,
+          document.querySelector('meta[property="og:url"]').content,
+        ]);
+      const navigate = async (record) => {
+        await tab.evaluate(
+          (path) => {
+            history.pushState({}, '', path);
+            window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+          },
+          record ? '/' + record.slug : '/',
+        );
+        await tab.waitForFunction(
+          (title) => document.title === title,
+          record?.title ?? homeHead[0],
+        );
+        assert.deepEqual(
+          await head(),
+          record ? [record.title, record.url, record.description, record.url] : homeHead,
+        );
+      };
+      let homeHead, before, after;
+      for (const record of [null, ...records]) {
+        const path = '/' + (record?.slug ?? '');
+        const response = await tab.goto(base + path);
+        assert.equal(response.status(), 200, path);
+        await tab.waitForSelector('bretta-' + id + '-scroll-experience canvas');
+        await tab.waitForFunction(() => {
+          const gl = document.querySelector('canvas')?.getContext('webgl');
+          return gl && gl.getParameter(gl.CURRENT_PROGRAM) && !gl.isContextLost();
+        });
+        await assertWidth();
+        if (!record) {
+          homeHead = await head();
+          before = await structure();
+        } else {
+          assert.deepEqual(await head(), [
+            record.title,
+            record.url,
+            record.description,
+            record.url,
+          ]);
+          assert.deepEqual(await structure(), before, path);
+          const text = await tab.locator('bretta-home article').allTextContents();
+          assert.equal(text.length, 5);
+          record.frames.forEach((f, j) => {
+            for (const line of [...f.titleLines, ...f.bodyLines]) {
+              assert.ok(
+                text[j].replace(/\s/g, '').includes(line.replace(/\s/g, '')),
+                path + ' frame ' + j,
+              );
+            }
+          });
+        }
+        if (i === 0) {
+          const transfer = await tab.evaluate(() => {
+            const entries = ['navigation', 'resource']
+              .flatMap((type) => performance.getEntriesByType(type))
+              .filter((e) => e.name.startsWith(location.origin + '/'));
+            const bytes = (items) => items.reduce((total, e) => total + e.transferSize, 0);
+            return {
+              totalBytes: bytes(entries),
+              documentBytes: bytes(entries.filter((e) => e.entryType === 'navigation')),
+              jsBytes: bytes(entries.filter((e) => e.name.endsWith('.js'))),
+              requests: entries.length,
+            };
+          });
+          report.transfers.push({ path, width, ...transfer });
+        }
+        await tab.evaluate(() => scrollTo(0, document.body.scrollHeight));
+        await tab.waitForSelector('bretta-lead-form textarea');
+        await assertWidth();
+        if (!record) after = await structure();
+        else {
+          const fields = await tab
+            .locator('bretta-lead-form :is(input,textarea,select):visible')
+            .evaluateAll((nodes) => nodes.map((n) => n.name));
+          assert.deepEqual(fields, ['name', 'email', 'message']);
+          assert.ok((await tab.locator('bretta-lead-form').textContent()).includes(record.brief));
+          assert.deepEqual(await structure(), after, path);
+        }
+        report.checks.push({ width, id, path });
+      }
+      await navigate(records[1]);
+      await navigate(null);
+      await navigate(records[0]);
+      assert.deepEqual(errors, []);
+      await tab.close();
+    }
+  }
+  writeFileSync('.generated/browser-report.json', JSON.stringify(report, null, 2));
+  console.log('PASS', report.checks.length, 'browser checks', report.transfers);
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
+} finally {
+  await browser?.close();
+  server.close();
+  server.closeAllConnections();
+}

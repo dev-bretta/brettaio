@@ -53,3 +53,5 @@ Thumbs.db
 /public/service-data/
 /public/sitemaps/
 /src/app/site/service-slugs.json
+__pycache__/
+/CONTENT-AUDIT.json

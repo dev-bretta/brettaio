@@ -1,10 +1,5 @@
 import type { ScrollExperienceFrame } from '../components/home-scroll-experience/scroll-experience.types';
 
-export interface SiteLink {
-  path: string;
-  name: string;
-}
-
 interface PageHead {
   slug: string;
   url: string;
@@ -12,29 +7,19 @@ interface PageHead {
   title: string;
   description: string;
   indexable: boolean;
-  crumbs: SiteLink[];
-}
-
-export interface DirectoryPage extends PageHead {
-  kind: 'directory';
-  service?: string;
-  city?: string;
-  markets?: { name: string; slug: string }[];
-  groups: {
-    title: string;
-    links: SiteLink[];
-    body?: string;
-    method?: string;
-    check?: string;
-    pricing?: string;
-    objection?: string;
-    answer?: string;
-    prefix?: string;
-  }[];
 }
 
 export interface ServicePage extends PageHead {
-  kind: 'landing';
+  adjectiveId: string;
+  keywordId: string;
+  serviceId: string;
+  marketId: string;
+  motivation: string;
+  narrativeId: string;
+  narrativeVersion: string;
+  reviewed: boolean;
+  legacy: boolean;
+  submit: string;
   keyword: string;
   service: string;
   adjective: string;
@@ -44,12 +29,9 @@ export interface ServicePage extends PageHead {
   region: string;
   brief: string;
   frames: ScrollExperienceFrame[];
-  pricing: string;
-  objection: string;
-  answer: string;
-  related: SiteLink[];
-  nearby: SiteLink[];
-  market: SiteLink;
 }
 
-export type CataloguePage = ServicePage | DirectoryPage;
+export const attributionFields = [
+  'keyword', 'service', 'adjective', 'city', 'province', 'location', 'region', 'slug', 'url',
+  'adjectiveId', 'keywordId', 'serviceId', 'marketId', 'motivation', 'narrativeId', 'narrativeVersion',
+] as const;

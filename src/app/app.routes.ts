@@ -21,8 +21,4 @@ export const routes: Routes = [
     resolve: { servicePage: resolveServicePage },
     loadComponent: () => import('./pages/home/home').then(m => m.Home),
   },
-  {
-    path: '**',
-    redirectTo: '',
-  },
 ];
