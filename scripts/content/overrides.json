@@ -1,0 +1,123 @@
+{
+  "affordable-web-development-london-ontario": {
+    "id": "one-more-customer",
+    "motivation": "cost-of-inaction",
+    "description": "Affordable web development in London, Ontario. I build and measure the path from a Google search to a qualified enquiry. What would one more customer be worth?",
+    "brief": "What would you like your website to achieve?",
+    "frames": [
+      [
+        "How much is your website costing you?",
+        "It's live. It looks good. But is it working?",
+        "When someone in London searches for the very service you provide, finds your website and leaves without making an enquiry, how much business have you just lost?"
+      ],
+      [
+        "Someone got that job.",
+        "They searched. They compared. They made a decision.",
+        "Somewhere in London, another business answered their questions, earned their confidence and made it incredibly easy for them to take the next step.",
+        "What made the difference?"
+      ],
+      [
+        "A better website shouldn't cost a fortune.",
+        "You have a business to run. Bills to pay. Customers to look after.",
+        "I build affordable websites around the services you sell, the customers you're looking to attract and the enquiries you actually want to receive, so every dollar you invest has a purpose."
+      ],
+      [
+        "From an idea to a working website. In days.",
+        "I design it. I develop it. I put it to work.",
+        "From the moment someone discovers your business through Google, through to the moment an enquiry reaches your inbox, I build and measure the entire experience so we can understand what's generating business and where there's room to improve."
+      ],
+      [
+        "What would one more customer be worth?",
+        "One additional booking. One accepted quote. One new relationship.",
+        "If your website could consistently introduce your business to more of the right people in London, what would that mean for you over the next twelve months?"
+      ]
+    ]
+  },
+  "professional-web-design-toronto-ontario": {
+    "id": "editorial",
+    "motivation": "sign-off",
+    "brief": "What do people call to ask before they visit?",
+    "description": "Professional web design in Toronto. Make hours, directions and booking details easy to find and test the journey on a real phone.",
+    "frames": [
+      [
+        "Are you open?",
+        "A simple question. Somebody in Scarborough has just enough time to get to you. They think."
+      ],
+      [
+        "They’ve got the address.",
+        "They’ve got directions. Your website says you close at six. The booking page says the last appointment starts at four.",
+        "It’s ten past four. Would you make the trip?"
+      ],
+      [
+        "Design starts with the decision.",
+        "I put the time of the last appointment beside the hours, show whether you accept walk-ins and give someone holding a phone a way to check before they leave."
+      ],
+      [
+        "Try it at four minutes to four.",
+        "I test the booking screen on both sides of the cutoff, check the time zone and follow the confirmation through to the calendar you actually use."
+      ],
+      [
+        "What would you rather answer?",
+        "Another call about your hours? Or a question from someone who already knows when to come in and wants to talk about the work?"
+      ]
+    ]
+  },
+  "custom-business-intelligence-ottawa-ontario": {
+    "id": "editorial",
+    "motivation": "business-rules",
+    "brief": "Which two figures are hardest to reconcile before a hiring decision?",
+    "description": "Custom business intelligence for Ottawa businesses. Reconcile signed orders, invoices and payments before committing to another salary.",
+    "frames": [
+      [
+        "Can you afford to hire?",
+        "Sales says yes. Finance isn’t sure. You have two reports in front of you and a candidate waiting for an answer."
+      ],
+      [
+        "Both reports could be right.",
+        "Take a contract for work in Kanata. Signed in March. Billed in April. Paid in June. Which month did you earn the money?",
+        "Payroll comes due long before that argument is settled."
+      ],
+      [
+        "What has to be true by payday?",
+        "I build a reporting model around your payment terms, expected hours and cost of delivery, so you can see the difference between booked work and cash available for wages."
+      ],
+      [
+        "Move the payment back a month.",
+        "I trace the contract through the ledger with you, reconcile partial payments and credits, then show you which assumptions change the date you could take somebody on."
+      ],
+      [
+        "What would make you say yes?",
+        "An earlier deposit? Another signed order? You could leave the meeting knowing exactly which conversation to have next."
+      ]
+    ]
+  },
+  "affordable-web-development-windsor-ontario": {
+    "id": "editorial",
+    "motivation": "reuse",
+    "brief": "What question do you keep answering before you can price a job?",
+    "description": "Affordable web development in Windsor. Keep the parts of your website that work and improve the path from a service question to a useful quote request.",
+    "frames": [
+      [
+        "Do you need a whole new website?",
+        "Maybe you need one good answer. The one you gave over the phone this morning. And twice yesterday."
+      ],
+      [
+        "How many people never called?",
+        "A customer in Tecumseh needs a repair. Your website lists six services. Three sound about right.",
+        "You could sort it out in a minute, if you ever got to speak to them."
+      ],
+      [
+        "Start with that minute.",
+        "I turn the first questions you ask into a short guide on the page people already visit, keeping the rest of your website intact wherever it still works."
+      ],
+      [
+        "Try a job that could go either way.",
+        "I test the guide against past enquiries with you. If the answer depends on seeing the damage, I give the customer a way to send a photograph with the request."
+      ],
+      [
+        "What would a better first call be worth?",
+        "You know what needs fixing. You’ve seen the photograph. Imagine picking up the phone to talk about the price."
+      ]
+    ]
+  }
+}

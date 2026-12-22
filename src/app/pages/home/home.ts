@@ -1,5 +1,4 @@
-import { Catalogue } from './catalogue';
-import type { CataloguePage } from '../../site/service-pages';
+import type { ServicePage } from '../../site/service-pages';
 import { ActivatedRoute } from '@angular/router';
 import { SERVICE_PAGE, applyServiceHead } from '../../site/service-context';
 import { Component, inject } from '@angular/core';
@@ -9,38 +8,21 @@ import { LeadForm } from '../../components/lead-form/lead-form';
 
 @Component({
   selector: 'bretta-home',
-  imports: [HomeScrollExperienceHost, LeadForm, Catalogue],
+  imports: [HomeScrollExperienceHost, LeadForm],
   providers: [
     {
       provide: SERVICE_PAGE,
       useFactory: () => {
         const page = inject(ActivatedRoute).snapshot.data['servicePage'] as
-          | CataloguePage
+          | ServicePage
           | undefined;
-        return page?.kind === 'landing' ? page : null;
+        return page ?? null;
       },
     },
   ],
   template: `
-    @if (page?.kind !== 'directory') {
-      @if (page) {
-        <a
-          class="fixed right-5 top-5 z-50 rounded-full bg-black/80 px-4 py-3 text-sm text-white"
-          [href]="'/' + page.slug + '#service-details'"
-          (click)="details($event)"
-          >Project details ↓</a
-        >
-      } @else {
-        <h1 class="sr-only">Bretta · Websites, software and coaching by Brett Connell</h1>
-      }
-      <bretta-home-scroll-experience-host />
-    }
-    @if (page) {
-      <bretta-catalogue [page]="page" />
-      @if (page.kind === 'landing') {
-        <bretta-lead-form />
-      }
-    } @else {
+    <h1 class="sr-only">{{ page?.name ?? 'Bretta · Websites, software and coaching by Brett Connell' }}</h1>
+    <bretta-home-scroll-experience-host />
       <div class="relative z-20 mt-0 md:-mt-[18vh]">
         @defer (on viewport) {
           <bretta-lead-form />
@@ -58,7 +40,7 @@ import { LeadForm } from '../../components/lead-form/lead-form';
                   <h2
                     class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl"
                   >
-                    Did you want to start a conversation?
+                    {{ page?.brief ?? 'Did you want to start a conversation?' }}
                   </h2>
 
                   <p class="mt-6 max-w-2xl text-lg leading-8 text-white/80">
@@ -78,23 +60,15 @@ import { LeadForm } from '../../components/lead-form/lead-form';
           </section>
         }
       </div>
-    }
   `,
   styles: [],
 })
 export class Home {
   protected readonly page = inject(ActivatedRoute).snapshot.data['servicePage'] as
-    | CataloguePage
+    | ServicePage
     | undefined;
 
   constructor() {
     if (this.page) applyServiceHead(this.page);
-  }
-
-  protected details(event: Event) {
-    event.preventDefault();
-    const details = document.getElementById('service-details');
-    details?.focus({ preventScroll: true });
-    details?.scrollIntoView();
   }
 }

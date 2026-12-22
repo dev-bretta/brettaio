@@ -1,3 +1,4 @@
+import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
@@ -52,6 +53,7 @@ import { SystemsBelongingScrollExperience } from './systems-belonging-scroll-exp
   styles: [],
 })
 export class HomeScrollExperienceHost implements AfterViewInit {
+  private readonly analytics = inject(AnalyticsService);
   private readonly platformId = inject(PLATFORM_ID);
 
   protected readonly selectedExperienceId =
@@ -69,6 +71,7 @@ export class HomeScrollExperienceHost implements AfterViewInit {
       const selectedIndex = Math.floor(Math.random() * availableIds.length);
 
       this.selectedExperienceId.set(availableIds[selectedIndex]);
+      this.analytics.experience = this.selectedExperienceId();
     }, 0);
   }
 }

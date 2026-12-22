@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "affordable",
+    "name": "Affordable",
+    "principles": [
+      "judgement",
+      "ownership",
+      "ai",
+      "outcomes"
+    ],
+    "angles": [
+      {
+        "id": "first-investment",
+        "hook": "Where would you put the first dollar?",
+        "recognition": "You’ve got a figure in mind. The hard part is deciding where to spend it.",
+        "tensionTitle": "Every extra comes at a price.",
+        "tension": "A dollar spent on a guess is a dollar you can’t put towards the real problem.",
+        "turn": "One change first.",
+        "resolution": "I’ll price the smallest change that lets you judge the return.",
+        "confidence": "I separate the cost of doing the work from the cost of keeping it running.",
+        "closing": "Would you spend the next dollar?",
+        "outcome": "You’d have a reason to spend the next dollar. Or a good reason to keep it.",
+        "question": "What would justify spending money on {subject}?"
+      },
+      {
+        "id": "hidden-labour",
+        "hook": "What’s your time worth?",
+        "recognition": "Half an hour here. Another ten minutes there. It rarely makes it onto an invoice.",
+        "tensionTitle": "Somebody’s paying for that time.",
+        "tension": "Add up every interruption, including the ones you deal with yourself.",
+        "turn": "Put a price on the problem.",
+        "resolution": "I work out what it costs to carry on as you are, then give you a figure to compare it with.",
+        "confidence": "I’ll check the time involved before and after, including any new work I’ve introduced.",
+        "closing": "How much of that time could you use?",
+        "outcome": "An hour back on a busy day might be worth more than a discount on the work.",
+        "question": "Where does your time go when you’re dealing with {subject}?"
+      },
+      {
+        "id": "reuse",
+        "hook": "How much have you paid for already?",
+        "recognition": "Starting again sounds expensive. Especially when parts of what you have work beautifully.",
+        "tensionTitle": "You could end up buying it twice.",
+        "tension": "Replacing something useful can swallow the budget for the improvement you wanted.",
+        "turn": "Keep what earns its place.",
+        "resolution": "I’ll check what I can use again, what needs attention and what you can safely leave alone.",
+        "confidence": "I can use AI to compare approaches, then test the least expensive one against your needs.",
+        "closing": "What would you keep?",
+        "outcome": "You could put more of your budget towards the part your business actually needs.",
+        "question": "What’s already working well with {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "custom",
+    "name": "Custom",
+    "principles": [
+      "judgement",
+      "ownership",
+      "relationship"
+    ],
+    "angles": [
+      {
+        "id": "exceptions",
+        "hook": "What happens in the awkward cases?",
+        "recognition": "It all looks straightforward. Until you get to the exceptions.",
+        "tensionTitle": "The exceptions can get expensive.",
+        "tension": "Every time something falls outside the rules, somebody has to work out how to handle it.",
+        "turn": "Show me the awkward one.",
+        "resolution": "I’ll take an example that’s given you trouble and work out exactly what needs to change.",
+        "confidence": "I check the unusual case alongside an ordinary one. Both have to work.",
+        "closing": "Which exceptions could become routine?",
+        "outcome": "You’d have a way to handle valuable work that used to be a struggle.",
+        "question": "What’s the hardest exception to handle with {subject}?"
+      },
+      {
+        "id": "workarounds",
+        "hook": "Who decided you had to do it that way?",
+        "recognition": "You’ve learned to work around the limitations. You’ve probably taught others to do it too.",
+        "tensionTitle": "Working around it takes time.",
+        "tension": "Every new hire learns the same workaround, and you pay for it all over again.",
+        "turn": "Why are you doing it that way?",
+        "resolution": "I’ll separate the steps your business needs from the ones your software insists on.",
+        "confidence": "I sit down with the person doing the work and have them try it without the workaround.",
+        "closing": "What would be easier to teach?",
+        "outcome": "Imagine explaining the job once, without the list of things to remember afterwards.",
+        "question": "What do you end up doing by hand because of the way you manage {subject}?"
+      },
+      {
+        "id": "business-rules",
+        "hook": "How would you handle it?",
+        "recognition": "A customer asks. You know exactly what to do. Would everyone else make the same call?",
+        "tensionTitle": "It keeps coming back to you.",
+        "tension": "If every difficult decision needs you, the business moves at the speed of your inbox.",
+        "turn": "How did you decide?",
+        "resolution": "I’ll take the decisions you’ve already made and work out where the rules should change.",
+        "confidence": "I test both sides of each decision and leave room for you to exercise judgement.",
+        "closing": "Which calls would still need you?",
+        "outcome": "You could reserve your attention for the decisions that deserve it.",
+        "question": "Which decisions about {subject} always come back to you?"
+      }
+    ]
+  },
+  {
+    "id": "professional",
+    "name": "Professional",
+    "principles": [
+      "accountability",
+      "judgement",
+      "outcomes"
+    ],
+    "angles": [
+      {
+        "id": "reputation",
+        "hook": "How long did it take to earn their trust?",
+        "recognition": "Years of good work can come down to one small detail somebody notices today.",
+        "tensionTitle": "Doubt can cost you a customer.",
+        "tension": "A customer who starts having doubts can quietly take the next order elsewhere.",
+        "turn": "Start with the promise.",
+        "resolution": "I’ll take a promise you make to your customers and check what has to happen to keep it.",
+        "confidence": "I’ll show you what I checked, where it fell short and what I changed.",
+        "closing": "What would you want them to remember?",
+        "outcome": "The care you put into the work could come through from the first conversation.",
+        "question": "What standard do you expect for {subject}?"
+      },
+      {
+        "id": "sign-off",
+        "hook": "Would you put your name to it?",
+        "recognition": "It’s almost right. And somehow you’re the one who always finds the last mistake.",
+        "tensionTitle": "Corrections cost money.",
+        "tension": "When a detail slips through, you pay for the work and the correction.",
+        "turn": "Agree on what good looks like.",
+        "resolution": "I’ll turn your standards into a short list of things I can demonstrate before you sign off.",
+        "confidence": "I run the checks myself and give you the results, including anything still outstanding.",
+        "closing": "How would you feel signing that off?",
+        "outcome": "You’d know what had been checked before your name went on it.",
+        "question": "What would you need to check before you were happy with {subject}?"
+      },
+      {
+        "id": "consistency",
+        "hook": "How often do the details change?",
+        "recognition": "You’ve been careful about the details. Keeping them consistent is another job entirely.",
+        "tensionTitle": "Inconsistencies get noticed.",
+        "tension": "Even a small discrepancy can turn a straightforward conversation into an apology.",
+        "turn": "Settle it once.",
+        "resolution": "I’ll establish which version you stand behind and where to put corrections into effect.",
+        "confidence": "I compare what your team expects with what actually happens, then repeat it after changes.",
+        "closing": "What would consistency be worth?",
+        "outcome": "Your staff could spend the conversation helping the customer, with less to explain away.",
+        "question": "Where do you see inconsistencies in {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "small-business",
+    "name": "Small Business",
+    "principles": [
+      "relationship",
+      "judgement",
+      "outcomes"
+    ],
+    "angles": [
+      {
+        "id": "owner-time",
+        "hook": "It’s your evening again.",
+        "recognition": "The phone finally stops. Now you can get around to the work you meant to do this morning.",
+        "tensionTitle": "Your time counts too.",
+        "tension": "It might never show up as overtime. It still costs you an evening.",
+        "turn": "Start with the interruption.",
+        "resolution": "I’ll look for the one change that gives you the most uninterrupted time back.",
+        "confidence": "I ask you to keep track of what still needs your attention on a busy day.",
+        "closing": "What could wait until tomorrow?",
+        "outcome": "Imagine closing up and actually being finished for the day.",
+        "question": "What takes you away from paying work when it comes to {subject}?"
+      },
+      {
+        "id": "thin-cover",
+        "hook": "What happens on your day off?",
+        "recognition": "In a small team, the person who knows how everything works might also be on holiday.",
+        "tensionTitle": "It’s hard to take a day off.",
+        "tension": "If a simple question stops the job, a customer waits while somebody tracks you down.",
+        "turn": "Try it without you.",
+        "resolution": "I’ll work through a real example with the person who covers for you.",
+        "confidence": "I leave a short guide and check that someone else can follow it without me on the phone.",
+        "closing": "When did you last switch off?",
+        "outcome": "An ordinary day could stay ordinary, even when you’re away.",
+        "question": "Who looks after {subject} when you’re away?"
+      },
+      {
+        "id": "cash-flow",
+        "hook": "You can’t spend next month’s sales.",
+        "recognition": "A big project is a difficult commitment when there’s stock to buy and wages to pay.",
+        "tensionTitle": "Putting it off has a price too.",
+        "tension": "Another month goes by with the same problem making a claim on your cash.",
+        "turn": "What can stand on its own?",
+        "resolution": "I’ll scope a useful first piece and give you a price before we discuss the rest.",
+        "confidence": "I show you the ongoing costs and where you can pause without losing the work.",
+        "closing": "What would make the first step worthwhile?",
+        "outcome": "You could decide when to take on more work with a clearer idea of what you can afford.",
+        "question": "What’s your first priority for {subject} on a limited budget?"
+      }
+    ]
+  },
+  {
+    "id": "local",
+    "name": "Local",
+    "principles": [
+      "relationship",
+      "accountability",
+      "judgement"
+    ],
+    "angles": [
+      {
+        "id": "direct-access",
+        "hook": "Something needs changing. Who do you call?",
+        "recognition": "You want to explain it once, to the person who can actually do something about it.",
+        "tensionTitle": "How many people need to get involved?",
+        "tension": "Every handover takes time away from the customer waiting for an answer.",
+        "turn": "One conversation is a good start.",
+        "resolution": "I’m in London, Ontario. When something needs changing, you can speak directly to me.",
+        "confidence": "I’ll take you through the change myself and check it against the problem you described.",
+        "closing": "Who would you call the next time?",
+        "outcome": "You could pick up where we left off, with someone who already knows your business.",
+        "question": "What would you like me to understand about {subject} before we start?"
+      },
+      {
+        "id": "service-area",
+        "hook": "Where does your best work come from?",
+        "recognition": "Being close to a customer and being the right business for the job are two different things.",
+        "tensionTitle": "A busy week can be misleading.",
+        "tension": "There’s a cost to pursuing work outside the area you can serve well.",
+        "turn": "Draw the boundary together.",
+        "resolution": "I’ll ask where you want to grow and which enquiries you’d sooner pass on.",
+        "confidence": "I check the result against examples from inside and outside your usual service area.",
+        "closing": "Where would another customer fit?",
+        "outcome": "You could spend more of the week on work that makes sense for the area you serve.",
+        "question": "How does the area you serve affect the way you handle {subject}?",
+        "groups": [
+          "customer"
+        ]
+      },
+      {
+        "id": "word-of-mouth",
+        "hook": "Someone passed your name along.",
+        "recognition": "A recommendation can open the door. You still have to live up to it.",
+        "tensionTitle": "There are two relationships at stake.",
+        "tension": "There’s the person considering your business. And the one who recommended you.",
+        "turn": "Follow a referral.",
+        "resolution": "I’ll ask what a referred customer expects and find out what could get in the way.",
+        "confidence": "I use an example you recognise and check what happens from enquiry through to follow-up.",
+        "closing": "Would they pass your name on again?",
+        "outcome": "The person who recommended you could feel just as good about doing it next time.",
+        "question": "How do referrals influence your plans for {subject}?",
+        "groups": [
+          "customer"
+        ]
+      },
+      {
+        "id": "local-terms",
+        "hook": "Would a customer call it that?",
+        "recognition": "A name on a map can be quite different from the one people use on the phone.",
+        "tensionTitle": "One place. Two names.",
+        "tension": "A simple difference in wording can make valuable enquiries surprisingly easy to overlook.",
+        "turn": "Use the words you hear.",
+        "resolution": "I’ll ask how your customers describe the area and how your staff record the same information.",
+        "confidence": "I try the names your customers use and check that the right work ends up in the right place.",
+        "closing": "What could you be overlooking?",
+        "outcome": "You could see where the interest is coming from, even when people describe it differently.",
+        "question": "Which place names matter when you’re working with {subject}?",
+        "groups": [
+          "measurement",
+          "operations"
+        ]
+      },
+      {
+        "id": "familiarity",
+        "hook": "How much background do they need?",
+        "recognition": "Try explaining years of local relationships to somebody hearing about your business today.",
+        "tensionTitle": "The details take time to learn.",
+        "tension": "It’s expensive to keep bringing a new person up to speed every time you want to change something.",
+        "turn": "I’ll learn it from you.",
+        "resolution": "I’ll ask which local relationships matter to the business and what I need to take into account.",
+        "confidence": "I keep the reasoning behind our decisions so you can pick up the conversation where we left it.",
+        "closing": "What would you like me to remember?",
+        "outcome": "A detail you mention today could shape a suggestion I bring you later in the year.",
+        "question": "What local considerations should I know about before we look at {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "technical",
+    "name": "Technical",
+    "principles": [
+      "ownership",
+      "judgement",
+      "accountability"
+    ],
+    "angles": [
+      {
+        "id": "trace",
+        "hook": "Where, exactly, does it go wrong?",
+        "recognition": "It looked fine when you checked it. Your customer tells a different story.",
+        "tensionTitle": "Guesswork gets expensive.",
+        "tension": "Changing three things at once can leave you with a bill and no idea what helped.",
+        "turn": "Follow one example through.",
+        "resolution": "I’ll trace the steps in order until I can show you where the result changes.",
+        "confidence": "I repeat the same test after the change so you can see the difference for yourself.",
+        "closing": "What if you knew where to look?",
+        "outcome": "You’d have a starting point for the next investigation, even if the symptoms look different.",
+        "question": "Where do you first notice a problem with {subject}?"
+      },
+      {
+        "id": "dependencies",
+        "hook": "What changed overnight?",
+        "recognition": "It was working yesterday. Nobody on your team touched a thing.",
+        "tensionTitle": "It still lands on your desk.",
+        "tension": "Your customer has one relationship with you, however many systems are involved.",
+        "turn": "Look either side of the change.",
+        "resolution": "I’ll check what your setup depends on and compare the last good result with the first bad one.",
+        "confidence": "I record the settings that matter and show you how to check them after an update.",
+        "closing": "What could you catch earlier?",
+        "outcome": "You could spot a change before it turns into a morning of chasing answers.",
+        "question": "What changed around the time you noticed trouble with {subject}?"
+      },
+      {
+        "id": "limits",
+        "hook": "Have you really reached the limit?",
+        "recognition": "Someone’s suggested moving everything. You’d like to know why.",
+        "tensionTitle": "Would switching solve it?",
+        "tension": "There’s the new bill, the time to switch and the risk of discovering the same problem again.",
+        "turn": "Test the limit first.",
+        "resolution": "I’ll isolate the constraint and try a change in a controlled setting before I suggest a move.",
+        "confidence": "I’ll show you what the current setup can handle and where another approach makes sense.",
+        "closing": "How much upheaval could you avoid?",
+        "outcome": "Even if you decide to move, you’d know exactly what the replacement has to do.",
+        "question": "What have you been told you can’t do with {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "data-driven",
+    "name": "Data-Driven",
+    "principles": [
+      "outcomes",
+      "judgement",
+      "evolution"
+    ],
+    "angles": [
+      {
+        "id": "baseline",
+        "hook": "Better than what?",
+        "recognition": "You’ve seen the proposal. Somewhere in there is a very confident prediction.",
+        "tensionTitle": "A good month can fool you.",
+        "tension": "If business was picking up anyway, how much credit should the new work get?",
+        "turn": "Start before anything changes.",
+        "resolution": "I’ll establish what usually happens and agree on the comparison while we still have a choice.",
+        "confidence": "I compare similar periods and flag other changes that could account for the difference.",
+        "closing": "Would you spend that money again?",
+        "outcome": "You’d know how much weight to give the result before making another commitment.",
+        "question": "What result would convince you that a change to {subject} was worthwhile?"
+      },
+      {
+        "id": "outliers",
+        "hook": "The average looks fine.",
+        "recognition": "It’s the days you have to apologise to people that stick in your mind.",
+        "tensionTitle": "The worst days disappear.",
+        "tension": "One excellent week can hide a recurring problem in the monthly figures.",
+        "turn": "Which days were different?",
+        "resolution": "I’ll compare an awkward day with an ordinary one and look for the first sign of trouble.",
+        "confidence": "I check the pattern against individual examples, including the ones that don’t fit.",
+        "closing": "What would a better bad day look like?",
+        "outcome": "You could direct your attention to the occasions that cost you the most.",
+        "question": "When does {subject} give you the most trouble?",
+        "groups": [
+          "measurement",
+          "operations"
+        ]
+      },
+      {
+        "id": "decision",
+        "hook": "What would make you change your mind?",
+        "recognition": "You’ve got a hunch. You may even be right.",
+        "tensionTitle": "How much would you bet on a hunch?",
+        "tension": "Another month of spending can be a very expensive way to settle an argument.",
+        "turn": "Decide what would settle it.",
+        "resolution": "I’ll help you choose a result that would actually change what you do next.",
+        "confidence": "I check how the figures were collected and tell you when there’s too little to go on.",
+        "closing": "What decision could you finally make?",
+        "outcome": "Even an inconclusive result could be a good reason to hold off on spending more.",
+        "question": "Which decision about {subject} would you like some evidence for?"
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "name": "Business",
+    "principles": [
+      "outcomes",
+      "judgement",
+      "relationship"
+    ],
+    "angles": [
+      {
+        "id": "margin",
+        "hook": "How much did you keep?",
+        "recognition": "Sales are up. So are the hours you’re paying people to put the work through.",
+        "tensionTitle": "Busy can be expensive.",
+        "tension": "Every extra step takes a little more out of the margin on the job.",
+        "turn": "Work back from the margin.",
+        "resolution": "I’ll look at what happens after you win the work, including the time it takes to deliver.",
+        "confidence": "I compare the cost of the change with the staff time and corrections on a typical job.",
+        "closing": "Which work would you want more of?",
+        "outcome": "You could put more effort into the work that leaves money in the business.",
+        "question": "How does {subject} affect what you earn on a job?"
+      },
+      {
+        "id": "capacity",
+        "hook": "Could you take another order today?",
+        "recognition": "There’s room in the schedule. There’s barely a minute to deal with anything else.",
+        "tensionTitle": "Keeping people waiting costs you.",
+        "tension": "A customer can get tired of waiting long before you run out of capacity to do the job.",
+        "turn": "Find the queue.",
+        "resolution": "I’ll work through the busiest part of your day and see where the work starts piling up.",
+        "confidence": "I check how long a job waits at each step, including the one immediately afterwards.",
+        "closing": "How much more could you handle?",
+        "outcome": "You might have room to take on more work with the people you already have.",
+        "question": "Where does work slow down when your team deals with {subject}?",
+        "groups": [
+          "operations",
+          "customer"
+        ]
+      },
+      {
+        "id": "retention",
+        "hook": "They bought once. What happened next?",
+        "recognition": "You know what it costs to find a customer. Losing one you’ve already earned can hurt more.",
+        "tensionTitle": "The next order is still a choice.",
+        "tension": "A minor frustration repeated often enough gives a good customer a reason to look around.",
+        "turn": "Talk about the second order.",
+        "resolution": "I’ll ask what brings customers back and where a small inconvenience could get in the way.",
+        "confidence": "I check the experience of returning customers separately from the first visit.",
+        "closing": "Who would you like to see again?",
+        "outcome": "There could be more business in the relationships you’ve already worked hard to earn.",
+        "question": "How could {subject} make life easier for a returning customer?",
+        "groups": [
+          "customer"
+        ]
+      },
+      {
+        "id": "investment",
+        "hook": "Is it earning its keep?",
+        "recognition": "You can find the expense on a statement. Finding the benefit can take considerably longer.",
+        "tensionTitle": "You still have to justify the cost.",
+        "tension": "Money goes out every month, even if nobody can tell you what the business is getting back.",
+        "turn": "Follow the money.",
+        "resolution": "I’ll ask which cost you want to bring down or which source of income you want to grow.",
+        "confidence": "I’ll show you how to compare what you’ve spent with what changed in the business afterwards.",
+        "closing": "What would you want to see on the books?",
+        "outcome": "You could make the next spending decision with a result you can put a dollar figure on.",
+        "question": "Where should an investment in {subject} show up in your business results?"
+      }
+    ]
+  },
+  {
+    "id": "managed",
+    "name": "Managed",
+    "principles": [
+      "accountability",
+      "evolution",
+      "ownership"
+    ],
+    "angles": [
+      {
+        "id": "owner",
+        "hook": "Who’s looking after it?",
+        "recognition": "Somebody set it up. Somebody else made the last change. Nobody quite owns the next one.",
+        "tensionTitle": "Who’s responsible for putting it right?",
+        "tension": "When everybody’s responsible, you’re usually the one who has to remember to ask.",
+        "turn": "Put a name beside each job.",
+        "resolution": "I’ll take responsibility for the work we agree on and spell out what still needs you.",
+        "confidence": "I keep a record of the checks, the changes and any decisions that need your approval.",
+        "closing": "What could come off your list?",
+        "outcome": "You could see what’s being looked after without having to chase somebody for an update.",
+        "question": "Which parts of looking after {subject} would you like to hand over?"
+      },
+      {
+        "id": "review",
+        "hook": "What did you pay for last month?",
+        "recognition": "The charge is easy to find. The work behind it can be much harder to see.",
+        "tensionTitle": "What are you paying for?",
+        "tension": "If you can’t explain the value of the work, it’s difficult to defend the expense.",
+        "turn": "Agree on the work in advance.",
+        "resolution": "I’ll separate the initial project from the checks and improvements worth repeating.",
+        "confidence": "I bring the results to each review, including the work I’d stop paying for.",
+        "closing": "What should stay on the bill?",
+        "outcome": "You could renew the work with a clear idea of what you’re getting for your money.",
+        "question": "What would make ongoing help with {subject} worth paying for?"
+      },
+      {
+        "id": "priority",
+        "hook": "What needs your attention today?",
+        "recognition": "An update. A warning. Another recommendation. They all sound urgent.",
+        "tensionTitle": "Urgent gets expensive.",
+        "tension": "A day spent investigating a minor issue is a day the important one has to wait.",
+        "turn": "Start with what’s at risk.",
+        "resolution": "I’ll sort the work by who’s affected, what it costs and how quickly the problem could grow.",
+        "confidence": "I tell you what I’ve dealt with, what can wait and what would change that decision.",
+        "closing": "Which interruptions could you do without?",
+        "outcome": "Imagine getting involved when a decision needs you, with the investigation already done.",
+        "question": "What would you like me to keep an eye on with {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "ongoing",
+    "name": "Ongoing",
+    "principles": [
+      "evolution",
+      "judgement",
+      "relationship"
+    ],
+    "angles": [
+      {
+        "id": "change",
+        "hook": "It worked when you signed off.",
+        "recognition": "Since then, your customers have changed how they buy. You’ve changed what you sell.",
+        "tensionTitle": "Small gaps get wider.",
+        "tension": "The longer yesterday’s assumptions stay in place, the more work it takes to get around them.",
+        "turn": "Revisit the assumptions.",
+        "resolution": "I’ll check back with you as the business changes and identify what’s fallen behind.",
+        "confidence": "I test each revision against what people need today and keep the earlier result for comparison.",
+        "closing": "What might change by this time next year?",
+        "outcome": "You’d have someone who remembers why you made the original decision and when to revisit it.",
+        "question": "What’s changed since you last took a close look at {subject}?"
+      },
+      {
+        "id": "incremental",
+        "hook": "It’s on the list. Again.",
+        "recognition": "A small improvement hardly seems worth starting a whole new project over.",
+        "tensionTitle": "It’s still costing you.",
+        "tension": "An irritating little problem can be surprisingly expensive by the time a year goes by.",
+        "turn": "Make room for small changes.",
+        "resolution": "I’ll keep a short list with you and tackle the most useful improvement at each review.",
+        "confidence": "I check whether the last change helped before we decide what earns a place on the next round.",
+        "closing": "Where could you be in twelve months?",
+        "outcome": "A succession of small, useful changes could add up to a very different working day.",
+        "question": "What do you keep meaning to change about {subject}?"
+      },
+      {
+        "id": "learning",
+        "hook": "What did you learn after launch?",
+        "recognition": "People have a way of using things differently from the way you imagined.",
+        "tensionTitle": "Who gets to hear about it?",
+        "tension": "If the feedback never reaches the person doing the work, you may keep paying for the same flaw.",
+        "turn": "Bring me the questions.",
+        "resolution": "I’ll review the recurring questions with you and try a change that answers one of them.",
+        "confidence": "I check back with the people fielding those questions to see which ones keep coming up.",
+        "closing": "What would you like to hear less often?",
+        "outcome": "Your next improvement could come straight from a conversation you’re having this week.",
+        "question": "What do people keep asking you about {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "reliable",
+    "name": "Reliable",
+    "principles": [
+      "ownership",
+      "accountability",
+      "judgement"
+    ],
+    "angles": [
+      {
+        "id": "recovery",
+        "hook": "It’s Monday. Something’s wrong.",
+        "recognition": "Someone’s waiting for an answer. How quickly can you get back to a result you trust?",
+        "tensionTitle": "The clock keeps running.",
+        "tension": "Customers wait, staff repeat work and you’re trying to work out where you left off.",
+        "turn": "Plan for the interruption.",
+        "resolution": "I’ll identify what has to keep moving and work out how to catch up on anything missed.",
+        "confidence": "I rehearse the recovery with an example and check that nothing gets lost or counted twice.",
+        "closing": "How would you handle the next interruption?",
+        "outcome": "You’d know where to pick up the work and what to tell the person who’s waiting.",
+        "question": "What needs to keep working if you have trouble with {subject}?"
+      },
+      {
+        "id": "repeatability",
+        "hook": "It worked when you tried it.",
+        "recognition": "You’ve checked it yourself. You still hesitate when someone asks if they can count on it.",
+        "tensionTitle": "So you check it again.",
+        "tension": "And again. How many times are you paying someone to make sure the job was done once?",
+        "turn": "Make the test repeatable.",
+        "resolution": "I’ll define what a good result looks like and work out how to spot one that falls short.",
+        "confidence": "I run the same check under different conditions and investigate the differences.",
+        "closing": "Which checks could you give up?",
+        "outcome": "You could spend more of your time on the exceptions that really need a second look.",
+        "question": "What do you feel you have to double-check about {subject}?"
+      },
+      {
+        "id": "early-warning",
+        "hook": "Who spotted it first?",
+        "recognition": "Sometimes the first sign you’ve got a problem is a customer asking what happened.",
+        "tensionTitle": "What if a customer spots it first?",
+        "tension": "It takes time to put things right. It can take considerably longer to earn back confidence.",
+        "turn": "Look for an earlier sign.",
+        "resolution": "I’ll work out what we could have noticed before anyone had to call.",
+        "confidence": "I test the warning with a known problem and check that an ordinary day stays quiet.",
+        "closing": "Who should know first next time?",
+        "outcome": "An earlier indication would give you more time to put things right.",
+        "question": "What warning would be useful if something went wrong with {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "independent",
+    "name": "Independent",
+    "principles": [
+      "ownership",
+      "accountability",
+      "judgement"
+    ],
+    "angles": [
+      {
+        "id": "control",
+        "hook": "Whose account is it in?",
+        "recognition": "You paid for the work. Can you get at what you need to make a change?",
+        "tensionTitle": "What’s the price of waiting?",
+        "tension": "Your plans are on hold while somebody else looks for an account number.",
+        "turn": "Establish what you control.",
+        "resolution": "I’ll check who holds the accounts and which decisions still depend on a supplier.",
+        "confidence": "I’ll walk you through your access and document how to grant it to someone you choose.",
+        "closing": "What would you do with that freedom?",
+        "outcome": "You could decide who does the next piece of work and when it starts.",
+        "question": "What would you like to control directly about {subject}?"
+      },
+      {
+        "id": "second-opinion",
+        "hook": "Would you buy it all over again?",
+        "recognition": "The recommendation sounds sensible. It’s also coming from the person selling the upgrade.",
+        "tensionTitle": "It’s your money on the line.",
+        "tension": "A perfectly good product can still be a poor use of your budget.",
+        "turn": "Take the purchase off the table.",
+        "resolution": "I’ll investigate what you can do with what you have before recommending anything else.",
+        "confidence": "I show you the trade-offs, including the cost of doing nothing and the limits of my advice.",
+        "closing": "What would make the choice easier?",
+        "outcome": "You might decide to go ahead. You’d know exactly why.",
+        "question": "Which recommendation about {subject} would you like a second opinion on?"
+      },
+      {
+        "id": "one-person",
+        "hook": "How many people have you told?",
+        "recognition": "You explained the problem on the first call. Now you’re explaining it all over again.",
+        "tensionTitle": "Who’s actually doing the work?",
+        "tension": "Each time the brief changes hands, another detail can go missing.",
+        "turn": "I’ll take it from here.",
+        "resolution": "I’m the person you speak to and the person responsible for doing the work.",
+        "confidence": "I show you the result against the example you gave me when we first spoke.",
+        "closing": "What would you explain just once?",
+        "outcome": "The next time something comes up, we could start with what’s changed.",
+        "question": "What do you wish you didn’t have to keep explaining about {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "scalable",
+    "name": "Scalable",
+    "principles": [
+      "ownership",
+      "judgement",
+      "outcomes"
+    ],
+    "angles": [
+      {
+        "id": "volume",
+        "hook": "What if business doubled?",
+        "recognition": "More customers. More work. And a little more administration with every sale.",
+        "tensionTitle": "The costs can grow faster.",
+        "tension": "It only takes a few extra minutes on every order to eat up a busy afternoon.",
+        "turn": "Try twice the volume.",
+        "resolution": "I’ll work out which costs rise with each new customer and where the work starts to slow down.",
+        "confidence": "I compare a normal day with a busier one and show you which limit you’d hit first.",
+        "closing": "How much room do you have to grow?",
+        "outcome": "You could plan the next investment around a level of demand you recognise.",
+        "question": "What worries you about handling more volume with {subject}?"
+      },
+      {
+        "id": "replication",
+        "hook": "It works brilliantly in one place.",
+        "recognition": "Then you add a team, a product or another location. Who gets to set it all up again?",
+        "tensionTitle": "Every copy needs looking after.",
+        "tension": "A simple correction becomes a list of places to make exactly the same change.",
+        "turn": "Build around what stays the same.",
+        "resolution": "I’ll identify what everyone can share and where each team needs to make its own decisions.",
+        "confidence": "I test a change that should reach everyone and one that should stay with a single team.",
+        "closing": "Could another team pick this up?",
+        "outcome": "You could introduce something new without repeating all the work that came before it.",
+        "question": "What would you want a second team to share when it comes to {subject}?"
+      },
+      {
+        "id": "headroom",
+        "hook": "Why pay for next year’s demand today?",
+        "recognition": "You need room to grow. You also have other uses for the money right now.",
+        "tensionTitle": "Growth is expensive to guess at.",
+        "tension": "Buy too much and you carry the cost. Too little and you’re scrambling when it gets busy.",
+        "turn": "Price the next step.",
+        "resolution": "I’ll work out what you need today and what would have to change to take on more.",
+        "confidence": "I give you a figure to watch and a cost to plan for as you approach the limit.",
+        "closing": "When would an upgrade make sense?",
+        "outcome": "You could keep more cash available until the demand is there to justify spending it.",
+        "question": "What growth would you like to allow for with {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "strategic",
+    "name": "Strategic",
+    "principles": [
+      "judgement",
+      "relationship",
+      "outcomes"
+    ],
+    "angles": [
+      {
+        "id": "opportunity-cost",
+        "hook": "Which good idea will have to wait?",
+        "recognition": "You’ve got several things worth doing and enough time to do one of them properly.",
+        "tensionTitle": "What else could that money do?",
+        "tension": "Money committed here can’t be put towards the other opportunity.",
+        "turn": "Compare the decisions.",
+        "resolution": "I’ll work back from the commercial result you want and show you where I’d start.",
+        "confidence": "I explain what I’d postpone and what evidence would move it to the front of the line.",
+        "closing": "Which result matters most this year?",
+        "outcome": "You could put your time and money behind a decision you can explain to the people doing the work.",
+        "question": "Where does {subject} fit in your plans for the business?"
+      },
+      {
+        "id": "direction",
+        "hook": "Would this still make sense next year?",
+        "recognition": "You know where you want the business to go. The next purchase could make that harder.",
+        "tensionTitle": "Today’s choice can tie your hands.",
+        "tension": "A long commitment can get expensive when the kind of work you want starts to change.",
+        "turn": "Look one decision ahead.",
+        "resolution": "I’ll map out what today’s decision makes possible and which options it closes off.",
+        "confidence": "I check how readily you could change direction and what you’d have to pay to do it.",
+        "closing": "Which options would you leave open?",
+        "outcome": "You could solve a problem today and still have choices when a new opportunity comes along.",
+        "question": "What do you want to be able to do with {subject} a year from now?"
+      },
+      {
+        "id": "bottleneck",
+        "hook": "What if it works perfectly?",
+        "recognition": "You’ve decided what needs fixing. Will fixing it change the result you care about?",
+        "tensionTitle": "The problem can simply move.",
+        "tension": "You could spend the entire budget making it easier for work to pile up somewhere else.",
+        "turn": "Look at the whole job.",
+        "resolution": "I’ll follow a piece of work from beginning to end and find out what limits the result.",
+        "confidence": "I measure the effect on the completed job as well as the step we’ve changed.",
+        "closing": "What would count as real progress?",
+        "outcome": "You could see whether the business gained anything from the improvement.",
+        "question": "What would need to change elsewhere for you to benefit from improving {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "expert",
+    "name": "Expert",
+    "principles": [
+      "judgement",
+      "accountability",
+      "ai"
+    ],
+    "angles": [
+      {
+        "id": "diagnosis",
+        "hook": "You’ve already tried the obvious.",
+        "recognition": "You’ve followed the advice. You may even have paid somebody to follow it for you.",
+        "tensionTitle": "Another guess. Another bill.",
+        "tension": "A convincing explanation is an expensive thing to buy if nobody checks it.",
+        "turn": "Try to prove it wrong.",
+        "resolution": "I’ll use the evidence you have to rule out possible causes before asking you to pay for a fix.",
+        "confidence": "I can use AI to explore explanations quickly. I test the one I recommend myself.",
+        "closing": "What would a clear answer save you?",
+        "outcome": "You could stop spending money on the possibilities you’ve already ruled out.",
+        "question": "What have you already tried with {subject}?"
+      },
+      {
+        "id": "trade-offs",
+        "hook": "Both answers sound right.",
+        "recognition": "Two people have looked at the same problem and recommended completely different things.",
+        "tensionTitle": "What’s at stake if you choose poorly?",
+        "tension": "Choosing the cheaper option gets expensive if it rules out something you depend on.",
+        "turn": "What has to be true?",
+        "resolution": "I’ll identify the assumption behind each recommendation and check it against your business.",
+        "confidence": "I’ll show you where my recommendation would change, so you can judge how close the call is.",
+        "closing": "What would tip the balance?",
+        "outcome": "You’d have a way to judge the advice the next time the same decision comes up.",
+        "question": "What conflicting advice have you been given about {subject}?"
+      },
+      {
+        "id": "handover",
+        "hook": "How will you know it’s done properly?",
+        "recognition": "You’re happy to pay for expertise. You’d also like to understand what you’re buying.",
+        "tensionTitle": "That’s a lot to take on trust.",
+        "tension": "It’s hard to question a bill when nobody can explain what changed in plain English.",
+        "turn": "Pick an example you know well.",
+        "resolution": "I’ll demonstrate the work with a situation where you already know what should happen.",
+        "confidence": "I’ll give you a check you can repeat yourself and explain which results would concern me.",
+        "closing": "What would you like to verify yourself?",
+        "outcome": "You could ask a better question the next time somebody tells you everything’s fine.",
+        "question": "What would you like to understand better about {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "specialised",
+    "name": "Specialised",
+    "principles": [
+      "relationship",
+      "judgement",
+      "ownership"
+    ],
+    "angles": [
+      {
+        "id": "vocabulary",
+        "hook": "That word means something different here.",
+        "recognition": "You know the difference. So does everyone who’s spent a few years in your line of work.",
+        "tensionTitle": "A small distinction. A costly mistake.",
+        "tension": "A misunderstanding at the start can survive all the way through to the customer.",
+        "turn": "Teach me the difference.",
+        "resolution": "I’ll listen for the terms your team uses differently and build those distinctions into the work.",
+        "confidence": "I check similar examples with someone who can explain why the answers should be different.",
+        "closing": "What would you stop having to explain?",
+        "outcome": "A new member of staff could see a distinction that used to take experience to spot.",
+        "question": "Which terms do people misunderstand when you talk about {subject}?"
+      },
+      {
+        "id": "narrow-market",
+        "hook": "How many customers do you actually need?",
+        "recognition": "In a narrow market, a handful of the right relationships can keep you busy.",
+        "tensionTitle": "One missed opportunity matters.",
+        "tension": "You might wait a long time for another buyer with exactly those requirements.",
+        "turn": "Get specific about the fit.",
+        "resolution": "I’ll ask what your best customers need to know and where an ordinary approach lets them down.",
+        "confidence": "I test the result against the requirements that make your work unusually valuable to them.",
+        "closing": "What would the right customer be worth?",
+        "outcome": "You could put more of your effort towards the people most likely to value what you do.",
+        "question": "What do your most demanding customers need from {subject}?",
+        "groups": [
+          "customer"
+        ]
+      },
+      {
+        "id": "constraints",
+        "hook": "That’s the one thing you can’t change.",
+        "recognition": "The advice makes perfect sense. Except for a requirement you have absolutely no say in.",
+        "tensionTitle": "Who pays for starting over?",
+        "tension": "Discovering a restriction halfway through can mean paying for the same work twice.",
+        "turn": "Deal with the hard part first.",
+        "resolution": "I’ll try the most restrictive requirement on a small scale before committing you to the rest.",
+        "confidence": "I’ll demonstrate where the approach holds up and show you any exceptions that need approval.",
+        "closing": "What would that let you take on?",
+        "outcome": "You’d know what you could take on and which requests would need another look.",
+        "question": "Which requirement makes {subject} particularly difficult in your industry?"
+      }
+    ]
+  },
+  {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "principles": [
+      "accountability",
+      "ownership",
+      "judgement"
+    ],
+    "angles": [
+      {
+        "id": "approval",
+        "hook": "How many people need to say yes?",
+        "recognition": "You know what the business needs. Each department needs a different question answered first.",
+        "tensionTitle": "Another meeting goes by.",
+        "tension": "A decision can sit for weeks while everyone waits for someone else to take responsibility.",
+        "turn": "Name the decision.",
+        "resolution": "I’ll work out who needs to approve what and give each person the evidence they need.",
+        "confidence": "I keep a record of the decisions, the outstanding risks and who can accept them.",
+        "closing": "What could you put into motion?",
+        "outcome": "You could bring a specific decision to the next meeting, with the supporting work already done.",
+        "question": "Whose approval do you need to make changes to {subject}?"
+      },
+      {
+        "id": "rollout",
+        "hook": "It worked for the first team.",
+        "recognition": "Now you’re being asked to make the same commitment across the business.",
+        "tensionTitle": "Small mistakes travel well.",
+        "tension": "Every team that adopts the same flaw adds to the cost of putting it right.",
+        "turn": "Choose a difficult second team.",
+        "resolution": "I’ll run a limited trial where the working conditions differ most from the original setup.",
+        "confidence": "I agree on a reason to pause, a way back and a result that would justify going further.",
+        "closing": "Where would you take it next?",
+        "outcome": "You’d have a better idea of what each department needs before asking everyone to change.",
+        "question": "Where would you want to test changes to {subject} before a wider rollout?"
+      },
+      {
+        "id": "audit-trail",
+        "hook": "Six months later, somebody asks why.",
+        "recognition": "The person who made the decision has moved on. The business still needs an answer.",
+        "tensionTitle": "What happens when nobody remembers?",
+        "tension": "Several people can lose an afternoon reconstructing a decision that took ten minutes.",
+        "turn": "Leave a record with the work.",
+        "resolution": "I’ll capture the reason for a change, who authorised it and what we expected to happen.",
+        "confidence": "I check that another person can trace the decision and find the result without asking me.",
+        "closing": "How long would it take to find the answer?",
+        "outcome": "You’d have a record a new team could use to decide whether the original reasoning still holds.",
+        "question": "What changes to {subject} do you need to be able to account for?"
+      }
+    ]
+  },
+  {
+    "id": "modern",
+    "name": "Modern",
+    "principles": [
+      "evolution",
+      "ai",
+      "judgement"
+    ],
+    "angles": [
+      {
+        "id": "new-capability",
+        "hook": "When did you last ask if it was possible?",
+        "recognition": "A few years ago, the answer might have been too expensive. Or simply no.",
+        "tensionTitle": "An old answer can cost you money.",
+        "tension": "You could still be paying people to cope with a limitation that’s disappeared.",
+        "turn": "Try the difficult bit again.",
+        "resolution": "I’ll investigate what’s changed and see whether a different approach is worth testing now.",
+        "confidence": "I can direct AI agents to compare options while I check the results against your requirements.",
+        "closing": "What would you ask for today?",
+        "outcome": "Something you’d written off could be worth revisiting on a much smaller budget.",
+        "question": "What would you like to do with {subject} that used to be out of reach?"
+      },
+      {
+        "id": "replacement",
+        "hook": "Does newer mean better for you?",
+        "recognition": "The demonstration looks impressive. The part you care about takes up about ten seconds.",
+        "tensionTitle": "You’ll live with it every day.",
+        "tension": "The cost of changing includes the time it takes everyone to get comfortable again.",
+        "turn": "Bring your own test.",
+        "resolution": "I’ll compare the current approach with the new one using a task your team knows well.",
+        "confidence": "I include the time to learn it, the cost to switch and the work you’d still have to do.",
+        "closing": "Which version would you choose now?",
+        "outcome": "You could keep a familiar way of working where it helps and replace what slows you down.",
+        "question": "What would a newer approach to {subject} have to do better?"
+      },
+      {
+        "id": "expectations",
+        "hook": "When did that become the minimum?",
+        "recognition": "What impressed people a few years ago might be exactly what they expect today.",
+        "tensionTitle": "People adjust quietly.",
+        "tension": "You may never hear from the customer who decides another business is easier to deal with.",
+        "turn": "Look for the new expectation.",
+        "resolution": "I’ll ask what people are starting to request and investigate which changes you can make now.",
+        "confidence": "I test the change under current conditions and flag what’s worth watching as habits evolve.",
+        "closing": "What could you make easier today?",
+        "outcome": "You’d have a way to keep up with changing expectations without chasing every new idea.",
+        "question": "What are people starting to expect from {subject}?"
+      }
+    ]
+  },
+  {
+    "id": "responsive",
+    "name": "Responsive",
+    "principles": [
+      "accountability",
+      "evolution",
+      "relationship"
+    ],
+    "angles": [
+      {
+        "id": "urgent-change",
+        "hook": "It needs changing today.",
+        "recognition": "The plan was fine yesterday. Then a customer called and the rest of the day changed.",
+        "tensionTitle": "How long can it wait?",
+        "tension": "Every hour spent getting a decision leaves less time to do the work properly.",
+        "turn": "Make the first decision quickly.",
+        "resolution": "I’ll establish what needs immediate attention and tell you what I can realistically do.",
+        "confidence": "I check the urgent change myself and follow up on anything we deliberately left for later.",
+        "closing": "How much notice would help?",
+        "outcome": "Even when the work takes time, you’d have an answer you could plan around.",
+        "question": "What’s the most time-sensitive part of looking after {subject}?"
+      },
+      {
+        "id": "signals",
+        "hook": "Did you notice it straight away?",
+        "recognition": "One unusual day is easy to dismiss. By Friday you’re wondering when the change started.",
+        "tensionTitle": "A week can be a long time.",
+        "tension": "If the pattern continues, waiting for the next monthly review could get expensive.",
+        "turn": "Agree on a reason to act.",
+        "resolution": "I’ll identify which changes need a closer look and who needs to know when they happen.",
+        "confidence": "I check a warning against the underlying activity before recommending that you spend money.",
+        "closing": "When would you want to know?",
+        "outcome": "You’d have a chance to act while the week is still yours to change.",
+        "question": "Which changes in {subject} would you want to hear about quickly?"
+      },
+      {
+        "id": "feedback",
+        "hook": "You mentioned it last time.",
+        "recognition": "You know exactly what would make the work easier. Has anybody acted on it yet?",
+        "tensionTitle": "What happens when nobody listens?",
+        "tension": "There’s a cost to missing an improvement the person doing the job has already worked out.",
+        "turn": "Let me see what they mean.",
+        "resolution": "I’ll take a suggestion from the person closest to the work and show them what I’d change.",
+        "confidence": "I ask them to try the revision and tell me where I’ve missed the point.",
+        "closing": "What would they suggest next?",
+        "outcome": "The people who notice the problems could have a direct say in how I fix them.",
+        "question": "What feedback about {subject} would you like someone to act on?"
+      }
+    ]
+  },
+  {
+    "id": "conversion-focused",
+    "name": "Conversion-Focused",
+    "principles": [
+      "outcomes",
+      "judgement",
+      "relationship"
+    ],
+    "angles": [
+      {
+        "id": "lost-sale",
+        "hook": "They were interested. Then what?",
+        "recognition": "You’ve done the hard work of getting someone’s attention. The sale is still a long way off.",
+        "tensionTitle": "You already paid to get this far.",
+        "tension": "Every promising conversation that goes quiet makes the next customer more expensive to win.",
+        "turn": "Follow the last good enquiry.",
+        "resolution": "I’ll find out what happened between the first sign of interest and the decision to buy.",
+        "confidence": "I compare the steps taken by customers who went ahead with those who stopped short.",
+        "closing": "What would one more yes be worth?",
+        "outcome": "A small improvement could make more of the money you’ve already spent finding customers.",
+        "question": "Where might {subject} be getting in the way of a sale?"
+      },
+      {
+        "id": "qualified-demand",
+        "hook": "How many were worth calling back?",
+        "recognition": "The enquiry count looks encouraging. Your sales team has a different opinion.",
+        "tensionTitle": "Every reply takes time.",
+        "tension": "A day spent following up poor enquiries can leave a good prospect waiting.",
+        "turn": "Define a good enquiry.",
+        "resolution": "I’ll ask which conversations you want more of and how you recognise one worth pursuing.",
+        "confidence": "I check how many suitable enquiries turn into paying work before suggesting another change.",
+        "closing": "What would a better week look like?",
+        "outcome": "Fewer conversations could still mean more business if the right people were getting through.",
+        "question": "What would you change about {subject} to help win the right work?",
+        "groups": [
+          "customer",
+          "measurement"
+        ]
+      },
+      {
+        "id": "repeat-purchase",
+        "hook": "What happened to the second sale?",
+        "recognition": "You’ve already earned the customer’s confidence once. Why start from scratch every time?",
+        "tensionTitle": "The next order can go elsewhere.",
+        "tension": "Even a loyal customer has a choice when it’s time to order again.",
+        "turn": "Follow the returning customer.",
+        "resolution": "I’ll look for the point where buying again becomes harder than it needs to be.",
+        "confidence": "I compare repeat purchases over a period that makes sense for how often your customers buy.",
+        "closing": "What would another order be worth?",
+        "outcome": "More of the value in a new relationship could come from what happens after the first sale.",
+        "question": "What could you change about {subject} to make repeat business easier?",
+        "groups": [
+          "customer"
+        ]
+      },
+      {
+        "id": "sales-delay",
+        "hook": "How long do your customers wait?",
+        "recognition": "The customer’s ready to go ahead. Is the business ready to take the order?",
+        "tensionTitle": "The sale can still get away.",
+        "tension": "Time spent checking details gives the customer time to reconsider or buy somewhere else.",
+        "turn": "Look at the wait.",
+        "resolution": "I’ll ask where a willing buyer has to pause while somebody on your team finds an answer.",
+        "confidence": "I compare the time it takes to reach a decision with the proportion of sales you complete.",
+        "closing": "What would a quicker answer be worth?",
+        "outcome": "You’d have a way to see whether people who get an answer sooner are more likely to buy.",
+        "question": "What would you change about {subject} to help your team respond to a buyer sooner?",
+        "groups": [
+          "operations",
+          "customer"
+        ]
+      },
+      {
+        "id": "sale-evidence",
+        "hook": "When do you count the sale?",
+        "recognition": "You can measure the interest. What you really want to know is who went ahead.",
+        "tensionTitle": "Interest doesn’t pay the bills.",
+        "tension": "A better figure early in the process can mask a drop in the number of customers you win.",
+        "turn": "Start with an actual sale.",
+        "resolution": "I’ll work back from a completed sale to find out where you could influence the next one.",
+        "confidence": "I check the result against the work you actually won, allowing time for the buyer to decide.",
+        "closing": "What would you do with that evidence?",
+        "outcome": "You’d know which improvements were followed by more sales and which still need investigating.",
+        "question": "How would you like to measure the effect of {subject} on sales?",
+        "groups": [
+          "measurement",
+          "operations"
+        ]
+      }
+    ]
+  }
+]

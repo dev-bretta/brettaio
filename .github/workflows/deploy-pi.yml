@@ -37,6 +37,12 @@ jobs:
           NG_CLI_ANALYTICS: "false"
           CI: "true"
 
+      - name: Validate flat routes, discovery and lead capture
+        run: |
+          node scripts/check-services.mjs
+          node scripts/check-discovery.mjs
+          npm test -- --watch=false
+
       - name: Upload built app
         uses: actions/upload-artifact@v4
         with:

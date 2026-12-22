@@ -157,13 +157,26 @@ const DEFAULT_FRAGMENT_SHADER = `
   }
 `;
 
+// Preserve the selected experience's heading and paragraph slots.
+function fitLines(lines: string[], count: number): string[] {
+  if (lines.length === count) return lines;
+  if (count === 1) return [lines.join(' ')];
+  // Prefer authored paragraph or sentence boundaries over mid-sentence breaks.
+  if (lines.length > count) return [...lines.slice(0, count - 1), lines.slice(count - 1).join(' ')];
+  const sentences = lines.join(' ').split(/(?<=[.!?]) +(?=[A-Z])/);
+  if (sentences.length >= count) return fitLines(sentences, count);
+  const words = lines.join(' ').split(' ');
+  return Array.from({ length: count }, (_, i) =>
+    words.splice(0, Math.ceil(words.length / (count - i))).join(' '),
+  );
+}
+
 @Component({
   selector: 'bretta-scroll-experience-shell',
   imports: [RouterLink],
   template: `
     <section
       #heroSection
-      [class.commercial]="!!page"
       [class.reading]="reading()"
       class="relative z-10 text-white"
       [style.min-height]="sceneHeight()"
@@ -209,21 +222,12 @@ const DEFAULT_FRAGMENT_SHADER = `
                   }
 
                   <div class="space-y-1 sm:space-y-2">
-                    @if (page && frameIndex === 0) {
-                      <h1 class="max-w-5xl break-words text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-                        @for (line of frame.titleLines; track $index) {
-                          <span class="block">{{ line }} </span>
-                        }
-                        <span class="sr-only">in {{ page.location }}</span>
-                      </h1>
-                    } @else {
                     @for (line of frame.titleLines; track $index) {
                       <h2
                         class="max-w-5xl break-words text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
                       >
                         {{ line }}
                       </h2>
-                    }
                     }
                   </div>
 
@@ -291,9 +295,6 @@ const DEFAULT_FRAGMENT_SHADER = `
     .reading .story > div { height: auto; padding-bottom: 22vh }
     .reading article { margin-bottom: 3rem }
     .reading article > div { opacity: 1 !important }
-    @media (max-width: 420px) {
-      .commercial article h1, .commercial article h2 { font-size: clamp(1.65rem, 8vw, 2.25rem) }
-    }
   `,
 })
 export class ScrollExperienceShell implements AfterViewInit {
@@ -321,7 +322,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   }));
 
   protected readonly continueAction = computed<ScrollExperienceAction>(() => ({
-    label: this.page ? 'Ask about this service' : this.config().secondaryCtaLabel,
+    label: this.config().secondaryCtaLabel,
     href: this.config().secondaryCtaHref,
     variant: 'outline',
   }));
@@ -335,10 +336,19 @@ export class ScrollExperienceShell implements AfterViewInit {
   });
 
   protected readonly frames = computed<ScrollExperienceFrame[]>(() => {
-    const frames = this.page?.frames ?? this.config().frames;
+    const frames = this.config().frames;
     const actions = this.inlineActions();
 
     return frames.map((frame, index) => {
+      const copy = this.page?.frames[index];
+      if (copy) {
+        frame = {
+          ...frame,
+          eyebrow: copy.eyebrow || frame.eyebrow,
+          titleLines: fitLines(copy.titleLines, frame.titleLines.length),
+          bodyLines: fitLines(copy.bodyLines ?? [], frame.bodyLines?.length ?? 0),
+        };
+      }
       if (index !== frames.length - 1 || frame.actions?.length) {
         return frame;
       }
@@ -414,7 +424,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 660px)');
     const updateMode = () => {
       this.reading.set(motion.matches);
-      if (!motion.matches && !this.gl) this.startShaderScene();
+      if (!this.reading() && !this.gl) this.startShaderScene();
     };
     motion.addEventListener('change', updateMode);
     this.destroyRef.onDestroy(() => motion.removeEventListener('change', updateMode));
@@ -497,7 +507,6 @@ export class ScrollExperienceShell implements AfterViewInit {
       return;
     }
 
-    if (this.page) element.focus({ preventScroll: true });
     const absoluteTop = window.scrollY + element.getBoundingClientRect().top;
 
     if (targetId === 'project-inquiry-panel' && this.isMobile()) {

@@ -21,6 +21,7 @@ export class AnalyticsService {
   private readonly title = inject(Title);
   private readonly document = inject(DOCUMENT);
 
+  experience?: string;
   readonly campaign: Record<string, string> = {};
 
   constructor() {
@@ -35,7 +36,16 @@ export class AnalyticsService {
       const value = query.get(key)?.trim();
       if (value) this.campaign[key] = value.slice(0, 150);
     }
+    const first: Record<string, string> = {
+      originalLanding: 'https://bretta.io' + window.location.pathname,
+      referrer: this.document.referrer ? new URL(this.document.referrer).origin : '',
+    };
+    for (const [key, value] of Object.entries(this.campaign)) first['first_' + key] = value;
+    let acquisition = first;
     try {
+      const original = sessionStorage.getItem('brettaFirstVisit');
+      if (original) acquisition = JSON.parse(original);
+      else sessionStorage.setItem('brettaFirstVisit', JSON.stringify(first));
       if (Object.keys(this.campaign).length) {
         this.campaign['campaign_entry'] = window.location.pathname;
         sessionStorage.setItem('brettaCampaign', JSON.stringify(this.campaign));
@@ -47,6 +57,11 @@ export class AnalyticsService {
       }
     } catch {
       // Storage can be unavailable. Direct tagged visits still work.
+    }
+
+    for (const key of ['originalLanding', 'referrer', ...tags.map(t => 'first_' + t)]) {
+      const value = acquisition?.[key];
+      if (typeof value === 'string' && value) this.campaign[key] = value.slice(0, 250);
     }
 
     this.router.events
@@ -98,6 +113,14 @@ export class AnalyticsService {
       adjective: page?.adjective,
       service_city: page?.city,
       landing_page: page?.slug,
+      adjective_id: page?.adjectiveId,
+      keyword_id: page?.keywordId,
+      service_id: page?.serviceId,
+      market_id: page?.marketId,
+      narrative: page?.narrativeId,
+      narrative_version: page?.narrativeVersion,
+      motivation: page?.motivation,
+      shader_selection: this.experience,
     });
   }
 

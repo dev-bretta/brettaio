@@ -1,0 +1,298 @@
+{
+  "principles": {
+    "judgement": "Agree on the business decision before choosing a tool.",
+    "accountability": "Talk directly to the person who will make the change.",
+    "evolution": "Recheck the work as customer behaviour and software change.",
+    "ownership": "Trace problems across the application, data and deployment.",
+    "ai": "Use specialised agents for bounded tasks and verify their work personally.",
+    "relationship": "Learn enough about the business to spot the next opportunity.",
+    "outcomes": "Judge the work against qualified enquiries, time, cost and decisions."
+  },
+  "stages": [
+    [
+      "hook",
+      "recognition"
+    ],
+    [
+      "tension"
+    ],
+    [
+      "realisation",
+      "resolution"
+    ],
+    [
+      "confidence"
+    ],
+    [
+      "conversion"
+    ]
+  ],
+  "families": {
+    "decision": [
+      [
+        "a.hook",
+        "s.recognition"
+      ],
+      [
+        "a.tensionTitle",
+        "s.consequence",
+        "local"
+      ],
+      [
+        "s.turn",
+        "s.solution",
+        "a.resolution"
+      ],
+      [
+        "s.proofTitle",
+        "s.proof",
+        "a.confidence"
+      ],
+      [
+        "a.closing",
+        "s.outcome",
+        "a.outcome"
+      ]
+    ],
+    "case": [
+      [
+        "s.hook",
+        "s.recognition",
+        "a.recognition"
+      ],
+      [
+        "a.tensionTitle",
+        "s.consequence",
+        "local"
+      ],
+      [
+        "a.turn",
+        "s.solution",
+        "a.resolution"
+      ],
+      [
+        "s.proofTitle",
+        "s.proof",
+        "principle"
+      ],
+      [
+        "a.closing",
+        "s.outcome",
+        "a.outcome"
+      ]
+    ],
+    "evidence": [
+      [
+        "s.hook",
+        "s.recognition",
+        "local"
+      ],
+      [
+        "a.tensionTitle",
+        "s.consequence",
+        "a.tension"
+      ],
+      [
+        "s.turn",
+        "s.solution",
+        "a.resolution"
+      ],
+      [
+        "s.proofTitle",
+        "s.proof",
+        "a.confidence"
+      ],
+      [
+        "a.closing",
+        "s.outcome"
+      ]
+    ],
+    "market": [
+      [
+        "s.hook",
+        "s.recognition"
+      ],
+      [
+        "a.tensionTitle",
+        "s.consequence",
+        "a.tension"
+      ],
+      [
+        "a.turn",
+        "s.solution"
+      ],
+      [
+        "s.proofTitle",
+        "s.proof",
+        "a.confidence"
+      ],
+      [
+        "a.closing",
+        "s.outcome",
+        "local"
+      ]
+    ],
+    "risk": [
+      [
+        "a.hook",
+        "a.recognition",
+        "s.recognition"
+      ],
+      [
+        "a.tensionTitle",
+        "s.consequence",
+        "local"
+      ],
+      [
+        "s.turn",
+        "s.solution",
+        "a.resolution"
+      ],
+      [
+        "s.proofTitle",
+        "s.proof",
+        "principle"
+      ],
+      [
+        "a.closing",
+        "s.outcome"
+      ]
+    ],
+    "question": [
+      [
+        "s.hook",
+        "s.recognition"
+      ],
+      [
+        "a.tensionTitle",
+        "s.consequence",
+        "local"
+      ],
+      [
+        "s.turn",
+        "s.solution",
+        "a.resolution"
+      ],
+      [
+        "s.proofTitle",
+        "s.proof",
+        "principle"
+      ],
+      [
+        "a.closing",
+        "s.outcome"
+      ]
+    ]
+  },
+  "metadata": {
+    "title": "{keyword} in {city}, Ontario | Bretta",
+    "description": "{keyword} in {city}. {hook} {solution}"
+  },
+  "submit": "Send enquiry",
+  "eyebrows": [
+    "{label} · {location}",
+    "What’s at stake",
+    "A different approach",
+    "How I’d test it",
+    "The result that matters"
+  ],
+  "local": {
+    "customer": [
+      "Would you give the same advice to a new customer in {a} as to a regular in {city}?",
+      "If a referral from {b} arrived today, where would you expect the first question?"
+    ],
+    "measurement": [
+      "Would combining {a} and {b} in one figure change the decision?",
+      "How would you explain a difference between the figures for {city} and {b}?"
+    ],
+    "operations": [
+      "What would change if you handled the same work in {a} and {b} on the same day?",
+      "If the next request came from {b}, which part of the work could you handle from {city}?"
+    ]
+  },
+  "submissions": {
+    "decision": "Discuss the decision",
+    "case": "Discuss my project",
+    "evidence": "Discuss the evidence",
+    "risk": "Discuss my options",
+    "market": "Discuss my priorities",
+    "question": "Share my question"
+  },
+  "evidence": {
+    "judgement": [
+      "I’ll show you where I’d leave {subject} alone and why.",
+      "Before you spend more, we can compare that result with the cost of doing nothing.",
+      [
+        "I want to see the exception too.",
+        "That’s often where the most expensive assumption turns up."
+      ]
+    ],
+    "accountability": [
+      "If the result surprises you, you can question the person who did the work.",
+      "I’ll take you through the result myself, including anything I couldn’t verify.",
+      "You can point out a mistake to me directly. I’m the one who can change it."
+    ],
+    "evolution": [
+      "We can repeat the same check after the next software update.",
+      "When your business changes, I can run that test against your new requirements.",
+      "I’ll show you what to watch for as people change the way they use {subject}."
+    ],
+    "ownership": [
+      "If something goes wrong, I can follow the problem into the software behind it.",
+      "I’ll show you what depends on outside suppliers and what I can change myself.",
+      "I can check the underlying configuration with you before you pay for a replacement."
+    ],
+    "ai": [
+      "I can have AI agents prepare test cases in parallel and check the results myself.",
+      "I use AI to explore alternatives, then I try to break the one I’d recommend.",
+      "I can ask an AI agent to look for cases I’ve missed. I decide which ones matter to your business."
+    ],
+    "relationship": [
+      "Bring the last example that caused you trouble. I’d like to run through it with you.",
+      "I’ll ask the person who handles this every day where my example falls short.",
+      "I’d like to see how you handle this on a busy day, when there’s no time to explain."
+    ],
+    "outcomes": [
+      "We can compare the time you spend on {subject} before and after the change.",
+      "I’ll ask which figure in your business should move if this works.",
+      "I want to know whether the difference is worth what you paid for it."
+    ]
+  },
+  "legacy": {
+    "questions": [
+      [
+        "What would you change first about {subject}?",
+        "Before replacing anything, I’d want to isolate the part of {subject} that’s causing the trouble."
+      ],
+      [
+        "What do you still check by hand with {subject}?",
+        "A second check takes minutes. How many times do you have to do it in a week?"
+      ],
+      [
+        "Who else relies on {subject}?",
+        "You know how to work around the problem. What happens when somebody covers for you?"
+      ],
+      [
+        "Which changes to {subject} have you already tried?",
+        "It’s tempting to try the last fix again. First I’d want to know why it didn’t last."
+      ],
+      [
+        "What result would make {subject} worth investing in?",
+        "You can put a price on the work. Can you put a price on another month of the same problem?"
+      ]
+    ],
+    "evidence": [
+      "I’ll give you the steps to repeat that check after the next update.",
+      "I’ll try the same test with a missing detail and show you how to spot the difference.",
+      "You can choose a difficult example and watch me work through it with you.",
+      "I’ll record the result before and after the change so you can challenge my conclusion.",
+      "I’ll show you which part you can adjust yourself and which part depends on the underlying software."
+    ],
+    "context": [
+      "Start with a request from {city}. What changes across the area?",
+      "If one rule covers both places, I’d rather maintain it once than have two versions drift apart.",
+      "What happens when the address changes halfway through? I’d check that the old choice no longer decides the result.",
+      "What if the location is unknown? I’d flag the gap before anyone acts on a guess."
+    ]
+  }
+}

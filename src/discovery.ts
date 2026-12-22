@@ -1,5 +1,4 @@
-import services from '../scripts/service-content.json';
-// One public catalogue drives the manifest, Markdown index and skill documents.
+
 const origin = 'https://bretta.io';
 const skills = [
   {
@@ -71,13 +70,7 @@ for review before any change to the source system.`,
   },
 ];
 
-const families = [...new Set(services.map((o) => o.service))];
-const guides = families.map((name) => {
-  const url = origin + '/services-' + name.toLowerCase().replaceAll(' ', '-') + '-ontario';
-  const options = services.filter((o) => o.service === name).map((o) => o.adjective + ' ' + name);
-  return '- [' + name + '](' + url + ') — ' + options.join(', ');
-});
-const catalogue = skills.map((skill) => ({
+const guides = skills.map((skill) => ({
   ...skill,
   path: '/skills/' + skill.name + '/SKILL.md',
 }));
@@ -86,55 +79,24 @@ const summary = `# Bretta.io
 
 > Bretta is based in London, Ontario, Canada. Brett Connell helps businesses build websites and custom software, connect their data and automate recurring work.
 
-Compare [services](https://bretta.io/services) and [Ontario project locations](https://bretta.io/locations). Service areas describe remote availability, not branch offices.
-
-## Services
-
-${guides.join('\n')}
+I work with businesses throughout Ontario. These examples describe work I can take on from London.
 
 ## Project planning guides
 
-${catalogue.map((item) => '- [' + item.title + '](' + origin + item.path + '): ' + item.description).join('\n')}
+${guides.map((item) => '- [' + item.title + '](' + origin + item.path + '): ' + item.description).join('\n')}
 
 ## Contact
 
-- [Contact Brett at Bretta.io](https://bretta.io/): Describe your business, location, current challenge and the outcome you want to measure.
+- [Start a conversation](https://bretta.io/): Describe your business, location, current challenge and the outcome you want to measure.
 `;
 
-function guideFor(index: number) {
-  const family = families[index];
-  if (
-    [
-      'Business Intelligence',
-      'Dashboard Development',
-      'Marketing Analytics',
-      'Conversion Tracking',
-    ].includes(family)
-  )
-    return 'reporting-plan';
-  if (
-    [
-      'Workflow Automation',
-      'Data Integration',
-      'Web Application Development',
-      'Email Marketing',
-    ].includes(family)
-  )
-    return 'automation-review';
-  return 'website-brief';
-}
-
 const manifest = {
-  entries: catalogue.map((item) => ({
+  entries: guides.map((item) => ({
     identifier: 'urn:air:bretta.io:skill:' + item.name,
     displayName: item.title,
     type: 'application/ai-skill+md',
     url: origin + item.path,
-    description:
-      item.description +
-      ' Covers ' +
-      families.filter((_, i) => guideFor(i) === item.name).join(', ') +
-      '.',
+    description: item.description,
     representativeQueries: item.queries,
   })),
 };
@@ -146,7 +108,7 @@ export const discoveryFiles = [
     contentType: 'application/json',
     body: JSON.stringify(manifest),
   },
-  ...catalogue.map((item) => ({
+  ...guides.map((item) => ({
     path: item.path,
     contentType: 'text/markdown',
     body: `---
@@ -157,10 +119,6 @@ description: ${JSON.stringify(item.description)}
 # ${item.title}
 
 ${item.steps}
-
-## Compare relevant services
-
-${guides.filter((_, i) => guideFor(i) === item.name).join('\n')}
 
 Ask whether the owner needs a single handover or recurring four-week reviews.
 Document the baseline, qualified enquiries and eventual wins separately.

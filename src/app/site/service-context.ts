@@ -7,39 +7,37 @@ import {
   PLATFORM_ID,
   TransferState,
 } from '@angular/core';
-import { RedirectCommand, Router, ResolveFn } from '@angular/router';
-import type { CataloguePage, ServicePage } from './service-pages';
+import { ResolveFn } from '@angular/router';
+import { EMPTY, from, switchMap, of } from 'rxjs';
+import type { ServicePage } from './service-pages';
 
 export const SERVICE_PAGE = new InjectionToken<ServicePage>('service page');
 
-export const SERVICE_LOOKUP = new InjectionToken<(slug: string) => CataloguePage | undefined>(
-  'server catalogue',
+export const SERVICE_LOOKUP = new InjectionToken<(slug: string) => ServicePage | undefined>(
+  'server page lookup',
 );
 
-export const resolveServicePage: ResolveFn<CataloguePage> = async (route) => {
+export const resolveServicePage: ResolveFn<ServicePage> = (route) => {
   const slug = route.url[0].path;
-  const router = inject(Router);
-  const missing = () => new RedirectCommand(router.parseUrl('/'));
-  if (!/^(services|locations|[a-z0-9-]+-ontario)$/.test(slug)) return missing();
+  if (!/^([a-z0-9-]+-ontario)$/.test(slug)) return EMPTY;
   const state = inject(TransferState);
-  const key = makeStateKey<CataloguePage | null>('service:' + slug);
+  const key = makeStateKey<ServicePage | null>('service:' + slug);
   const cached = state.get(key, null);
   if (cached) return cached;
   const lookup = inject(SERVICE_LOOKUP, { optional: true });
   if (lookup) {
     const page = lookup(slug);
-    if (!page) return missing();
+    if (!page) return EMPTY;
     state.set(key, page);
     return page;
   }
-  const bucket = Array.from(slug).reduce((n, ch) => n + ch.charCodeAt(0), 0) % 257;
-  const result = await fetch('/service-data/' + bucket + '.json', { cache: 'no-cache' });
-  if (!result.ok) return missing();
-  const records: Record<string, CataloguePage> = await result.json();
-  return records[slug] ?? missing();
+  return from(fetch('/api/commercial/' + slug, { cache: 'no-cache' })).pipe(
+    switchMap(result => result.ok ? from<Promise<ServicePage>>(result.json()) : EMPTY),
+    switchMap(page => page.slug === slug ? of(page) : EMPTY),
+  );
 };
 
-export function applyServiceHead(page: CataloguePage) {
+export function applyServiceHead(page: ServicePage) {
   const doc = inject(DOCUMENT);
   const state = inject(TransferState);
   const orgId = 'https://bretta.io/#organization';
@@ -51,15 +49,6 @@ export function applyServiceHead(page: CataloguePage) {
       legalName: 'Bretta Etc Ltd.',
       url: 'https://bretta.io/',
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: page.crumbs.map((link, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: link.name,
-        item: 'https://bretta.io' + link.path,
-      })),
-    },
   ];
   if (page.service) {
     graph.push({
@@ -67,7 +56,8 @@ export function applyServiceHead(page: CataloguePage) {
       '@id': page.url + '#service',
       name: page.name,
       url: page.url,
-      serviceType: page.kind === 'landing' ? page.keyword : page.service,
+      serviceType: page.service,
+      image: 'https://bretta.io/qualified-1024.webp',
       areaServed: page.city
         ? { '@type': 'Place', name: page.city + ', Ontario, Canada' }
         : { '@type': 'AdministrativeArea', name: 'Ontario, Canada' },
@@ -93,6 +83,11 @@ export function applyServiceHead(page: CataloguePage) {
       'meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]',
       'content',
       page.description,
+    ],
+    [
+      'meta[property="og:image:alt"],meta[name="twitter:image:alt"]',
+      'content',
+      page.name + ' – illustration of website screens connected across a map at dusk',
     ],
     ['script[data-bretta-seo="default"]', '', schema],
   ];

@@ -1,7 +1,7 @@
 // Run from the repo root with Node 24 after npm run build.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+
 import { once } from 'node:events';
 const live = process.argv.includes('--live');
 let server;
@@ -28,7 +28,6 @@ try {
   const { entries } = JSON.parse(await get('/.well-known/ard.json', 'application/json'));
   assert.equal(entries.length, 3);
   assert.equal(new Set(entries.map((e) => e.identifier)).size, 3);
-  const offers = JSON.parse(readFileSync('scripts/service-content.json', 'utf8'));
   let markdown = '';
   for (const e of entries) {
     const name = /^urn:air:bretta\.io:skill:([a-z0-9-]+)$/.exec(e.identifier)?.[1];
@@ -44,19 +43,8 @@ try {
     assert.ok(skill.startsWith('---\nname: ' + name + '\ndescription: '));
     assert.ok(skill.includes('\n---\n\n# ' + e.displayName));
   }
-  for (const o of offers) {
-    const name = o.adjective + ' ' + o.service;
-    const url =
-      'https://bretta.io/services-' + o.service.toLowerCase().replaceAll(' ', '-') + '-ontario';
-    assert.ok(
-      entries.some((e) => e.description.includes(o.service)),
-      name,
-    );
-    for (const doc of [summary, markdown]) {
-      assert.ok(doc.includes(name) && doc.includes('(' + url + ')'), name);
-    }
-  }
-  console.log(JSON.stringify({ base, checked, discovery: 'PASS', offers: offers.length }));
+  assert.doesNotMatch(summary + markdown, /bretta\.io\/(services|locations)/);
+  console.log(JSON.stringify({ base, checked, discovery: 'PASS' }));
 } finally {
   server?.close();
 }

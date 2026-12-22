@@ -1,0 +1,472 @@
+{
+  "affordable-web-development": {
+    "adjective": "Affordable",
+    "service": "web-development"
+  },
+  "custom-web-development": {
+    "adjective": "Custom",
+    "service": "web-development"
+  },
+  "small-business-web-development": {
+    "adjective": "Small Business",
+    "service": "web-development"
+  },
+  "professional-web-design": {
+    "adjective": "Professional",
+    "service": "web-design"
+  },
+  "mobile-first-web-design": {
+    "adjective": "Mobile-First",
+    "service": "web-design",
+    "decision": "Design for one thumb",
+    "explanation": "I’ll prototype the phone layout first, including the keyboard, error messages and a reachable booking button.",
+    "check": "Finish on a phone",
+    "verification": "Test with larger text, a narrow viewport and an interrupted connection. Check that a retry keeps the booking details.",
+    "question": "Where do mobile customers stop during booking?",
+    "hook": "One thumb. One free minute.",
+    "recognition": "Your customer has picked a time. The keyboard covers the button.",
+    "tension": "The appointment stays open.",
+    "closing": "How many people would finish if they could do it on the first try?"
+  },
+  "service-business-web-design": {
+    "adjective": "Service Business",
+    "service": "web-design",
+    "decision": "Set expectations up front",
+    "explanation": "I’ll design service cards with exclusions, a price guide where available and a quote prompt matched to the job.",
+    "check": "Read the next ten leads",
+    "verification": "Mark how many fit your service area and minimum job size. Compare against the previous ten before changing the design.",
+    "question": "Which jobs should the site help you decline?",
+    "hook": "Another callback you can’t bill for.",
+    "recognition": "Your team has to explain the same exclusions on every call.",
+    "tension": "That’s time a paying job could have had.",
+    "closing": "Which jobs would you rather spend tomorrow quoting?"
+  },
+  "seo-friendly-website-redesign": {
+    "adjective": "SEO-Friendly",
+    "service": "website-redesign",
+    "decision": "Map every valuable URL",
+    "explanation": "I’ll inventory entry pages, match old addresses to replacements and prepare redirects and a launch checklist.",
+    "check": "Crawl before and after",
+    "verification": "Check old links for broken destinations, inspect canonicals and compare search clicks by page after launch.",
+    "question": "Which search entry pages can’t you afford to lose?",
+    "hook": "Where did your best page go?",
+    "recognition": "The new website looks great. An old link still brings people to a dead end.",
+    "tension": "You paid to earn that visit once.",
+    "closing": "Which customers could still find you after the move?"
+  },
+  "conversion-focused-website-redesign": {
+    "adjective": "Conversion-Focused",
+    "service": "website-redesign"
+  },
+  "small-business-website-redesign": {
+    "adjective": "Small Business",
+    "service": "website-redesign"
+  },
+  "local-seo": {
+    "adjective": "Local",
+    "service": "seo"
+  },
+  "technical-seo": {
+    "adjective": "Technical",
+    "service": "seo"
+  },
+  "small-business-seo": {
+    "adjective": "Small Business",
+    "service": "seo"
+  },
+  "local-digital-marketing": {
+    "adjective": "Local",
+    "service": "digital-marketing"
+  },
+  "small-business-digital-marketing": {
+    "adjective": "Small Business",
+    "service": "digital-marketing"
+  },
+  "data-driven-digital-marketing": {
+    "adjective": "Data-Driven",
+    "service": "digital-marketing"
+  },
+  "lead-generation-landing-page-design": {
+    "adjective": "Lead Generation",
+    "service": "landing-page-design",
+    "decision": "Ask the deciding question",
+    "explanation": "I’ll write the offer, build a short form and route submissions to the person who can qualify the work.",
+    "check": "Follow a test lead",
+    "verification": "Confirm receipt and compare sales-ready enquiries per visit with the old page. Flag spam separately.",
+    "question": "What single detail tells you a request is worth pursuing?",
+    "hook": "Would you call them back?",
+    "recognition": "You’ve got a name and an email. You still have no idea what the job involves.",
+    "tension": "Every missing detail adds a delay.",
+    "closing": "What could you quote from the first enquiry?"
+  },
+  "campaign-landing-page-design": {
+    "adjective": "Campaign",
+    "service": "landing-page-design",
+    "decision": "Carry the ad promise through",
+    "explanation": "I’ll match the headline to the creative, publish eligibility and expiry terms and test the redemption link with campaign tags.",
+    "check": "Redeem the offer",
+    "verification": "Run a tagged visit through confirmation and verify that the campaign appears once in the report.",
+    "question": "What does the ad promise and when does the offer expire?",
+    "hook": "That’s the ad. Where’s the offer?",
+    "recognition": "Someone pays attention, taps through and has to search for the deal all over again.",
+    "tension": "You’ve already paid for the click.",
+    "closing": "What if the next click took them straight to the offer?"
+  },
+  "service-area-landing-page-design": {
+    "adjective": "Service Area",
+    "service": "landing-page-design",
+    "decision": "Explain where terms change",
+    "explanation": "I’ll turn your coverage rules into a guide that shows which requests you can accept and where you need to check first.",
+    "check": "Try an edge address",
+    "verification": "Ask dispatch to verify an included, excluded and uncertain address against the published guidance.",
+    "question": "Where do customers misunderstand your service boundary?",
+    "hook": "Do you cover this address?",
+    "recognition": "Customers describe where they live differently from the way your team schedules work.",
+    "tension": "An unclear boundary costs you a callback.",
+    "closing": "How much could a customer settle before picking up the phone?"
+  },
+  "local-lead-generation": {
+    "adjective": "Local",
+    "service": "lead-generation"
+  },
+  "b2b-lead-generation": {
+    "adjective": "B2B",
+    "service": "lead-generation",
+    "decision": "Define the buying group",
+    "explanation": "I’ll build an industry brief, a meeting request page and qualification notes for the person taking the call.",
+    "check": "Review sales acceptance",
+    "verification": "Compare meetings accepted by sales with those that became opportunities. Record the reason for each declined handoff.",
+    "question": "Which companies and roles belong in your first sales conversations?",
+    "hook": "Who signs the order?",
+    "recognition": "The person asking for a proposal may have to convince three other people.",
+    "tension": "A meeting alone won’t pay the bill.",
+    "closing": "What would make the next proposal easier to approve?"
+  },
+  "inbound-lead-generation": {
+    "adjective": "Inbound",
+    "service": "lead-generation",
+    "decision": "Answer a buying question",
+    "explanation": "I’ll turn a frequent sales objection into a comparison guide with a relevant consultation prompt and a follow-up email draft.",
+    "check": "Follow assisted requests",
+    "verification": "Check which guides buyers mention on calls and which visits lead to qualified conversations over time.",
+    "question": "Which buying question keeps coming up before prospects are ready to talk?",
+    "hook": "They’re interested. They’re quiet.",
+    "recognition": "Some of your best prospects have one question they aren’t ready to ask you.",
+    "tension": "Silence can look a lot like no demand.",
+    "closing": "Which answer might bring the next buyer back?"
+  },
+  "technical-website-audit": {
+    "adjective": "Technical",
+    "service": "website-audit"
+  },
+  "seo-website-audit": {
+    "adjective": "SEO",
+    "service": "website-audit",
+    "decision": "Compare queries with pages",
+    "explanation": "I’ll pair search reports with a crawl and map each important query to the page best placed to answer it.",
+    "check": "Inspect the priority list",
+    "verification": "Each recommendation should name the affected query group, likely cause and a measurement to revisit after a change.",
+    "question": "When did search traffic change and which services were affected?",
+    "hook": "Where did the visits go?",
+    "recognition": "Your busiest page is getting quieter. The report tells you when it started.",
+    "tension": "Guessing why could cost you a rebuild.",
+    "closing": "Which change would you be comfortable funding?"
+  },
+  "conversion-website-audit": {
+    "adjective": "Conversion",
+    "service": "website-audit",
+    "decision": "Walk the purchase path",
+    "explanation": "I’ll replay the steps from entry to confirmation, compare device drop-off and deliver a ranked list of testable changes.",
+    "check": "Separate errors from doubt",
+    "verification": "Verify broken controls directly. Mark unclear pricing and trust concerns as hypotheses to test with buyers.",
+    "question": "Which action gets started more often than it gets finished?",
+    "hook": "How far did they get?",
+    "recognition": "The form opens. The order never arrives. Your report doesn’t explain the gap.",
+    "tension": "More traffic could mean more waste.",
+    "closing": "What if you could see the step worth fixing?"
+  },
+  "custom-web-application-development": {
+    "adjective": "Custom",
+    "service": "web-application-development"
+  },
+  "angular-web-application-development": {
+    "adjective": "Angular",
+    "service": "web-application-development",
+    "decision": "Start at one route",
+    "explanation": "I’ll trace state and API dependencies, then deliver a standalone feature with typed inputs, loading states and regression tests.",
+    "check": "Review the change set",
+    "verification": "Run the feature tests, inspect the route bundle and verify back navigation on a slower phone before release.",
+    "question": "Which Angular screen is hardest to change safely?",
+    "hook": "One screen needs changing.",
+    "recognition": "You know what users want. Nobody wants to touch the rest of the application.",
+    "tension": "A small request keeps getting postponed.",
+    "closing": "What would a safer release let you change next?"
+  },
+  "customer-portal-web-application-development": {
+    "adjective": "Customer Portal",
+    "service": "web-application-development",
+    "decision": "Define who sees each file",
+    "explanation": "I’ll design sign-in, an account overview and a protected document view with recovery and staff support procedures.",
+    "check": "Test account boundaries",
+    "verification": "Confirm a user can reach authorised records only and that removed permissions take effect on the next request.",
+    "question": "What do customers repeatedly ask your staff to look up?",
+    "hook": "Another copy of the same file?",
+    "recognition": "Your customer needs it now. Someone on your team has to find and email it again.",
+    "tension": "Both of you have work waiting.",
+    "closing": "What could your customers look up for themselves?"
+  },
+  "custom-business-intelligence": {
+    "adjective": "Custom",
+    "service": "business-intelligence"
+  },
+  "sales-business-intelligence": {
+    "adjective": "Sales",
+    "service": "business-intelligence",
+    "decision": "Rebuild stage history",
+    "explanation": "I’ll translate CRM stages into a pipeline report with ageing, win rate and a list of deals missing a next step.",
+    "check": "Reconcile closed deals",
+    "verification": "Compare wins against signed orders. Check reopened opportunities and exclude duplicates before trusting a forecast.",
+    "question": "At which sales stage does your forecast become unreliable?",
+    "hook": "How real is that forecast?",
+    "recognition": "The same opportunity keeps appearing in next month’s numbers.",
+    "tension": "You could be hiring against a sale that never closes.",
+    "closing": "Which deals deserve a conversation today?"
+  },
+  "operational-business-intelligence": {
+    "adjective": "Operational",
+    "service": "business-intelligence",
+    "decision": "Measure time between steps",
+    "explanation": "I’ll combine status changes into a workload report showing open jobs, waiting time and the team responsible for the next action.",
+    "check": "Check the oldest job",
+    "verification": "Compare the oldest open records against the shift log. Verify how weekends, pauses and reopened work affect elapsed time.",
+    "question": "Where does work wait without a clear owner?",
+    "hook": "It was due yesterday.",
+    "recognition": "Everybody worked all day. The job still spent hours between departments.",
+    "tension": "Waiting time becomes overtime.",
+    "closing": "Where could you make room for another order?"
+  },
+  "website-ux-design": {
+    "adjective": "Website",
+    "service": "ux-design",
+    "decision": "Test the menu language",
+    "explanation": "I’ll map visitor tasks, draft a simpler navigation tree and prototype the journey from homepage to relevant service.",
+    "check": "Watch the first click",
+    "verification": "Give a new visitor a task without hints. Record wrong turns and whether they reach the correct contact option.",
+    "question": "Which information do visitors say they can’t find?",
+    "hook": "Which department does that?",
+    "recognition": "Your customer knows what they need. Your menu expects them to know who does it.",
+    "tension": "A wrong turn can end a visit.",
+    "closing": "What would people find on their first try?"
+  },
+  "application-ux-design": {
+    "adjective": "Application",
+    "service": "ux-design",
+    "decision": "Observe a difficult task",
+    "explanation": "I’ll map keyboard steps and error recovery, then prototype a faster entry screen with clear validation and undo behaviour.",
+    "check": "Repeat with a keyboard",
+    "verification": "Compare task time and corrections on equivalent sample records. Include someone who uses keyboard navigation throughout.",
+    "question": "Which screen makes experienced staff re-enter information?",
+    "hook": "You’ve entered that already.",
+    "recognition": "A single correction sends someone back to the start of the screen.",
+    "tension": "Multiply that by a whole shift.",
+    "closing": "What would one less correction per order be worth?"
+  },
+  "ongoing-website-maintenance": {
+    "adjective": "Ongoing",
+    "service": "website-maintenance"
+  },
+  "preventive-website-maintenance": {
+    "adjective": "Preventive",
+    "service": "website-maintenance",
+    "decision": "Schedule the checks",
+    "explanation": "I’ll set up availability checks, dependency reviews and a restore rehearsal with a named contact for failures.",
+    "check": "Prove recovery works",
+    "verification": "Restore a copy away from production and record the time, missing data and fixes required for another attempt.",
+    "question": "When did anyone last restore your site from a backup?",
+    "hook": "When did it last work?",
+    "recognition": "The site loads. That tells you very little about the form or the backup.",
+    "tension": "Finding out during an outage is expensive.",
+    "closing": "What would you want to know before the next update?"
+  },
+  "mobile-website-performance": {
+    "adjective": "Mobile",
+    "service": "website-performance",
+    "decision": "Measure a slow visit",
+    "explanation": "I’ll profile a key page under constrained bandwidth, resize images and defer work that blocks the first useful screen.",
+    "check": "Retest the same device",
+    "verification": "Repeat the mobile trace with a cold cache and confirm the booking control responds while secondary assets load.",
+    "question": "Which page feels slowest for customers on a phone?",
+    "hook": "They tapped. Then they waited.",
+    "recognition": "The photograph is still loading. Your customer is trying to book.",
+    "tension": "A slow page can waste a paid visit.",
+    "closing": "How much sooner could a buyer start booking?"
+  },
+  "core-web-vitals-website-performance": {
+    "adjective": "Core Web Vitals",
+    "service": "website-performance",
+    "decision": "Find the failing metric",
+    "explanation": "I’ll separate LCP, INP and CLS issues by template and reproduce likely causes in a browser trace before editing code.",
+    "check": "Compare like periods",
+    "verification": "Check mobile and desktop separately, revisit field percentiles after enough visits accrue and keep lab traces for regression tests.",
+    "question": "Which user experience metric is causing concern?",
+    "hook": "Did that button just move?",
+    "recognition": "You reach for one thing and tap another as the page finishes loading.",
+    "tension": "A second try is a lot to ask.",
+    "closing": "Which part of a visit should feel quicker?"
+  },
+  "automated-email-marketing": {
+    "adjective": "Automated",
+    "service": "email-marketing",
+    "decision": "Define when to stop",
+    "explanation": "I’ll map consent, triggers and exclusions, then build a sequence that stops on a reply, purchase or unsubscribe.",
+    "check": "Run a test subscriber",
+    "verification": "Use test addresses to verify timing, cancellation, unsubscribe handling and duplicate-event protection before enabling sends.",
+    "question": "Which customer action should start or stop a follow-up?",
+    "hook": "They bought it yesterday.",
+    "recognition": "Today your follow-up asks them to buy it again.",
+    "tension": "One badly timed email can cost you permission to send another.",
+    "closing": "Which reminders could you stop sending by hand?"
+  },
+  "customer-retention-email-marketing": {
+    "adjective": "Customer Retention",
+    "service": "email-marketing",
+    "decision": "Choose a return interval",
+    "explanation": "I’ll group eligible customers by last purchase and draft a reminder with a relevant return offer and clear opt-out.",
+    "check": "Measure repeat orders",
+    "verification": "Compare purchases with a similar unsent group where possible. Review discounts, unsubscribes and margin alongside opens.",
+    "question": "When would a past customer reasonably need you again?",
+    "hook": "When will they need you again?",
+    "recognition": "A past customer might welcome a reminder. A weekly discount is another matter.",
+    "tension": "That discount comes out of your margin.",
+    "closing": "When would a reminder actually be useful?"
+  },
+  "campaign-marketing-analytics": {
+    "adjective": "Campaign",
+    "service": "marketing-analytics",
+    "decision": "Standardise the campaign names",
+    "explanation": "I’ll prepare a tagging guide and a cost report that separates platform claims from confirmed business outcomes.",
+    "check": "Balance the totals",
+    "verification": "Reconcile spend to invoices and count each confirmed order once. Flag missing tags and refunds before calculating returns.",
+    "question": "Which campaign reports disagree about the return on spend?",
+    "hook": "One order. Three claims.",
+    "recognition": "Every advertising report takes credit for the same customer.",
+    "tension": "You can spend the same profit only once.",
+    "closing": "Which campaign deserves the next dollar?"
+  },
+  "ga4-marketing-analytics": {
+    "adjective": "GA4",
+    "service": "marketing-analytics",
+    "decision": "Define useful events",
+    "explanation": "I’ll audit event names and consent behaviour, remove duplicate triggers and document a report for the customer journey.",
+    "check": "Inspect one session",
+    "verification": "Trace a permitted test visit from entry through confirmation. Check event order and ensure personal form values stay out of reports.",
+    "question": "Which GA4 report do you hesitate to trust?",
+    "hook": "What counted as a sale?",
+    "recognition": "Your GA4 report looks busy. Your order book tells a different story.",
+    "tension": "A duplicate event can distort your budget.",
+    "closing": "What decision would you make with a cleaner count?"
+  },
+  "website-conversion-tracking": {
+    "adjective": "Website",
+    "service": "conversion-tracking",
+    "decision": "Wait for confirmation",
+    "explanation": "I’ll implement a success event after the form is accepted and document separate signals for attempts, errors and phone clicks.",
+    "check": "Try a failed submission",
+    "verification": "Force a validation error, retry successfully and refresh the thank-you page. Only the accepted request should count.",
+    "question": "Which action is being counted more than once?",
+    "hook": "Did they actually send it?",
+    "recognition": "They pressed the button. The form came back with an error.",
+    "tension": "Your report may still show a lead.",
+    "closing": "What would your cost per genuine enquiry look like?"
+  },
+  "lead-source-conversion-tracking": {
+    "adjective": "Lead Source",
+    "service": "conversion-tracking",
+    "decision": "Carry the original visit forward",
+    "explanation": "I’ll capture campaign tags and entry page, map them to CRM fields and document how later visits affect attribution.",
+    "check": "Follow a sample sale",
+    "verification": "Send a tagged test request through quoting and close it in a test pipeline. Verify the original campaign survives each update.",
+    "question": "Where does your team lose the original lead source?",
+    "hook": "Where did that sale start?",
+    "recognition": "The invoice is paid. The original enquiry has been separated from the campaign.",
+    "tension": "Your best source could lose its budget.",
+    "closing": "Which enquiries are worth paying to repeat?"
+  },
+  "business-workflow-automation": {
+    "adjective": "Business",
+    "service": "workflow-automation"
+  },
+  "reporting-workflow-automation": {
+    "adjective": "Reporting",
+    "service": "workflow-automation",
+    "decision": "Document the refresh sequence",
+    "explanation": "I’ll automate imports, validate totals and prepare a dated report with a failure notice when a source arrives late.",
+    "check": "Miss a deadline on purpose",
+    "verification": "Withhold a sample file and confirm the owner sees an alert instead of an apparently complete report.",
+    "question": "Which report takes the longest to assemble each cycle?",
+    "hook": "Friday again.",
+    "recognition": "The same files need downloading, checking and pasting before the meeting.",
+    "tension": "You pay for that routine every week.",
+    "closing": "What could you do with Friday morning back?"
+  },
+  "power-bi-dashboard-development": {
+    "adjective": "Power BI",
+    "service": "dashboard-development",
+    "decision": "Build the model first",
+    "explanation": "I’ll define table relationships, write reusable measures and publish a report with refresh instructions and role checks.",
+    "check": "Reconcile a filtered view",
+    "verification": "Compare a filtered period with source records, then test scheduled refresh and access for a typical viewer.",
+    "question": "Which measure changes unexpectedly when you filter a report?",
+    "hook": "Why did the total change?",
+    "recognition": "You selected a department. The grand total suddenly makes no sense.",
+    "tension": "The meeting stops while someone checks a spreadsheet.",
+    "closing": "Which figures would you like to trust at a glance?"
+  },
+  "executive-dashboard-development": {
+    "adjective": "Executive",
+    "service": "dashboard-development",
+    "decision": "Start with the agenda",
+    "explanation": "I’ll pair each priority with a target, trend, owner and drill-down so the meeting can move from variance to action.",
+    "check": "Run a meeting from it",
+    "verification": "Ask who owns the largest variance and what changed. Remove charts that cannot inform a decision or investigation.",
+    "question": "Which decision gets deferred while leaders look for numbers?",
+    "hook": "What needs a decision?",
+    "recognition": "A dozen charts. Ten minutes left. The biggest exception is still buried.",
+    "tension": "Another meeting slips by without an answer.",
+    "closing": "What would you want at the top of the agenda?"
+  },
+  "api-data-integration": {
+    "adjective": "API",
+    "service": "data-integration",
+    "decision": "Agree on the data contract",
+    "explanation": "I’ll map identifiers and required fields, build a connector and log rejected records with a safe retry path.",
+    "check": "Recover a partial import",
+    "verification": "Interrupt a sample batch and resume it. Reconcile counts and check for duplicated or silently skipped records.",
+    "question": "Which systems need to exchange records and how soon?",
+    "hook": "Half the orders arrived.",
+    "recognition": "One system says the export finished. The other has only part of the list.",
+    "tension": "A blind retry could double the work.",
+    "closing": "What if you could recover only what was missing?"
+  },
+  "crm-data-integration": {
+    "adjective": "CRM",
+    "service": "data-integration",
+    "decision": "Choose the master record",
+    "explanation": "I’ll map form fields to contacts and opportunities, agree matching rules and send ambiguous matches to a review queue.",
+    "check": "Submit a returning customer",
+    "verification": "Check that a second enquiry preserves the original source, creates the right opportunity and respects communication preferences.",
+    "question": "What happens today when an existing customer submits again?",
+    "hook": "You know this customer.",
+    "recognition": "Your CRM has just introduced them as someone new.",
+    "tension": "Two salespeople could be chasing the same enquiry.",
+    "closing": "What should your team know before calling back?"
+  },
+  "managed-website-hosting": {
+    "adjective": "Managed",
+    "service": "website-hosting"
+  },
+  "business-website-hosting": {
+    "adjective": "Business",
+    "service": "website-hosting"
+  }
+}

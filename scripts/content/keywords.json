@@ -1,0 +1,2527 @@
+[
+  {
+    "id": "web-development",
+    "name": "Web Development",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "quote-form",
+        "subject": "your quote form",
+        "turn": "Start with the photograph.",
+        "solution": "I build a quote form that accepts a picture, asks for a way to get in touch and leaves the technical questions to you.",
+        "outcome": "Imagine opening an enquiry, seeing the work involved and knowing exactly what to ask on the first call.",
+        "question": "What do you really need to prepare a quote?",
+        "scenario": "If the picture comes from {a}, can you tell where the work in {city} needs doing?",
+        "openings": [
+          {
+            "hook": "Would you finish that form?",
+            "recognition": "You want to price a job. Your customer has a photograph, a rough idea and absolutely no idea how to answer question three.",
+            "consequence": "They can leave the whole thing blank. You’ll never know how close you came to quoting that job."
+          },
+          {
+            "hook": "How wide is the opening?",
+            "recognition": "Your customer is at work. The tape measure is at home. There’s a perfectly good picture on their phone.",
+            "consequence": "If your website insists on dimensions before you’ll even look at the job, what happens to that estimate?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Did the picture get through?",
+            "proof": "I send a test photo from a phone, follow it into your inbox and check what happens when the upload fails."
+          },
+          {
+            "proofTitle": "Where did the second picture go?",
+            "proof": "I try two photos with the same filename and check that you can open both, match them to the right person and reply."
+          }
+        ]
+      },
+      {
+        "id": "booking-window",
+        "subject": "your booking page",
+        "turn": "Your calendar is already open.",
+        "solution": "I connect your website to the times you choose to offer and explain exactly when a request becomes a confirmed booking.",
+        "outcome": "You could arrive in the morning with Tuesday’s appointment confirmed and enough detail to prepare for it.",
+        "question": "How would you like customers to book with you?",
+        "scenario": "Would someone driving in from {a} know whether to leave home yet?",
+        "openings": [
+          {
+            "hook": "It’s ten past closing.",
+            "recognition": "Your customer has the family calendar open. Tuesday would be perfect. Your website says to call during business hours.",
+            "consequence": "By the time you open tomorrow, Tuesday could be booked with somebody else."
+          },
+          {
+            "hook": "Tuesday works. Does it work for you?",
+            "recognition": "Two people have arranged their shifts around one free afternoon. They can’t tell whether you have an opening.",
+            "consequence": "By the time you return the call, they may have Tuesday booked with somebody else."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "One opening. Two customers.",
+            "proof": "I try to reserve the same time from two phones and check both replies against the appointment in your calendar."
+          },
+          {
+            "proofTitle": "Cancel a booking.",
+            "proof": "I check when the slot reappears, who gets the cancellation notice and whether the original link still looks like a confirmed appointment."
+          }
+        ]
+      },
+      {
+        "id": "service-choice",
+        "subject": "your service page",
+        "turn": "What do you ask first?",
+        "solution": "I turn your opening questions into a short guide on your website, with a relevant example and a way to ask about each service.",
+        "outcome": "Think of starting that first conversation with a customer who already understands which service might suit them.",
+        "question": "Which question helps you recommend the right service?",
+        "scenario": "Would a caller from {a} use the same words as someone at your counter in {city}?",
+        "openings": [
+          {
+            "hook": "You’ve answered that before.",
+            "recognition": "On the phone. By email. In person. You know within a minute which service somebody needs, once you’ve asked the right questions.",
+            "consequence": "Some of your best prospects may be ruling themselves out simply because they don’t know what you call the work."
+          },
+          {
+            "hook": "Repair it? Replace it?",
+            "recognition": "Your customer can describe the noise down to the last rattle. They have no idea which service to book.",
+            "consequence": "Ask them to choose too soon and you could both spend the first appointment undoing a perfectly reasonable guess."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try the awkward enquiry.",
+            "proof": "I run past enquiries through the guide with you and check that someone who fits two services can still get a sensible answer."
+          },
+          {
+            "proofTitle": "Start with “I don’t know.”",
+            "proof": "I take the route through the guide without choosing a category and see whether I can still describe the job in my own words."
+          }
+        ]
+      }
+    ],
+    "scenario": "If you quoted the same job in {a} and {b}, what would change the price?"
+  },
+  {
+    "id": "web-design",
+    "name": "Web Design",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "reputation",
+        "subject": "your portfolio",
+        "turn": "Show me the difficult part.",
+        "solution": "I design a project page around the detail you’re proud of, pairing a close-up with what the customer asked you to solve.",
+        "outcome": "The next customer could call because they’ve seen you solve the very problem they’re worried about.",
+        "question": "Which piece of work best shows what you can do?",
+        "scenario": "What would someone in {a} want to see before travelling to {city}?",
+        "openings": [
+          {
+            "hook": "Would you hire you?",
+            "recognition": "You know how much care went into that job. Someone looking at a tiny photograph on a phone has about as much to go on as you can see there.",
+            "consequence": "When two proposals look much the same, price becomes an awfully easy way to choose between them."
+          },
+          {
+            "hook": "What made that job difficult?",
+            "recognition": "You spent hours getting two surfaces to meet cleanly. From across the room, nobody would know.",
+            "consequence": "When your work and a cheaper alternative look identical online, what reason have you given someone to pay the difference?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Take a look on your phone.",
+            "proof": "I check the crop at different screen widths and ask a fresh pair of eyes to explain what made the job unusual."
+          },
+          {
+            "proofTitle": "Take away the caption.",
+            "proof": "I ask someone to pick out the detail that made the work difficult, then check whether the photograph and explanation tell the same story."
+          }
+        ]
+      },
+      {
+        "id": "mobile",
+        "subject": "your mobile layout",
+        "turn": "Design for that minute.",
+        "solution": "I sketch the first screen around the questions people ask before a visit, with hours, directions and a phone number within reach.",
+        "outcome": "Picture someone checking your hours and setting off, without interrupting you to ask if you’re open.",
+        "question": "What should people find first on a phone?",
+        "scenario": "Could a passenger heading into {city} from {a} find the entrance before the next turn?",
+        "openings": [
+          {
+            "hook": "One hand. One free minute.",
+            "recognition": "A customer wants to know when you open. The hours are there, just below a photograph that fills the entire screen.",
+            "consequence": "Every unnecessary tap gives someone in a hurry another reason to put the phone away."
+          },
+          {
+            "hook": "Can I get there before you close?",
+            "recognition": "Someone’s leaving work. The bus is due. They have just enough time to decide whether to make the trip.",
+            "consequence": "If they have to download a brochure to check your hours, that bus might leave without them."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try it with the text enlarged.",
+            "proof": "I check the smallest layout with larger type, follow the directions link and test the call button on a phone."
+          },
+          {
+            "proofTitle": "What happens on a holiday?",
+            "proof": "I put an exception into the opening hours and see what a visitor would read on the evening before you close."
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "subject": "your pricing page",
+        "turn": "Put the difference in plain sight.",
+        "solution": "I lay out the choices around the few differences that affect the purchase, using your customers’ own questions as headings.",
+        "outcome": "You could spend the next call discussing what the customer wants to add, with the basics already settled.",
+        "question": "Which options do your customers struggle to compare?",
+        "scenario": "Does the price still apply if the work moves from {city} to {a}?",
+        "openings": [
+          {
+            "hook": "Which one would you buy?",
+            "recognition": "You offer three packages. They have lovely names. Your customer still has to open three tabs to figure out what’s included.",
+            "consequence": "A buyer who can’t explain the difference to a partner may put off a decision you were already close to winning."
+          },
+          {
+            "hook": "What does the extra hundred buy?",
+            "recognition": "Your customer has narrowed it down to two options. One includes setup. Does the other?",
+            "consequence": "If the difference only comes out after the sale, a perfectly good order can turn into an argument about the bill."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Give it a real budget.",
+            "proof": "I walk through a sample order at two price points and check whether the inclusions and optional extras stay clear on mobile."
+          },
+          {
+            "proofTitle": "Make the cheaper option win.",
+            "proof": "I try a customer who needs just the basics. If the page can’t explain why the smaller purchase fits, there’s more design work to do."
+          }
+        ]
+      }
+    ],
+    "scenario": "Would you show a returning customer in {a} the same evidence as a first-time buyer in {b}?"
+  },
+  {
+    "id": "website-redesign",
+    "name": "Website Redesign",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "preserve",
+        "subject": "your existing website",
+        "turn": "Keep the doors people use.",
+        "solution": "I inventory the pages customers enter through, match each one to its replacement and set up redirects where addresses change.",
+        "outcome": "Imagine giving your customers a better website and letting them find it exactly where they left it.",
+        "question": "Which parts of your current site must keep working?",
+        "scenario": "Would a link saved by a customer in {a} still reach the service you offer in {city}?",
+        "openings": [
+          {
+            "hook": "Where did that page go?",
+            "recognition": "Your best referral source might be a link in an email somebody saved two years ago. Does your redesign account for it?",
+            "consequence": "A beautiful new homepage is little consolation to a customer staring at a missing page."
+          },
+          {
+            "hook": "Who still uses the old address?",
+            "recognition": "A customer scans the code you printed on a thousand packages. You changed the page last week.",
+            "consequence": "A broken link can cost you a repeat order long after everyone has finished celebrating the launch."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try yesterday’s links.",
+            "proof": "I test the old addresses against the new site before launch, then check the server logs for requests I missed."
+          },
+          {
+            "proofTitle": "Start with a saved estimate.",
+            "proof": "I open the links in an old quote, follow each one on the replacement site and record any detail a returning customer would lose."
+          }
+        ]
+      },
+      {
+        "id": "focus",
+        "subject": "your homepage",
+        "turn": "Let the last job lead.",
+        "solution": "I redesign the opening around the work you want next, with an approved example and questions that help you qualify an enquiry.",
+        "outcome": "Imagine recognising more of the jobs you want in the first line of each email.",
+        "question": "What would you like your redesigned website to bring you more of?",
+        "scenario": "Would a referral from {a} recognise the work you want more of in {city}?",
+        "openings": [
+          {
+            "hook": "You’ve moved on.",
+            "recognition": "You’d happily take ten more of the job you finished this morning. Your homepage still leads with the work you did five years ago.",
+            "consequence": "An enquiry for work you’ve stopped doing takes time from somebody you’d love to work with."
+          },
+          {
+            "hook": "Why do they keep asking for that?",
+            "recognition": "You’ve stopped taking small repairs. The first three examples on your site are small repairs.",
+            "consequence": "Every enquiry you have to decline is a clue about the impression you’re giving the people with larger jobs."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "What changed in your inbox?",
+            "proof": "I group enquiries by the service requested before and after launch, checking which ones you actually quoted."
+          },
+          {
+            "proofTitle": "Read the enquiries together.",
+            "proof": "We can sort the enquiries before and after launch by the work requested, including the ones you still have to turn away."
+          }
+        ]
+      },
+      {
+        "id": "changeover",
+        "subject": "your website launch",
+        "turn": "Rehearse the switch.",
+        "solution": "I build the replacement separately and plan how new orders, customer accounts and last-minute edits will move across.",
+        "outcome": "You could sign off on the new design knowing who’s watching the orders as they come in.",
+        "question": "What would worry you most about switching websites?",
+        "scenario": "What if somebody in {a} has the old page open when you switch?",
+        "openings": [
+          {
+            "hook": "Can you afford to close?",
+            "recognition": "Orders are coming in. Customers are signing in. Somewhere behind all of that, you’d like a completely different website.",
+            "consequence": "A changeover that loses even one order can leave you paying for a mistake long after the launch."
+          },
+          {
+            "hook": "What happens to the last order?",
+            "recognition": "You copy the shop on Thursday. You switch websites on Friday. Someone buys on Thursday night.",
+            "consequence": "The customer has a receipt. If the order stayed behind on the old site, who knows to ship it?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "What if we have to go back?",
+            "proof": "I practise the transfer with sample accounts, reconcile order totals and document how to recover changes made during the switch."
+          },
+          {
+            "proofTitle": "Take an order during the move.",
+            "proof": "I rehearse a purchase on a test copy, repeat the transfer and check that you’d have one order to fill and one payment to reconcile."
+          }
+        ]
+      }
+    ],
+    "scenario": "Which part of the old site would a regular customer in {a} miss first?"
+  },
+  {
+    "id": "seo",
+    "name": "SEO",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "listing",
+        "subject": "your business listing",
+        "turn": "Follow the customer’s search.",
+        "solution": "I check your public business details against the ones you use today, correct what I can and flag listings that need your approval.",
+        "outcome": "A person finding you for the first time could have the same current information as your longest-standing customer.",
+        "question": "What would you like more customers to find you for?",
+        "scenario": "Could someone in {a} tell whether you serve their address or expect them to come to {city}?",
+        "openings": [
+          {
+            "hook": "They’re already looking.",
+            "recognition": "They know what they need. They may even be ready to pay for it. Why does your website give them one phone number and your listing another?",
+            "consequence": "An unanswered call can look exactly like a quiet afternoon from your side of the counter."
+          },
+          {
+            "hook": "Which number did they call?",
+            "recognition": "You’ve moved. The old contact details still come up when someone searches for your business by name.",
+            "consequence": "The phone on your desk can stay quiet even when people are actively trying to reach you."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try the number yourself.",
+            "proof": "I check the published result again on a phone, call with your permission and record which corrections are still pending."
+          },
+          {
+            "proofTitle": "Change one detail.",
+            "proof": "I check where the old number still appears and mark which corrections you can publish yourself and which depend on someone else."
+          }
+        ]
+      },
+      {
+        "id": "indexing",
+        "subject": "your service page",
+        "turn": "Start at the front door.",
+        "solution": "I follow your internal links, inspect the HTML your server sends and correct any accidental instructions to exclude the page.",
+        "outcome": "You’d know whether the page is available in search before deciding what to spend on the next one.",
+        "question": "Which page are you having trouble finding in search?",
+        "scenario": "If you search for the service in {city}, which page do you expect someone in {a} to find?",
+        "openings": [
+          {
+            "hook": "You can see it. Can Google?",
+            "recognition": "You’ve written a detailed answer to the question customers ask most often. Finding it from your own homepage is another matter.",
+            "consequence": "Every month you spend improving a page that search engines can’t reach is another month of paying for work few people see."
+          },
+          {
+            "hook": "Would you publish it twice?",
+            "recognition": "You paid for a detailed guide. The only way to reach it seems to be a link in your newsletter.",
+            "consequence": "Before you commission another article, it’s worth finding out whether a search engine can even reach the first one."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Check the published version.",
+            "proof": "I test the live address in Search Console with your access, then check the indexing report again after Google revisits it."
+          },
+          {
+            "proofTitle": "What does a new visitor get?",
+            "proof": "I compare the server response with the page a browser displays, then check whether the important text and links are available before any interaction."
+          }
+        ]
+      },
+      {
+        "id": "duplicates",
+        "subject": "your product page",
+        "turn": "Which address belongs on the box?",
+        "solution": "I identify the variations worth keeping separate and align links, canonical tags and the sitemap for the ones that mean the same thing.",
+        "outcome": "When you check interest in a product, you could see the whole picture before deciding to drop it.",
+        "question": "Which products or services seem to have competing pages?",
+        "scenario": "Which link should a buyer in {a} pass on to a colleague in {city}?",
+        "openings": [
+          {
+            "hook": "One product. Six addresses.",
+            "recognition": "Sort by price. Choose a colour. Follow a promotion. You’ve reached the same product through several different web addresses.",
+            "consequence": "When visits are split across those addresses, a product that’s attracting interest can look like six poor performers."
+          },
+          {
+            "hook": "Is that really your slowest seller?",
+            "recognition": "Your report shows a handful of search visits to one product page. A filtered version of that page has its own address.",
+            "consequence": "If you judge demand by a single address, you could retire a product people are finding another way."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "What did Google choose?",
+            "proof": "I compare the address Google selected with the one you prefer and group search results for the variants in your report."
+          },
+          {
+            "proofTitle": "Follow the links back.",
+            "proof": "I trace links from your own pages to the preferred address and check whether a filter or tracking code sends a different signal."
+          }
+        ]
+      }
+    ],
+    "scenario": "Do people searching from {a} need different information from someone searching in {b}?"
+  },
+  {
+    "id": "digital-marketing",
+    "name": "Digital Marketing",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "offer",
+        "subject": "your next campaign",
+        "turn": "Advertise the opening.",
+        "solution": "I plan a campaign around the time you have available, match the message to the booking page and agree when to pause it.",
+        "outcome": "Imagine putting your next advertising dollar towards a gap you actually want to fill.",
+        "question": "Where could you take on more business right now?",
+        "scenario": "Would a job in {a} fit the opening between two appointments in {city}?",
+        "openings": [
+          {
+            "hook": "Busy selling what?",
+            "recognition": "The calendar is full on Saturday. You still pay to advertise Saturday appointments. Wednesday, on the other hand, is wide open.",
+            "consequence": "You could be paying to turn people away while perfectly good appointment times go unused."
+          },
+          {
+            "hook": "Who wants Wednesday?",
+            "recognition": "Your next Saturday opening is weeks away. On Wednesday you could put a second crew to work.",
+            "consequence": "An ad that fills the waiting list for Saturday can look remarkably good while you’re still paying for idle hours on Wednesday."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Check Wednesday’s takings.",
+            "proof": "I compare the cost of the campaign with the appointments people kept and check whether weekend bookings simply shifted."
+          },
+          {
+            "proofTitle": "What if the week fills up?",
+            "proof": "I check which ads and booking options would still be running after the last available appointment goes."
+          }
+        ]
+      },
+      {
+        "id": "audience",
+        "subject": "your advertising budget",
+        "turn": "Who signed the last order?",
+        "solution": "I work backwards from the buyers you want more of, choose one audience and build a message around the reason they bought.",
+        "outcome": "At the next budget meeting you could explain exactly why one campaign deserves another month.",
+        "question": "Who would you most like your next campaign to reach?",
+        "scenario": "Would you pay the same for an enquiry from {a} if the work takes longer to deliver there?",
+        "openings": [
+          {
+            "hook": "That was a very popular ad.",
+            "recognition": "People liked it. Shared it. Tagged their friends. How many of them were in a position to buy what you were selling?",
+            "consequence": "It’s surprisingly easy to keep paying for attention when nobody can tell you which enquiries came of it."
+          },
+          {
+            "hook": "Would you pay for that click again?",
+            "recognition": "The people responding to your campaign love doing the work themselves. You sell the finished job.",
+            "consequence": "You can get very good at buying attention from people who will never need to hire you."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Follow the money through.",
+            "proof": "I tag the campaign and compare responses, accepted quotes and cost per new customer with the figures from your previous offer."
+          },
+          {
+            "proofTitle": "Ask the person who answered.",
+            "proof": "I compare the reason people gave for calling with the promise in the campaign, then check how many of those calls became quotes."
+          }
+        ]
+      },
+      {
+        "id": "launch",
+        "subject": "your product launch",
+        "turn": "Give early interest a place to go.",
+        "solution": "I coordinate your announcement, preview page and permission-based launch email so interested buyers can hear when orders open.",
+        "outcome": "You could open for orders with a list of people who specifically asked to hear from you.",
+        "question": "What are you getting ready to launch?",
+        "scenario": "What could you learn from early questions in {a} before you launch in {city}?",
+        "openings": [
+          {
+            "hook": "You’ve set a date.",
+            "recognition": "The announcement is ready. The product is ready. Someone who clicks through today would have no idea what’s coming.",
+            "consequence": "A launch can spend its entire budget attracting interest you have no way to follow up on."
+          },
+          {
+            "hook": "What if they’re ready too early?",
+            "recognition": "A customer asks about the release. You can give them a date. You can’t take an order yet.",
+            "consequence": "You’ve done the hard work of earning their interest. Now the sale depends on them remembering a date."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Walk through opening day.",
+            "proof": "I test the sign-up, the release email and the first order together, then compare registrations with purchases."
+          },
+          {
+            "proofTitle": "Try joining twice.",
+            "proof": "I follow a test address from the waiting list to launch day, checking for duplicate announcements and a working way to opt out."
+          }
+        ]
+      }
+    ],
+    "scenario": "If you could take on one more customer in {a}, what would you spend to reach them?"
+  },
+  {
+    "id": "landing-page-design",
+    "name": "Landing Page Design",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "promise",
+        "subject": "your campaign page",
+        "turn": "Pick up where the ad left off.",
+        "solution": "I design the first screen around the promise in your ad, put the important conditions beside it and make the next step obvious.",
+        "outcome": "You could look at the cost of a completed request each time you decide whether to run that ad again.",
+        "question": "What promise should the page deliver on?",
+        "scenario": "Does somebody clicking from {a} qualify for the offer advertised in {city}?",
+        "openings": [
+          {
+            "hook": "That’s what I clicked on.",
+            "recognition": "A customer sees your offer. Taps the ad. Lands on a homepage full of perfectly good reasons to forget why they came.",
+            "consequence": "You’ve paid for the introduction. Now you’re asking the customer to find the offer all over again."
+          },
+          {
+            "hook": "Where’s the estimate I was offered?",
+            "recognition": "Your ad promises an estimate. The page it opens asks someone to choose from your entire range of services.",
+            "consequence": "You’ve already paid for the click. How much more are you prepared to spend getting the same person back?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Start with the actual ad.",
+            "proof": "I open the campaign link on a phone and follow it all the way to confirmation, checking that the offer still applies."
+          },
+          {
+            "proofTitle": "Read the small print first.",
+            "proof": "I give someone the terms of the offer and ask them to find the same price, deadline and exceptions on the landing page."
+          }
+        ]
+      },
+      {
+        "id": "event",
+        "subject": "your registration page",
+        "turn": "Show them the afternoon.",
+        "solution": "I build the page around what guests will leave knowing, with a short agenda, the full cost and a registration form.",
+        "outcome": "Imagine looking at the guest list and knowing which part of the programme people most want to discuss.",
+        "question": "What would make your event worth an afternoon?",
+        "scenario": "Could someone coming from {a} plan the trip to {city} before registering?",
+        "openings": [
+          {
+            "hook": "Would you save the date?",
+            "recognition": "You’re asking someone to take an afternoon away from work. They’ve found the date, the venue and very little about what they’ll get out of it.",
+            "consequence": "An interested guest can put the decision off until the seats you set aside for them are empty."
+          },
+          {
+            "hook": "Could you get the afternoon approved?",
+            "recognition": "Someone wants to attend. Their manager wants to know what they’ll learn and how much it costs.",
+            "consequence": "If the invitation can’t answer those two questions, the request may never make it onto the manager’s desk."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try the last seat.",
+            "proof": "I run a test registration at capacity and check what the next guest sees, right down to the waiting list email."
+          },
+          {
+            "proofTitle": "Change the date.",
+            "proof": "I follow a test registration into the calendar invitation and check how a guest would learn about a change of plan."
+          }
+        ]
+      },
+      {
+        "id": "fit",
+        "subject": "your enquiry page",
+        "turn": "Draw the line with an example.",
+        "solution": "I design the page around a job you’d take, one you’d decline and an easy way to ask about the work in between.",
+        "outcome": "Your first reply could be about the job itself, with the question of fit already settled.",
+        "question": "Which enquiries would tell you this page was working?",
+        "scenario": "Would you take this enquiry if the work were in {a} instead of {city}?",
+        "openings": [
+          {
+            "hook": "Is this for me?",
+            "recognition": "You’ve explained the service beautifully. The person reading still has to ask whether you take on a job as small as theirs.",
+            "consequence": "Every unsuitable request costs you a reply. Every good prospect who assumes the answer is no costs you a chance to quote."
+          },
+          {
+            "hook": "Is my job too small?",
+            "recognition": "The work in your photographs looks impressive. Your visitor needs just one room done.",
+            "consequence": "A customer you’d happily take on can rule themselves out before you hear a word from them."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Listen to the next few calls.",
+            "proof": "I compare the questions customers ask before and after the change, along with the proportion of requests worth quoting."
+          },
+          {
+            "proofTitle": "What about a borderline job?",
+            "proof": "I try a request that meets just one of your criteria and check whether a buyer can explain the exception without starting over."
+          }
+        ]
+      }
+    ],
+    "scenario": "Would your offer still make sense to someone in {a} who only sees the link a friend sent?"
+  },
+  {
+    "id": "lead-generation",
+    "name": "Lead Generation",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "qualification",
+        "subject": "your enquiry process",
+        "turn": "Ask those questions earlier.",
+        "solution": "I build the two checks into your enquiry process, explain who you can help and give uncertain customers a way to ask.",
+        "outcome": "What if a busier inbox meant more estimates you were pleased to prepare?",
+        "question": "What makes an enquiry worth following up?",
+        "scenario": "If you only serve part of {a}, when would the customer find out?",
+        "openings": [
+          {
+            "hook": "Another lead. For somebody else.",
+            "recognition": "You pick up the phone, ask two questions and realise you couldn’t take the job even if you wanted it.",
+            "consequence": "A low cost per lead looks very different once you divide the bill by the number of jobs you could actually quote."
+          },
+          {
+            "hook": "How far away? How soon?",
+            "recognition": "Those are the first two things you ask on the phone. They’re also the last things you learn from the enquiry.",
+            "consequence": "You can spend an evening preparing an estimate before discovering you couldn’t get a crew there on the requested date."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Keep the reasons.",
+            "proof": "I track which requests you accept, which you decline and why, then use those decisions to refine the offer."
+          },
+          {
+            "proofTitle": "Which good jobs would we miss?",
+            "proof": "I test the questions against work you were glad you accepted, especially the unusual jobs that looked unpromising at first."
+          }
+        ]
+      },
+      {
+        "id": "callback",
+        "subject": "your callback list",
+        "turn": "Give every request an owner.",
+        "solution": "I connect the form to a shared callback list, with a named person, a due time and somewhere to record what happened.",
+        "outcome": "You could finish the day knowing exactly which potential customers still need an answer.",
+        "question": "Where do promising enquiries tend to get lost?",
+        "scenario": "If you’re on a job in {a}, who takes the next enquiry in {city}?",
+        "openings": [
+          {
+            "hook": "Who was calling them back?",
+            "recognition": "A customer asks for an estimate. Two people read the email. Each assumes the other has already replied.",
+            "consequence": "You’ve paid to attract someone, earned their interest and left them waiting at precisely the moment they were ready to talk."
+          },
+          {
+            "hook": "Did anyone call back?",
+            "recognition": "An estimate request came in during lunch. It’s marked as read. The customer is still waiting.",
+            "consequence": "An empty inbox can give you a very comfortable feeling about a sale nobody has followed up."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try a day off.",
+            "proof": "I route a test enquiry while the usual contact is unavailable and check how long unassigned requests stay open."
+          },
+          {
+            "proofTitle": "Who owns a second call?",
+            "proof": "I put a repeat enquiry through the queue and check that the person returning it can see the earlier conversation."
+          }
+        ]
+      },
+      {
+        "id": "buyer",
+        "subject": "your sales enquiry",
+        "turn": "Help them make the case.",
+        "solution": "I turn the objections you hear on sales calls into a short brief buyers can share, with a way to request a project discussion.",
+        "outcome": "Imagine taking the first call with the people who can approve the work already in the conversation.",
+        "question": "Which objection tends to hold up a sales meeting?",
+        "scenario": "Could a manager in {a} approve the work in {city} on the strength of that message?",
+        "openings": [
+          {
+            "hook": "Who else has to say yes?",
+            "recognition": "Your contact likes the idea. Before they’ll arrange a meeting, they need to explain the purchase to someone who’s never heard of you.",
+            "consequence": "That introduction can stall for weeks over a question you could have answered in a sentence."
+          },
+          {
+            "hook": "What happens after they forward your quote?",
+            "recognition": "The person you spoke to understands the price. The person approving it sees one figure and three cheaper alternatives.",
+            "consequence": "If the reason for the difference stays on the call, your strongest argument disappears just when the decision gets made."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Did the conversation progress?",
+            "proof": "I record which briefs lead to meetings and which meetings produce a proposal, then check the reasons the others stalled."
+          },
+          {
+            "proofTitle": "Can someone else explain it?",
+            "proof": "I check whether a colleague who missed the sales call can identify the decision, the cost drivers and the questions you still need answered."
+          }
+        ]
+      }
+    ],
+    "scenario": "Which would you rather follow up first, a price request in {a} or a referral in {b}?"
+  },
+  {
+    "id": "website-audit",
+    "name": "Website Audit",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "failure",
+        "subject": "your contact form",
+        "turn": "Borrow their phone.",
+        "solution": "I audit the form on different devices and connections, tracing each test from the first keystroke to the reply from your server.",
+        "outcome": "You’d know which repair to ask for first and how to tell whether it worked.",
+        "question": "What have customers told you they couldn’t do online?",
+        "scenario": "Could a customer in {a} reproduce the problem on a phone you haven’t tested?",
+        "openings": [
+          {
+            "hook": "It worked when you tried it.",
+            "recognition": "You’ve had a quiet week. Somebody mentions your form wouldn’t send. On your computer it works perfectly.",
+            "consequence": "You could increase your advertising spend and send even more customers straight into the same problem."
+          },
+          {
+            "hook": "Was the enquiry ever sent?",
+            "recognition": "A customer calls to chase an estimate. You’ve checked your inbox twice. They remember tapping send on their phone.",
+            "consequence": "If you can’t tell where the request stopped, you can fix the wrong problem and lose the next enquiry exactly the same way."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Watch the failure happen.",
+            "proof": "I give you the steps to reproduce each fault, what it prevented the customer doing and a test to confirm the repair."
+          },
+          {
+            "proofTitle": "Cut the connection.",
+            "proof": "I interrupt a test submission after the server receives it and check whether a customer would know if it was safe to try again."
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "subject": "your website audit",
+        "turn": "Check what changed first.",
+        "solution": "I compare search traffic by page with your release dates and check the old addresses, redirects and indexing instructions.",
+        "outcome": "You could decide whether to repair a page or reconsider the offer with evidence for each choice.",
+        "question": "When did you first notice a change in enquiries?",
+        "scenario": "Did enquiries from {a} drop too, or did something change in {city} alone?",
+        "openings": [
+          {
+            "hook": "Where did the calls go?",
+            "recognition": "The homepage looks fine. The page customers used to find when they searched for your most popular service has quietly disappeared.",
+            "consequence": "A drop in enquiries can look like falling demand when the real problem is a broken link or an accidental change to a page."
+          },
+          {
+            "hook": "Did demand fall overnight?",
+            "recognition": "The calls slowed down the week the new site went live. Your busiest service used to have its own page.",
+            "consequence": "Cutting the price won’t help much if the people who used to find that page can no longer reach it."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "How strong is the evidence?",
+            "proof": "I separate confirmed faults from possible causes in the audit and show you which pages to monitor after each repair."
+          },
+          {
+            "proofTitle": "Follow one lost visit.",
+            "proof": "I use an old search landing address to trace the response, each redirect and the content a buyer would finally reach."
+          }
+        ]
+      },
+      {
+        "id": "friction",
+        "subject": "your checkout",
+        "turn": "Place a difficult order.",
+        "solution": "I audit checkout as a first-time customer, trying an expired code, an incomplete address and a change of mind about delivery.",
+        "outcome": "Your next improvement budget could go towards a problem you’ve seen a buyer encounter.",
+        "question": "Which part of checkout would you like me to investigate?",
+        "scenario": "What if the billing address is in {city} and the delivery address is in {a}?",
+        "openings": [
+          {
+            "hook": "Where would you give up?",
+            "recognition": "You know the discount code, which delivery option to choose and what the error message really means. A new customer gets one try at guessing.",
+            "consequence": "If you only test successful orders, you may never see the step that costs you the sale."
+          },
+          {
+            "hook": "Would you pay twice for delivery?",
+            "recognition": "A buyer switches to pickup. The shipping charge is still there. They go back a step to check.",
+            "consequence": "A customer can be perfectly happy with your price and still walk away because they don’t trust the total."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "See the cost of each obstacle.",
+            "proof": "I match each finding to the point where buyers leave, flag gaps in the figures and rank what I’d investigate first."
+          },
+          {
+            "proofTitle": "Keep the basket open.",
+            "proof": "I change the delivery method halfway through payment and record which details disappear, which totals change and what the buyer has to type again."
+          }
+        ]
+      }
+    ],
+    "scenario": "If you lost the next enquiry from {a}, what evidence would you have?"
+  },
+  {
+    "id": "web-application-development",
+    "name": "Web Application Development",
+    "group": "operations",
+    "stories": [
+      {
+        "id": "portal",
+        "subject": "your customer portal",
+        "turn": "Let the order speak for itself.",
+        "solution": "I build a secure customer portal that reads the latest confirmed order status and explains what happens next.",
+        "outcome": "Imagine using those calls to discuss new orders while customers check existing ones for themselves.",
+        "question": "What would your customers like to check for themselves?",
+        "scenario": "Would the person collecting in {city} see the same status as the buyer in {a}?",
+        "openings": [
+          {
+            "hook": "Is my order ready?",
+            "recognition": "A simple question. It takes somebody a phone call, two screens and a trip to the back to answer it.",
+            "consequence": "Every update you give over the phone takes somebody away from getting the next order ready."
+          },
+          {
+            "hook": "Should I send the truck?",
+            "recognition": "Your customer needs to arrange a pickup. The order confirmation tells them what they bought and nothing about whether it’s ready.",
+            "consequence": "One premature trip can cost your buyer a driver’s time and leave your staff trying to rush an unfinished order."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Whose order can you see?",
+            "proof": "I test two separate accounts, check that neither can open the other’s order and compare the status with your internal record."
+          },
+          {
+            "proofTitle": "What happens to an old invitation?",
+            "proof": "I remove a test account’s access and check that its saved links no longer reveal order details."
+          }
+        ]
+      },
+      {
+        "id": "approval",
+        "subject": "your approval process",
+        "turn": "Attach the decision to the version.",
+        "solution": "I build a browser application where staff review the current document, approve it or request changes, with a dated record of each decision.",
+        "outcome": "You could settle a question about approval without asking anybody to search their inbox.",
+        "question": "What needs to be checked before work can start?",
+        "scenario": "What if a colleague in {a} changes the figures while you’re signing off in {city}?",
+        "openings": [
+          {
+            "hook": "Which version did you approve?",
+            "recognition": "The original is in an email. The revision is in a shared folder. The signed copy is sitting on someone’s desk.",
+            "consequence": "Starting work from the wrong version can cost more than the time you saved getting a quick yes."
+          },
+          {
+            "hook": "Which file went to print?",
+            "recognition": "The customer approved the proof. Then somebody corrected the price and saved another copy under the same name.",
+            "consequence": "If the wrong price appears on five thousand labels, an email saying “looks good” won’t settle who approved what."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Open an old link.",
+            "proof": "I test what happens when a revision arrives mid-review and check that the earlier decision stays with the earlier version."
+          },
+          {
+            "proofTitle": "Two people open one draft.",
+            "proof": "I save a change in one window, then try approving the earlier version in the other and check what the record says."
+          }
+        ]
+      },
+      {
+        "id": "field",
+        "subject": "your field report",
+        "turn": "Save the work as it happens.",
+        "solution": "I build a web application that keeps a draft on an approved device and shows which entries still need to reach the office.",
+        "outcome": "Your team could leave the site knowing which notes are saved and which still need attention.",
+        "question": "What information is hardest to collect away from the office?",
+        "scenario": "Could someone finish a report in {a} and send it on returning to {city}?",
+        "openings": [
+          {
+            "hook": "The signal’s gone. So is the form.",
+            "recognition": "Your team has just finished a site visit. The connection drops as they’re saving the notes they took during the inspection.",
+            "consequence": "Reconstructing a report from memory takes time. Going back to collect a missing measurement takes considerably longer."
+          },
+          {
+            "hook": "Can you remember the last reading?",
+            "recognition": "You wrote it down on your tablet in the basement. Upstairs, the office can see every entry except that one.",
+            "consequence": "A missing measurement can send someone all the way back to a site they’ve already inspected."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Switch to airplane mode.",
+            "proof": "I interrupt a test submission, reconnect and check that one complete report arrives, with any conflicting edits flagged."
+          },
+          {
+            "proofTitle": "Send it on a weak signal.",
+            "proof": "I interrupt a draft as it syncs, reconnect and compare the entry on the device with the one the office received."
+          }
+        ]
+      }
+    ],
+    "scenario": "Could a colleague in {a} pick up the work in {city} without asking for a screenshot?"
+  },
+  {
+    "id": "business-intelligence",
+    "name": "Business Intelligence",
+    "group": "measurement",
+    "stories": [
+      {
+        "id": "reconcile",
+        "subject": "your sales report",
+        "turn": "When does a sale count?",
+        "solution": "I separate orders, invoices and payments in a reporting model so you can see what you’ve sold, billed and collected.",
+        "outcome": "The next conversation about hiring could start with what the business can sustain.",
+        "question": "What information would make your next business decision easier?",
+        "scenario": "If you sell in {city} and deliver in {a}, where does the revenue count?",
+        "openings": [
+          {
+            "hook": "Which number is right?",
+            "recognition": "Sales has one figure. Finance has another. Your spreadsheet has a third. In a few minutes you’re supposed to decide whether to hire.",
+            "consequence": "You could spend the meeting debating the figures and make a payroll decision on instinct anyway."
+          },
+          {
+            "hook": "Can you hire on the strength of that order?",
+            "recognition": "The contract is signed. You can invoice when the work is done. Payroll starts next week.",
+            "consequence": "A strong sales month can leave you short of cash if your hiring decision assumes every order has already been paid."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Pick an invoice. Any invoice.",
+            "proof": "I trace a transaction from the original order through a partial payment and a credit, reconciling each total with your books."
+          },
+          {
+            "proofTitle": "Move a payment across month-end.",
+            "proof": "I trace the sale into both periods so you can explain why cash went up this month even though the work was invoiced last month."
+          }
+        ]
+      },
+      {
+        "id": "margin",
+        "subject": "your margin report",
+        "turn": "What did you keep?",
+        "solution": "I bring sales, credits and the costs you can trace to each customer into one report, marking the costs we still have to estimate.",
+        "outcome": "You could go into the next renewal knowing which terms you can afford to offer.",
+        "question": "Which account or type of work would you like to understand better?",
+        "scenario": "Would the margin survive an extra trip to {a}?",
+        "openings": [
+          {
+            "hook": "Your biggest account just grew.",
+            "recognition": "More orders. Larger orders. More special requests, more returns and a surprising amount of overtime to keep that one buyer happy.",
+            "consequence": "If you only see revenue by account, you could offer your deepest discount on the very work that earns you the least."
+          },
+          {
+            "hook": "Would you give them the same discount again?",
+            "recognition": "Your largest buyer wants another year on the same terms. Since the last renewal, they’ve started requesting split deliveries.",
+            "consequence": "The price on the invoice hasn’t changed. The cost of keeping that promise might have."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Change one assumption.",
+            "proof": "I compare the result with completed jobs and show you how sensitive the margin is to an extra hour of labour."
+          },
+          {
+            "proofTitle": "Include the return trip.",
+            "proof": "I add a second delivery to one account and show how much the margin depends on the way you assign that cost."
+          }
+        ]
+      },
+      {
+        "id": "forecast",
+        "subject": "your sales forecast",
+        "turn": "Put a date on the evidence.",
+        "solution": "I use your sales history to show how long deals spend at each stage, when someone last followed up and what’s still unconfirmed.",
+        "outcome": "You could plan the next month around confirmed work and see exactly which calls might change the picture.",
+        "question": "Which part of your sales forecast do you question most?",
+        "scenario": "Should a verbal enquiry in {a} carry the same weight as a signed estimate in {city}?",
+        "openings": [
+          {
+            "hook": "Is that deal still alive?",
+            "recognition": "It’s been on the forecast since March. The expected closing date keeps moving. The last conversation was eleven weeks ago.",
+            "consequence": "A proposal that’s gone quiet can tie up capacity you might otherwise offer to a paying customer."
+          },
+          {
+            "hook": "Should you hold the week open?",
+            "recognition": "A buyer asked you to reserve time for a large job. The quote is still open. Nobody has confirmed a start date.",
+            "consequence": "Turn down a smaller job today and you could end up paying for an empty week while the bigger decision drifts."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "How did last quarter turn out?",
+            "proof": "I compare past forecasts with signed work, checking how often a sale slipped into a later month or disappeared altogether."
+          },
+          {
+            "proofTitle": "Which orders went quiet?",
+            "proof": "I take an earlier forecast and separate deals that slipped a week from the ones that stopped moving altogether."
+          }
+        ]
+      }
+    ],
+    "scenario": "If you had to choose between more work in {a} and a better margin in {b}, what figures would you trust?"
+  },
+  {
+    "id": "ux-design",
+    "name": "UX Design",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "navigation",
+        "subject": "your website navigation",
+        "turn": "Borrow the customer’s vocabulary.",
+        "solution": "I organise the route to a replacement around what someone can see, with pictures, common names and a way to check the fit.",
+        "outcome": "A repeat purchase could start with a picture of the part and finish without a call to your support team.",
+        "question": "What do customers have trouble finding?",
+        "scenario": "Which heading would a first-time customer in {a} try?",
+        "openings": [
+          {
+            "hook": "Where would you look?",
+            "recognition": "Your customer needs a replacement part. Your website asks them to choose a division, a product family and a model number they can’t find.",
+            "consequence": "Someone who already owns your product is having a hard time buying from you again."
+          },
+          {
+            "hook": "What’s that little plastic piece called?",
+            "recognition": "Your customer is holding the broken part. The search box wants a name. The label wore off years ago.",
+            "consequence": "You can have exactly the right replacement in stock and still lose the sale over a word."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Hide the instructions.",
+            "proof": "I ask a first-time visitor to find a part in the prototype and note every wrong turn before I revise the design."
+          },
+          {
+            "proofTitle": "Cover the model number.",
+            "proof": "I try finding the part from its shape and fitting alone, then check where a customer could confirm the match before paying."
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "subject": "your application form",
+        "turn": "Show them what needs fixing.",
+        "solution": "I design the form to keep valid answers, explain errors beside the relevant fields and take the customer back to the first problem.",
+        "outcome": "A customer who makes a typo could correct it and carry on while the rest of the application stays intact.",
+        "question": "Which step in your form generates the most calls for help?",
+        "scenario": "What if the form refuses a valid address in {a}?",
+        "openings": [
+          {
+            "hook": "Please try again.",
+            "recognition": "That’s the entire explanation. Your customer has spent ten minutes filling in an application and the page has just cleared every answer.",
+            "consequence": "You may be counting abandoned applications that people were actively trying to finish."
+          },
+          {
+            "hook": "Which answer was wrong?",
+            "recognition": "The application won’t go through. There’s a warning at the top and a dozen completed fields below it.",
+            "consequence": "Ask someone to hunt for a typo, then make them enter the whole application again, and how many attempts will they give you?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Make three mistakes.",
+            "proof": "I test the recovery steps with a keyboard and a screen reader, checking how much anyone has to enter twice."
+          },
+          {
+            "proofTitle": "Correct the last answer first.",
+            "proof": "I go back through a rejected form in a different order, checking that the prompts disappear as each answer is corrected."
+          }
+        ]
+      },
+      {
+        "id": "repeat",
+        "subject": "your ordering screen",
+        "turn": "Make the second order easier.",
+        "solution": "I prototype a repeat order that starts with the last purchase and draws attention to price changes and unavailable items.",
+        "outcome": "Your regular customers could spend their time deciding what to buy this week instead of reconstructing last week’s order.",
+        "question": "What should a returning customer be able to do more quickly?",
+        "scenario": "Could a buyer repeat the order but change the destination from {city} to {a}?",
+        "openings": [
+          {
+            "hook": "The same order. Again.",
+            "recognition": "A regular customer is entering the same dozen items they bought last week. One quantity has changed.",
+            "consequence": "If ordering by phone is quicker, you’re paying someone to type in information the customer has already given you."
+          },
+          {
+            "hook": "Why start with an empty basket?",
+            "recognition": "It’s time for the weekly order. Your buyer wants the usual supplies and one extra case.",
+            "consequence": "Each product they have to look up again is another chance to miss a line or choose the wrong pack size."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Change just one line.",
+            "proof": "I watch a buyer revise a quantity, verify the new total and submit the order, counting the steps they have to repeat."
+          },
+          {
+            "proofTitle": "Order it again next month.",
+            "proof": "I change the pack size between test purchases and check whether a returning buyer can tell how many units will arrive."
+          }
+        ]
+      }
+    ],
+    "scenario": "Could someone in {a} finish the task without phoning you in {city}?"
+  },
+  {
+    "id": "website-maintenance",
+    "name": "Website Maintenance",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "edits",
+        "subject": "your website update",
+        "turn": "Plan the end when you plan the start.",
+        "solution": "I schedule the change, check every page that mentions the offer and prepare the information that will replace it.",
+        "outcome": "Imagine starting the next promotion with its closing details already taken care of.",
+        "question": "What information on your website keeps going out of date?",
+        "scenario": "Would an old offer still reach someone in {a} through a saved link?",
+        "openings": [
+          {
+            "hook": "That offer ended on Friday.",
+            "recognition": "It’s Monday. You’ve taken down the sign and changed the price at the till. Your website is still advertising the special.",
+            "consequence": "Somebody has to explain the difference to the customer who made a trip because of it."
+          },
+          {
+            "hook": "Are you still honouring that price?",
+            "recognition": "Someone arrives with a screenshot taken this morning. The promotion ended last week, but one page still carries the offer.",
+            "consequence": "You can give up the margin or ask a customer to accept that the price on your own website was wrong."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Look again on Monday.",
+            "proof": "I check the published price from a fresh browser, review cached copies and keep a dated record of each change."
+          },
+          {
+            "proofTitle": "What’s in the saved link?",
+            "proof": "I open the offer from an old email after it expires and check whether the page makes the current terms clear."
+          }
+        ]
+      },
+      {
+        "id": "updates",
+        "subject": "your maintenance schedule",
+        "turn": "Test the tasks that pay the bills.",
+        "solution": "I review software changes, apply them to a separate copy and check the booking process before updating your live site.",
+        "outcome": "You could see what changed this month, what I tested and what still needs attention.",
+        "question": "Which parts of your website should I check after every change?",
+        "scenario": "What would happen to a customer in {a} halfway through an order?",
+        "openings": [
+          {
+            "hook": "It only took one update.",
+            "recognition": "The website opens. The photographs look great. The booking calendar has stopped showing available dates.",
+            "consequence": "The first warning might come from somebody who knows you well enough to call. A first-time customer may simply move on."
+          },
+          {
+            "hook": "Why is every date unavailable?",
+            "recognition": "A customer checks three different weeks. Your booking tool shows no openings. Your staff can see plenty.",
+            "consequence": "If the latest software change broke availability, you could mistake a silent calendar for a quiet month."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Can we undo the change?",
+            "proof": "I rehearse a rollback and complete a test booking after release, comparing the confirmation with the calendar entry."
+          },
+          {
+            "proofTitle": "Test the reminder as well.",
+            "proof": "I run a booking through the updated site and compare the date in the confirmation, calendar and reminder."
+          }
+        ]
+      },
+      {
+        "id": "links",
+        "subject": "your website upkeep",
+        "turn": "Check the route regularly.",
+        "solution": "I schedule link checks, review the errors and replace outdated resources with the current information you approve.",
+        "outcome": "Your staff could share a page with a customer knowing when its references were last checked.",
+        "question": "Which pages do your customers rely on after a sale?",
+        "scenario": "Where does a link in an old email to a buyer in {a} lead today?",
+        "openings": [
+          {
+            "hook": "Still sending people there?",
+            "recognition": "Your supplier moved the instructions. A partner retired a product. Your customer is the one discovering the broken links.",
+            "consequence": "Every time the answer is missing, somebody has to take a call or risk losing a customer who needed it before buying."
+          },
+          {
+            "hook": "Where does that download go now?",
+            "recognition": "Your team still shares a link to the supplier’s installation guide. It now opens a page of unrelated products.",
+            "consequence": "A working link can pass a routine check and still leave a customer stuck halfway through a job."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Does the answer still fit?",
+            "proof": "I open the replacement on a phone and check that it actually answers the question, even when the original link reported no error."
+          },
+          {
+            "proofTitle": "Follow the download.",
+            "proof": "I open the linked document and compare its date and instructions with the current policy. A working link can still give the wrong answer."
+          }
+        ]
+      }
+    ],
+    "scenario": "Who would notice first if the link you gave a customer in {a} stopped working?"
+  },
+  {
+    "id": "website-performance",
+    "name": "Website Performance",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "loading",
+        "subject": "your mobile homepage",
+        "turn": "What has to load first?",
+        "solution": "I trace what the browser downloads, size the main image for the device and postpone work that can wait until the offer is visible.",
+        "outcome": "Picture your customer reading the offer while they still remember why they tapped the ad.",
+        "question": "Which page feels slowest on your phone?",
+        "scenario": "Could a first-time visitor in {a} read the offer before the photographs arrive?",
+        "openings": [
+          {
+            "hook": "They tapped. They waited.",
+            "recognition": "You paid to get a customer to your website. Their phone is still downloading the beautiful photograph you chose for the first screen.",
+            "consequence": "Someone who leaves before the offer appears costs you just as much per click as someone who stays to read it."
+          },
+          {
+            "hook": "How much of that picture do they need?",
+            "recognition": "Someone taps your ad on a phone. The browser starts fetching an image large enough to fill a desktop display.",
+            "consequence": "Every second spent waiting to read the offer gives a buyer another reason to return to the search results."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Same phone. Same connection.",
+            "proof": "I compare repeated loads under matching conditions and check the results against real visits when enough data is available."
+          },
+          {
+            "proofTitle": "Try a first visit.",
+            "proof": "I clear the browser cache and measure when someone can actually read the offer, including the time spent waiting for the first response."
+          }
+        ]
+      },
+      {
+        "id": "response",
+        "subject": "your booking calendar",
+        "turn": "Follow the tap.",
+        "solution": "I record the work the browser does after a tap and move unnecessary calculations out of the way of the calendar update.",
+        "outcome": "Your customer could choose a date once, see the selection and move straight on to confirming a time.",
+        "question": "Which action on your site feels slow to respond?",
+        "scenario": "What would a customer travelling from {a} see if they tapped the time twice?",
+        "openings": [
+          {
+            "hook": "Did I tap that?",
+            "recognition": "A customer taps a date. Nothing happens. They tap again and suddenly the calendar jumps two months ahead.",
+            "consequence": "A booking that feels unpredictable gives a customer good reason to wonder whether the appointment will be right."
+          },
+          {
+            "hook": "Why did the calendar skip June?",
+            "recognition": "A customer taps the arrow to see next month. Nothing moves. They tap once more and land in July.",
+            "consequence": "If the screen falls behind the customer, a perfectly good appointment can end up booked for the wrong month."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try a busy month.",
+            "proof": "I replay the same sequence with a full calendar and measure the delay between each tap and the visible response."
+          },
+          {
+            "proofTitle": "Tap twice.",
+            "proof": "I select two dates in quick succession and check that a slow reply for the first one can’t replace the second."
+          }
+        ]
+      },
+      {
+        "id": "movement",
+        "subject": "your product layout",
+        "turn": "Give the page room to load.",
+        "solution": "I reserve space for images and promotions before they arrive and adjust the layout so the controls stay in reach.",
+        "outcome": "A buyer could take a moment to choose a size without losing their place as the page fills in.",
+        "question": "Where do you see things moving as your website loads?",
+        "scenario": "What if the delivery estimate for {a} pushes the button down just as someone taps?",
+        "openings": [
+          {
+            "hook": "That button was right there.",
+            "recognition": "A customer goes to select a size. A banner loads, the page shifts and they’ve added the wrong item to the basket.",
+            "consequence": "You might hear about it when they return the order. You may never hear about the purchase they abandoned."
+          },
+          {
+            "hook": "Who chose that size?",
+            "recognition": "A buyer reaches for medium. A promotion appears above the options just as their finger touches the screen.",
+            "consequence": "The order can go through perfectly and still come back as a return because the page moved under someone’s hand."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Slow the page down.",
+            "proof": "I record layout shifts with images delayed, then repeat the test on different screen sizes and review the remaining movement."
+          },
+          {
+            "proofTitle": "Watch the button.",
+            "proof": "I record the page as the fonts and photographs arrive, then measure how far a customer’s intended target moves."
+          }
+        ]
+      }
+    ],
+    "scenario": "How long would a new customer in {a} give the page before trying another business?"
+  },
+  {
+    "id": "email-marketing",
+    "name": "Email Marketing",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "retention",
+        "subject": "your reminder email",
+        "turn": "Arrive before the cupboard’s empty.",
+        "solution": "I plan a reminder around the usual reorder interval for customers who opted in and exclude anyone who has already bought again.",
+        "outcome": "You could learn when a reminder is useful and when your customers would prefer to be left alone.",
+        "question": "What do your customers tend to buy again?",
+        "scenario": "Should the reminder arrive earlier if you need time to ship to {a}?",
+        "openings": [
+          {
+            "hook": "When did they last buy?",
+            "recognition": "You know roughly how long a customer’s supply should last. They may only think of you when they’ve already run out.",
+            "consequence": "By then the nearest available replacement can win a repeat order you were in a good position to keep."
+          },
+          {
+            "hook": "Another order. Somewhere else.",
+            "recognition": "Your customer liked the product. Used every bit of it. Then ran out on Sunday and bought the first replacement they could find.",
+            "consequence": "By the time your monthly offer arrives, they have a full supply and a new supplier."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Did it change the timing?",
+            "proof": "I compare repeat orders with a group that received no reminder and check unsubscribes alongside the sales."
+          },
+          {
+            "proofTitle": "Buy again a day early.",
+            "proof": "I move a test order ahead of the reminder and check whether the email is still waiting to go out."
+          }
+        ]
+      },
+      {
+        "id": "sequence",
+        "subject": "your follow-up email",
+        "turn": "Let the sale change the message.",
+        "solution": "I connect your purchase records to the email sequence so a confirmed order stops the promotion and triggers the right follow-up.",
+        "outcome": "Imagine the next email helping someone use their purchase while they’re still excited about it.",
+        "question": "When should your follow-up emails change or stop?",
+        "scenario": "Would a sale in {city} stop the follow-up going to a buyer in {a}?",
+        "openings": [
+          {
+            "hook": "I already bought it.",
+            "recognition": "Yesterday your customer placed the order. This morning your email offered them a discount on exactly the same thing.",
+            "consequence": "You could be spending margin to make a recent buyer wonder whether they paid too much."
+          },
+          {
+            "hook": "Why offer me a discount now?",
+            "recognition": "I ordered yesterday. Paid in full. This morning your email offers me ten per cent off the very thing I bought.",
+            "consequence": "You meant to close a sale. Now someone has to explain the price to a paying customer."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Place an order halfway through.",
+            "proof": "I test a purchase, a reply and an unsubscribe at different points in the sequence and check which messages remain scheduled."
+          },
+          {
+            "proofTitle": "What happens after a refund?",
+            "proof": "I trace a cancelled test purchase through the sequence and check which messages would reach a customer who sent it back."
+          }
+        ]
+      },
+      {
+        "id": "relevance",
+        "subject": "your newsletter",
+        "turn": "Ask what they’d like to hear.",
+        "solution": "I build a preference form, organise your opt-in list by interest and write a separate message for the buyers the announcement concerns.",
+        "outcome": "Your next announcement could reach the people who asked for it without wearing out the welcome with everyone else.",
+        "question": "Which customers would you write to differently?",
+        "scenario": "Who in {a} would actually welcome news about an event in {city}?",
+        "openings": [
+          {
+            "hook": "Who needs this email?",
+            "recognition": "You’ve got an announcement for wholesale buyers. Your mailing list also includes people who bought one gift last December.",
+            "consequence": "Every irrelevant message gives a subscriber another reason to miss the one they’d have been interested in."
+          },
+          {
+            "hook": "Would you open the next one?",
+            "recognition": "You have a class to fill. Half the people on your list signed up for product releases.",
+            "consequence": "If someone unsubscribes to stop the class announcements, you lose the chance to tell them about the product they wanted."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try switching interests.",
+            "proof": "I change a test subscriber’s preferences, check the next send list and compare relevant replies with unsubscribes."
+          },
+          {
+            "proofTitle": "What about two interests?",
+            "proof": "I subscribe to both topics, opt out of one and check the next mailing against the choices I made."
+          }
+        ]
+      }
+    ],
+    "scenario": "Would a customer in {a} still find that message useful after buying from you in {city}?"
+  },
+  {
+    "id": "marketing-analytics",
+    "name": "Marketing Analytics",
+    "group": "measurement",
+    "stories": [
+      {
+        "id": "spend",
+        "subject": "your advertising report",
+        "turn": "Count the order once.",
+        "solution": "I reconcile campaign claims with order records and show where several ads may have contributed to a single sale.",
+        "outcome": "You could decide how much to spend again using confirmed sales and a clear view of where the evidence runs out.",
+        "question": "Which part of your advertising spend would you like to understand?",
+        "scenario": "What if a customer taps an ad in {a} and orders in {city}?",
+        "openings": [
+          {
+            "hook": "How many times did you sell it?",
+            "recognition": "Two advertising platforms are taking credit for the same order. You packed one box. You received one payment.",
+            "consequence": "Add up those reports and you could spend next month’s budget chasing a return you never earned."
+          },
+          {
+            "hook": "Two ads. Two sales?",
+            "recognition": "Someone followed your social ad on Monday, searched for you on Thursday and bought through a paid search result. Both campaigns claim the revenue.",
+            "consequence": "Add the reports together and you could spend next month chasing a return that never existed."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Trace one purchase.",
+            "proof": "I follow a sample order through both reports, check the dates each platform uses and explain what we can’t attribute."
+          },
+          {
+            "proofTitle": "Take out the refund.",
+            "proof": "I reverse one test purchase and show what happens to the revenue each platform claims and the total you actually kept."
+          }
+        ]
+      },
+      {
+        "id": "quality",
+        "subject": "your marketing report",
+        "turn": "What happened after the form?",
+        "solution": "I connect campaign records to quotes and completed jobs, grouping enquiries by when they arrived so recent leads have time to develop.",
+        "outcome": "Your next review could explain how a quieter month turned into more work worth doing.",
+        "question": "What makes one source of enquiries more valuable to you?",
+        "scenario": "Would ten enquiries from {a} beat two signed jobs in {city}?",
+        "openings": [
+          {
+            "hook": "Fewer leads. Better month?",
+            "recognition": "Your enquiry count is down. Your sales team is busy writing proposals. Your marketing report suggests you’ve had a terrible month.",
+            "consequence": "Judging the campaign by enquiry count alone could cost you the source of your most profitable work."
+          },
+          {
+            "hook": "Which campaign earned its keep?",
+            "recognition": "One filled the inbox. The other brought you three conversations, two estimates and a job that kept a crew busy for a week.",
+            "consequence": "If you renew on cost per enquiry alone, the first campaign gets the money before you know what the second one earned."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Give the numbers time.",
+            "proof": "I compare groups of the same age and check the cost of each accepted job against your sales records."
+          },
+          {
+            "proofTitle": "Reopen an old quote.",
+            "proof": "I trace a late acceptance back to the campaign that started the conversation and check which month gets the credit."
+          }
+        ]
+      },
+      {
+        "id": "return",
+        "subject": "your acquisition budget",
+        "turn": "Follow the customer for longer.",
+        "solution": "I group new buyers by campaign and first purchase date, then compare repeat sales, refunds and gross margin over the same period.",
+        "outcome": "You’d have a better basis for deciding what you can afford to spend to win a customer.",
+        "question": "How long does it take to see the value of a new customer?",
+        "scenario": "What if an order from {a} leads to repeat work in {city}?",
+        "openings": [
+          {
+            "hook": "What happened to the second sale?",
+            "recognition": "One campaign brought in a large first order. Another brought in customers who came back every month. Your report stops at the first payment.",
+            "consequence": "You may be cutting the budget for the advertising that keeps paying you back."
+          },
+          {
+            "hook": "Was that customer expensive?",
+            "recognition": "You barely covered the cost of the ad on their first order. Since then they’ve come back three times, each time buying at full price.",
+            "consequence": "Judge every campaign on opening day and you could cut the one that attracts your most profitable repeat buyers."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Start with a closed quarter.",
+            "proof": "I reconcile a sample of returning buyers with the order history and separate uncertain customer matches from known repeats."
+          },
+          {
+            "proofTitle": "Look at the second purchase.",
+            "proof": "I separate the buyers who returned without another discount from those who needed a second offer to buy again."
+          }
+        ]
+      }
+    ],
+    "scenario": "Which campaign would you keep if the largest orders came from {a} but the repeat business came from {b}?"
+  },
+  {
+    "id": "conversion-tracking",
+    "name": "Conversion Tracking",
+    "group": "measurement",
+    "stories": [
+      {
+        "id": "submit",
+        "subject": "your enquiry tracking",
+        "turn": "Wait for the answer.",
+        "solution": "I record attempts and errors separately and count success only when your server accepts the enquiry, keeping the message out of analytics.",
+        "outcome": "You could see what it costs to get an enquiry through and where people still need help finishing the form.",
+        "question": "Which actions on your website should count as a lead?",
+        "scenario": "If a customer in {a} tries twice, how many enquiries appear in the figures?",
+        "openings": [
+          {
+            "hook": "They clicked send. Did it send?",
+            "recognition": "Your report says you received twelve enquiries. Your inbox says eight. Which figure did you use to calculate the cost of a lead?",
+            "consequence": "A form error could be earning your campaign credit for a customer you never had a chance to speak to."
+          },
+          {
+            "hook": "Your report says eleven. You have eight.",
+            "recognition": "You can see the enquiry button working. You can also see a validation error when you leave the phone number blank.",
+            "consequence": "If both clicks count as leads, a broken form can make a campaign look better every time someone tries again."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try to send it twice.",
+            "proof": "I test a rejected request, a successful retry and a double tap, then compare the recorded events with the accepted submissions."
+          },
+          {
+            "proofTitle": "Make the server say no.",
+            "proof": "I submit a test enquiry the server will reject, then look for a useful error on the page and an unchanged success count."
+          }
+        ]
+      },
+      {
+        "id": "source",
+        "subject": "your campaign tracking",
+        "turn": "Keep both visits in view.",
+        "solution": "Where permission allows, I save the original campaign and the latest tagged visit alongside the enquiry, with gaps clearly marked.",
+        "outcome": "You could follow the introductions you can verify through to the point where a quote becomes an order.",
+        "question": "Which source of enquiries is hardest to trace?",
+        "scenario": "What if someone finds you in {a} and comes back directly from {city}?",
+        "openings": [
+          {
+            "hook": "How did they find you?",
+            "recognition": "A customer saw your ad on Monday, saved your website and returned directly on Friday to request a quote.",
+            "consequence": "If Friday is the only visit you can see, you may be cancelling the advertisement that made the introduction."
+          },
+          {
+            "hook": "What brought them back?",
+            "recognition": "A customer saw your ad at lunch. That evening they typed your address into a browser and asked for a quote.",
+            "consequence": "Give the last visit all the credit and you might cancel the campaign that introduced you."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Come back tomorrow.",
+            "proof": "I test a return visit without campaign tags and a visit without consent, checking exactly what reaches your sales system in each case."
+          },
+          {
+            "proofTitle": "Start without a campaign.",
+            "proof": "I test an untagged visit followed by a tagged one and check that the later campaign never gets recorded as the original source."
+          }
+        ]
+      },
+      {
+        "id": "phone",
+        "subject": "your call tracking",
+        "turn": "Separate the tap from the call.",
+        "solution": "I measure phone taps separately and compare them with the answered calls and qualified enquiries your phone and sales systems record.",
+        "outcome": "You’d know whether to spend more on attracting calls or look at who’s available to answer them.",
+        "question": "How do you know when a call turns into business?",
+        "scenario": "Would a missed call from {a} count as new business?",
+        "openings": [
+          {
+            "hook": "Did anyone pick up?",
+            "recognition": "Your website reports a tap on the phone number. Someone may have cancelled, reached voicemail or spent twenty minutes placing an order.",
+            "consequence": "Paying for more clicks on a number that rings out can make a report look better while sales stand still."
+          },
+          {
+            "hook": "Six calls during lunch?",
+            "recognition": "Six people touched the number on your site. Your receptionist remembers two conversations and a missed call.",
+            "consequence": "Without knowing where the gap is, how do you decide whether to buy more traffic or cover the desk?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Let one go to voicemail.",
+            "proof": "I compare a test tap, a missed call and an answered call with each report, showing where a match is uncertain."
+          },
+          {
+            "proofTitle": "Cancel the call.",
+            "proof": "I tap the number and close the dialler. That may count as interest, but it should never appear in your report as an answered enquiry."
+          }
+        ]
+      }
+    ],
+    "scenario": "How would you trace a sale in {city} back to the first enquiry from {a}?"
+  },
+  {
+    "id": "workflow-automation",
+    "name": "Workflow Automation",
+    "group": "operations",
+    "stories": [
+      {
+        "id": "intake",
+        "subject": "your order intake",
+        "turn": "Type it once.",
+        "solution": "I build an import that checks incoming orders, passes valid entries to your work queue and sets doubtful ones aside for a person to review.",
+        "outcome": "Imagine your staff spending the morning sorting out the few orders that really need their attention.",
+        "question": "What would you happily never have to do manually again?",
+        "scenario": "Can the order name a buyer in {a} and a recipient in {city} without a second entry?",
+        "openings": [
+          {
+            "hook": "How many times today?",
+            "recognition": "Open the email. Download the attachment. Copy the order number. Enter the quantities. Somewhere down the hall, somebody does it all again.",
+            "consequence": "You’re paying twice for the same information and giving a misplaced decimal two chances to make it into an order."
+          },
+          {
+            "hook": "One order. Three keyboards.",
+            "recognition": "Your customer enters a part number. Sales copies it onto a worksheet. Someone in dispatch types it into the job queue.",
+            "consequence": "One transposed digit and your team can pick, pack and ship an order nobody placed."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Send the same file twice.",
+            "proof": "I test a duplicate, a missing product code and a corrected order, then compare handling time and errors with the manual process."
+          },
+          {
+            "proofTitle": "Leave one price blank.",
+            "proof": "I send an incomplete row alongside valid orders and check whether the reviewer can fix that row without importing the rest again."
+          }
+        ]
+      },
+      {
+        "id": "reporting",
+        "subject": "your weekly reporting routine",
+        "turn": "Keep the judgement. Automate the routine.",
+        "solution": "I schedule the imports, check dates and totals and prepare a draft report for approval, with a warning when a file is missing.",
+        "outcome": "Friday morning could start with a discussion about the figures while there’s still time to act on them.",
+        "question": "Which report takes the most time to put together?",
+        "scenario": "Would a late figure from {a} hold up the whole report in {city}?",
+        "openings": [
+          {
+            "hook": "Friday already?",
+            "recognition": "Every Friday someone downloads the same files, pastes the same columns into the same workbook and emails it to the same people.",
+            "consequence": "The first week somebody takes a holiday, you find out how much of your reporting depends on one person remembering the steps."
+          },
+          {
+            "hook": "How much does that spreadsheet cost?",
+            "recognition": "You know the subscription fee. What about the hour someone spends every Monday downloading files, checking dates and pasting the same columns into place?",
+            "consequence": "When one export is late, the person you need to explain the numbers is still trying to assemble them."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Leave out Thursday.",
+            "proof": "I run a week with one day missing and check that the report stops for review before anyone receives incomplete figures."
+          },
+          {
+            "proofTitle": "Replace yesterday’s figures.",
+            "proof": "I rerun the draft with a corrected file and compare the change in totals with the adjustment you expected."
+          }
+        ]
+      },
+      {
+        "id": "approval",
+        "subject": "your expense workflow",
+        "turn": "Decide the exception in advance.",
+        "solution": "I turn your spending limits and delegation rules into an approval workflow, with a named backup and a record of every decision.",
+        "outcome": "The next time a manager is away, routine purchases could keep moving and exceptions could reach the right desk.",
+        "question": "Which approval tends to hold up the work?",
+        "scenario": "What if the person in {a} who usually signs is away?",
+        "openings": [
+          {
+            "hook": "Still waiting for a signature?",
+            "recognition": "A small purchase needs approval. The manager who usually signs it is away. Three people have already sent reminders.",
+            "consequence": "A few minutes of administration can hold up an entire job while the request sits in the wrong inbox."
+          },
+          {
+            "hook": "Can you approve this from the airport?",
+            "recognition": "Your supervisor is away. The supplier needs an answer today. Everyone knows the purchase is routine, but nobody knows who can sign.",
+            "consequence": "Wait and the delivery slot goes. Guess and someone has to defend the decision later."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try one dollar over.",
+            "proof": "I test requests on both sides of the limit and check that only an authorised person can release a held purchase."
+          },
+          {
+            "proofTitle": "Change the approver.",
+            "proof": "I reassign a pending request and check who can approve it now, who gets notified and what the original reviewer can still see."
+          }
+        ]
+      }
+    ],
+    "scenario": "What would somebody covering for you in {a} need to know to handle the exception?"
+  },
+  {
+    "id": "dashboard-development",
+    "name": "Dashboard Development",
+    "group": "measurement",
+    "stories": [
+      {
+        "id": "queue",
+        "subject": "your workload dashboard",
+        "turn": "Put the oldest job first.",
+        "solution": "I build a dashboard showing the age of open jobs, who owns the next step and which ones are waiting for the customer.",
+        "outcome": "The morning meeting could finish with a name beside every job that needs attention today.",
+        "question": "What would you want to spot before your first meeting?",
+        "scenario": "Would a rush job in {city} hide a request from {a} that’s already late?",
+        "openings": [
+          {
+            "hook": "What’s waiting the longest?",
+            "recognition": "Your team closed thirty jobs yesterday. One customer has been waiting three weeks. The big green total doesn’t tell you that.",
+            "consequence": "A busy team can hit every daily target while a valuable account waits long enough to start looking elsewhere."
+          },
+          {
+            "hook": "Still open after a month?",
+            "recognition": "You cleared twenty jobs this morning. The one waiting for a small correction slipped onto page two again.",
+            "consequence": "A good completion count can hide the customer who has called three times for the same answer."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Pick a job from the list.",
+            "proof": "I check its age against the original request, including reopened work, and reconcile the open count with your job system."
+          },
+          {
+            "proofTitle": "Who’s waiting on whom?",
+            "proof": "I reopen a job after the customer replies and check whether it returns to the right person’s list with its history intact."
+          }
+        ]
+      },
+      {
+        "id": "exceptions",
+        "subject": "your management dashboard",
+        "turn": "Let the exception lead.",
+        "solution": "I design a dashboard that shows the gap against each target and lets you follow it down to the orders that explain it.",
+        "outcome": "You could take the meeting straight to the one decision that needs everybody in the room.",
+        "question": "Which result deserves your attention even on a good day?",
+        "scenario": "Could a strong week in {city} hide a problem in {a}?",
+        "openings": [
+          {
+            "hook": "Everything’s on target. Almost.",
+            "recognition": "The business is ahead for the month. One department has missed its target for the third week running. You’d have to open six tabs to see it.",
+            "consequence": "A strong overall result can buy an expensive problem another month to grow."
+          },
+          {
+            "hook": "How good is an average?",
+            "recognition": "One product line beat its target by the same amount another missed. Your monthly report shows a perfect result.",
+            "consequence": "The total gives you no reason to investigate until the stronger line slows down as well."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Change the target.",
+            "proof": "I test a midyear target change and check that earlier months still reflect what your team agreed to at the time."
+          },
+          {
+            "proofTitle": "Trace a small discrepancy.",
+            "proof": "I work backwards from the difference on the screen to the order that changed, including any credit recorded after the original sale."
+          }
+        ]
+      },
+      {
+        "id": "stock",
+        "subject": "your stock dashboard",
+        "turn": "Show stock in days.",
+        "solution": "I put available units, recent demand and expected delivery dates together, highlighting products likely to run out before replenishment.",
+        "outcome": "You could open a supplier conversation with the shortfalls that need attention while there’s still time to act.",
+        "question": "What do you need to see before placing a stock order?",
+        "scenario": "What if half the stock in {city} is promised to a customer in {a}?",
+        "openings": [
+          {
+            "hook": "How long will it last?",
+            "recognition": "You’ve got forty units left. That sounds comfortable until you remember the next shipment takes six weeks.",
+            "consequence": "Ordering too late costs you sales. Ordering too early leaves money sitting on a shelf."
+          },
+          {
+            "hook": "Is a hundred enough?",
+            "recognition": "You have a hundred pieces on the shelf. You sell twenty a day. Your next delivery is a week away.",
+            "consequence": "A green stock count on Monday can leave you turning down orders on Saturday."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try a late shipment.",
+            "proof": "I compare earlier estimates with actual stock movements and show what a delayed delivery would do to the reorder list."
+          },
+          {
+            "proofTitle": "Reserve the last few units.",
+            "proof": "I assign stock to an existing order and check which quantities the dashboard still treats as available to promise."
+          }
+        ]
+      }
+    ],
+    "scenario": "Would the same figures tell you what to do first in {a} and what can wait in {b}?"
+  },
+  {
+    "id": "data-integration",
+    "name": "Data Integration",
+    "group": "operations",
+    "stories": [
+      {
+        "id": "identity",
+        "subject": "your customer database",
+        "turn": "Give each match a reason.",
+        "solution": "I map the identifiers your systems share, link confirmed matches and send conflicting records to a review queue.",
+        "outcome": "Your staff could open a customer record and see the history behind it without hunting through three systems.",
+        "question": "Which systems disagree about your customers?",
+        "scenario": "Has a customer moved to {a}, or are you looking at a second account?",
+        "openings": [
+          {
+            "hook": "Is that the same customer?",
+            "recognition": "One system uses an account number. Another uses an email address. A third has the company’s old name. Someone has to make the connection.",
+            "consequence": "Guess wrong and you could chase a paid invoice, miss a repeat sale or send an update to the wrong person."
+          },
+          {
+            "hook": "Two accounts. One address.",
+            "recognition": "A company changes its trading name. Your billing software keeps the old one and sales creates a fresh record.",
+            "consequence": "Combine them on a hunch and you risk mixing accounts. Leave them apart and your team misses half the history."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try two customers at one address.",
+            "proof": "I test a shared inbox, a renamed account and a duplicate import, then reconcile the matched records with each source."
+          },
+          {
+            "proofTitle": "Change the email address.",
+            "proof": "I update a test customer in one system and check whether the other keeps the order history attached to the same person."
+          }
+        ]
+      },
+      {
+        "id": "inventory",
+        "subject": "your inventory feed",
+        "turn": "How current is that count?",
+        "solution": "I connect stock changes across your systems and set a rule for what the shop can sell when the latest update is overdue.",
+        "outcome": "You could spot a stalled update before your next customer is the one to discover it.",
+        "question": "Where do stock counts fall out of step?",
+        "scenario": "Can you promise stock to someone in {a} while a sale goes through in {city}?",
+        "openings": [
+          {
+            "hook": "You just sold the last one. Twice.",
+            "recognition": "The sale went through at the till. Your online store was still showing one in stock when the next order came in.",
+            "consequence": "Now someone has to make a difficult call, arrange a refund and hope the customer will give you another chance."
+          },
+          {
+            "hook": "Can I still buy it online?",
+            "recognition": "You sold the display model at the counter. The website won’t get another stock file until tonight.",
+            "consequence": "A second buyer can pay for it in the meantime. Who gets the call explaining the refund?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Interrupt the connection.",
+            "proof": "I replay delayed and repeated updates and compare the final count with the original sales and returns."
+          },
+          {
+            "proofTitle": "Try a sale in each system.",
+            "proof": "I run two test purchases against the last unit and check where your team would see a conflict and how they could resolve it."
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "subject": "your order feed",
+        "turn": "Account for every record.",
+        "solution": "I build a connector that records each order’s progress, explains rejections and lets staff retry a corrected order without retyping it.",
+        "outcome": "At day’s end you could account for every order, including the ones that still need a decision.",
+        "question": "What tends to go missing between your systems?",
+        "scenario": "What if an order from {a} arrives twice after a connection drops?",
+        "openings": [
+          {
+            "hook": "Where’s order 104?",
+            "recognition": "You received orders 103 and 105. Everything looks normal until a customer phones about the delivery that never arrived.",
+            "consequence": "One silently rejected order can cost you a rush shipment, a refund and the next purchase."
+          },
+          {
+            "hook": "Paid. Packed? Nowhere in sight.",
+            "recognition": "The online shop took payment. The warehouse rejected a delivery code. Both systems finished their work for the night.",
+            "consequence": "Until someone spots the missing order, the customer has a receipt and your packing team has nothing to ship."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Break one sample order.",
+            "proof": "I remove a required field and follow the order through the alert, correction and retry, checking for gaps and duplicates."
+          },
+          {
+            "proofTitle": "What happens after a timeout?",
+            "proof": "I interrupt the acknowledgement of a test order and retry it, checking the destination for duplicate orders and charges."
+          }
+        ]
+      }
+    ],
+    "scenario": "If a change in {a} conflicts with an entry in {city}, which record should win?"
+  },
+  {
+    "id": "website-hosting",
+    "name": "Website Hosting",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "recovery",
+        "subject": "your website backup",
+        "turn": "Find out on a quiet day.",
+        "solution": "I plan the backups around what changes on your site and restore a copy in isolation, away from live customers.",
+        "outcome": "You could face a hosting problem with a tested recovery plan and a clear idea of what might still be missing.",
+        "question": "What would you need back first after an outage?",
+        "scenario": "Could you recover the last order from {a} as well as the website?",
+        "openings": [
+          {
+            "hook": "When did you last open a backup?",
+            "recognition": "Your hosting account says the backup ran last night. If the site disappeared this afternoon, what exactly could you put back?",
+            "consequence": "Restoring the pages without the orders, images or settings could leave you paying for downtime twice."
+          },
+          {
+            "hook": "What would you get back?",
+            "recognition": "Your host says yesterday’s backup finished. Does it include the orders, the uploaded drawings and the settings that connect the two?",
+            "consequence": "A restored homepage is little comfort when you still have to ask customers to resend their files."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "How much came back?",
+            "proof": "I time the recovery, check a sample order and its attachments and record the gap between the last backup and the interruption."
+          },
+          {
+            "proofTitle": "What about yesterday’s orders?",
+            "proof": "I compare the restored copy with the last confirmed transactions and identify the records you’d need to recover separately."
+          }
+        ]
+      },
+      {
+        "id": "migration",
+        "subject": "your hosting move",
+        "turn": "Map the connections first.",
+        "solution": "I inventory your domain settings, prepare the new host and test the site separately before changing where visitors are sent.",
+        "outcome": "You could move your website knowing which other services depend on that address and how to check each one.",
+        "question": "What else depends on the domain you’re moving?",
+        "scenario": "Could someone in {a} reach the old site while you see the new one in {city}?",
+        "openings": [
+          {
+            "hook": "Who’s watching the email?",
+            "recognition": "You’re moving your website. Your domain also directs your email, connects a booking tool and verifies the account you use for newsletters.",
+            "consequence": "The new site can look perfect while an important enquiry is quietly being returned to its sender."
+          },
+          {
+            "hook": "The site moved. Where did the quotes go?",
+            "recognition": "Your domain points to a new server. The homepage opens. The inbox that usually receives enquiries has been quiet all morning.",
+            "consequence": "A missing mail record can interrupt the very conversations the move was meant to support."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Keep the old host available.",
+            "proof": "I check the website, mail delivery and booking links after the switch and keep a route back until the checks pass."
+          },
+          {
+            "proofTitle": "Send an email as well.",
+            "proof": "I compare the domain records before and after the proposed move and test the enquiry route all the way to a receiving inbox."
+          }
+        ]
+      },
+      {
+        "id": "capacity",
+        "subject": "your hosting plan",
+        "turn": "Practise the rush.",
+        "solution": "I reproduce a busy period on a separate system and check where requests start to queue before recommending a change of hosting plan.",
+        "outcome": "You could choose capacity for the next promotion with a clear idea of what the extra spend buys you.",
+        "question": "When does your website need to handle the most traffic?",
+        "scenario": "What if customers in {a} and {city} all follow the same link at noon?",
+        "openings": [
+          {
+            "hook": "What happens when the ad works?",
+            "recognition": "You’ve lined up the promotion, the stock and the staff. Can your website take the orders if everybody arrives together?",
+            "consequence": "An overloaded checkout can turn the busiest hour you’ve paid for into an hour of missed sales."
+          },
+          {
+            "hook": "Can everyone book at nine?",
+            "recognition": "You announce a registration date. A week’s worth of visitors could arrive in the first few minutes, all asking for the same list of available places.",
+            "consequence": "If the booking requests queue behind one slow query, paying for more storage won’t resolve it."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Find the actual limit.",
+            "proof": "I compare response times, failed orders and server load as demand increases, then repeat the test after each adjustment."
+          },
+          {
+            "proofTitle": "Keep the traffic steady.",
+            "proof": "I repeat the same workload after changing one setting, so you can see whether more capacity would actually address the delay."
+          }
+        ]
+      }
+    ],
+    "scenario": "Could you keep taking enquiries from {a} while the site is unavailable?"
+  },
+  {
+    "id": "software-development",
+    "name": "Software Development",
+    "group": "operations",
+    "stories": [
+      {
+        "id": "estimate",
+        "subject": "your estimating software",
+        "turn": "Write down the exceptions.",
+        "solution": "I build an estimating tool around your rates, quantities and exceptions, showing the calculation and asking for approval where judgement matters.",
+        "outcome": "You could let more people prepare a quote and keep the difficult decisions with your most experienced estimator.",
+        "question": "Which part of an estimate still needs someone to explain it?",
+        "scenario": "Would the estimate change if the crew had to return to {a} tomorrow?",
+        "openings": [
+          {
+            "hook": "Who knows how to price that?",
+            "recognition": "You’ve got a spreadsheet for estimates. You’ve also got one person who knows when to ignore what the spreadsheet says.",
+            "consequence": "Every unusual job waits for the same desk. A busy afternoon can leave a good customer waiting for tomorrow’s price."
+          },
+          {
+            "hook": "How did you get that price?",
+            "recognition": "Two estimators use the same rate sheet. Only one remembers the minimum charge for a short run.",
+            "consequence": "Send both quotes and you have to explain the difference. Ask the senior estimator every time and every estimate waits."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Price the last ten jobs.",
+            "proof": "I compare the new estimates with completed work and investigate every difference with the person who priced it originally."
+          },
+          {
+            "proofTitle": "Change the rate halfway through.",
+            "proof": "I update a test price list and check that a new quote uses it while a previously accepted estimate keeps its agreed figures."
+          }
+        ]
+      },
+      {
+        "id": "scheduling",
+        "subject": "your scheduling software",
+        "turn": "Book the equipment with the job.",
+        "solution": "I develop a scheduling tool that checks people, vehicles and equipment together and shows the conflict before you confirm the work.",
+        "outcome": "Tomorrow’s first decision could be about the work itself, with the equipment already accounted for.",
+        "question": "What’s hardest to coordinate when you schedule a job?",
+        "scenario": "Can a vehicle finishing in {a} make the next appointment in {city}?",
+        "openings": [
+          {
+            "hook": "Who booked the truck?",
+            "recognition": "Two crews. Two confirmed jobs. One piece of equipment that has to be at both sites at eight tomorrow morning.",
+            "consequence": "Discovering the clash at the start of a shift can leave you paying a crew to wait while a customer rearranges their day."
+          },
+          {
+            "hook": "Both teams are free. Can they go?",
+            "recognition": "You have two crews and two customers ready for Monday. Both jobs need the same lift for the first hour.",
+            "consequence": "You can pay to hire another lift or call a customer to move a date you already confirmed."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Move one job by an hour.",
+            "proof": "I test overlapping bookings, maintenance days and last-minute changes, then check that a cancellation releases the right equipment."
+          },
+          {
+            "proofTitle": "Take a vehicle out of service.",
+            "proof": "I remove a van from the schedule and check which bookings need attention, including the ones that depend on equipment in that van."
+          }
+        ]
+      },
+      {
+        "id": "returns",
+        "subject": "your returns process",
+        "turn": "Give the return one history.",
+        "solution": "I build software that links the original sale, inspection, replacement and credit decision under one reference your staff can follow.",
+        "outcome": "The next time a buyer asks about a refund, you could give a clear answer while they’re still on the phone.",
+        "question": "Which exceptions are hardest to handle in your current software?",
+        "scenario": "What if a buyer in {a} returns just one part of an order to {city}?",
+        "openings": [
+          {
+            "hook": "Who authorised the credit?",
+            "recognition": "The item came back. The replacement went out. The credit request is still open, and nobody’s sure whether to pay it.",
+            "consequence": "A duplicate credit is expensive. Making a good customer wait while you reconstruct the return has a cost of its own."
+          },
+          {
+            "hook": "A replacement and a refund?",
+            "recognition": "The warehouse sent a replacement. Accounts opened the original email and issued the credit the customer had requested before speaking to you.",
+            "consequence": "Each person followed a reasonable instruction. Now you have to recover a payment or absorb the loss."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Return half the order.",
+            "proof": "I test a partial return followed by a replacement and check that the remaining credit matches the items actually received."
+          },
+          {
+            "proofTitle": "Try the second return.",
+            "proof": "I put two partial returns against the same purchase and check how many units are still eligible for a credit."
+          }
+        ]
+      }
+    ],
+    "scenario": "If you offered the same service in {a} next month, which rule would have to change?"
+  },
+  {
+    "id": "e-commerce-development",
+    "name": "E-Commerce Development",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "shipping",
+        "subject": "your online checkout",
+        "turn": "Show the delivered price earlier.",
+        "solution": "I build a delivery estimate into the basket using the postal code, order size and shipping rules you actually charge against.",
+        "outcome": "A customer could weigh the full price before deciding to buy, with fewer surprises at payment.",
+        "question": "Which delivery costs tend to surprise your customers?",
+        "scenario": "Would shipping to {a} change which option a customer buys?",
+        "openings": [
+          {
+            "hook": "How much to get it here?",
+            "recognition": "Your customer likes the product. The price works. They’ll have to enter a full address and start checking out to find out what delivery costs.",
+            "consequence": "The first time they see the total may be the last time you see them in the shop."
+          },
+          {
+            "hook": "Why did the price jump?",
+            "recognition": "Your customer compared three products, picked yours and entered a full address before discovering the extra charge for an oversized box.",
+            "consequence": "At the last step of checkout you’ve given them a reason to start comparing all over again."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Try the awkward parcel.",
+            "proof": "I compare the estimate with checkout for oversized items, mixed baskets and addresses at the edge of your delivery area."
+          },
+          {
+            "proofTitle": "Cross the shipping threshold.",
+            "proof": "I add one more item and compare the revised delivery charge in the basket with the amount shown at payment."
+          }
+        ]
+      },
+      {
+        "id": "pickup",
+        "subject": "your pickup process",
+        "turn": "Separate payment from pickup.",
+        "solution": "I connect online orders to a picking list and send a collection notice only after your team marks the order ready.",
+        "outcome": "Imagine customers arriving when their bags are packed and your team has everything ready to hand over.",
+        "question": "How should your online orders reach the people who pack them?",
+        "scenario": "When should someone in {a} set out for {city}?",
+        "openings": [
+          {
+            "hook": "It’s paid for. Is it ready?",
+            "recognition": "A customer has driven over with an order confirmation. Your team hasn’t even picked the items yet.",
+            "consequence": "A second trip can turn a convenient online purchase into a reason to shop elsewhere."
+          },
+          {
+            "hook": "Should I leave now?",
+            "recognition": "The confirmation says the order went through. Your customer is ten minutes away. Nobody has taken the item off the shelf yet.",
+            "consequence": "A convenient pickup can turn into a wait at the counter while someone searches the stockroom."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Take one item off the shelf.",
+            "proof": "I test a short order, a substitution and a cancellation, checking the customer notices against your staff’s view at every step."
+          },
+          {
+            "proofTitle": "Split the collection.",
+            "proof": "I mark part of a test order ready and check what the customer would be told about the item still on its way."
+          }
+        ]
+      },
+      {
+        "id": "variants",
+        "subject": "your product selector",
+        "turn": "Check the fit before the sale.",
+        "solution": "I build a selector around model, size and compatibility, carrying the exact item code through the basket to the packing slip.",
+        "outcome": "You could sell a complicated product online and give the buyer a way to check their choice before paying.",
+        "question": "Which products do customers need help choosing?",
+        "scenario": "How far would a buyer from {a} have to travel to exchange it?",
+        "openings": [
+          {
+            "hook": "That’s the right part. Almost.",
+            "recognition": "The picture looks right. The name matches. There are two sizes, and only one of them will fit the model your customer owns.",
+            "consequence": "A preventable return can eat through the margin on the original sale before you’ve shipped the replacement."
+          },
+          {
+            "hook": "Which one fits the older model?",
+            "recognition": "The photographs look identical. The part numbers differ by one letter and the mounting holes are a centimetre apart.",
+            "consequence": "A guess at checkout can cost you two shipments and leave a customer waiting for a repair."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Choose an impossible combination.",
+            "proof": "I test incompatible options and out-of-stock sizes, then compare each test order with the item the warehouse would pick."
+          },
+          {
+            "proofTitle": "Read the receipt.",
+            "proof": "I switch sizes after choosing a colour and check the product code on the order, confirmation email and warehouse list."
+          }
+        ]
+      }
+    ],
+    "scenario": "Would a buyer in {a} know the cost of changing an order after paying?"
+  },
+  {
+    "id": "power-bi-development",
+    "name": "Power BI Development",
+    "group": "measurement",
+    "stories": [
+      {
+        "id": "model",
+        "subject": "your Power BI model",
+        "turn": "What belongs to the whole order?",
+        "solution": "I model order charges separately from item costs and write Power BI measures that follow the allocation rules you approve.",
+        "outcome": "You could explore the figures by product without wondering whether the act of asking changed the answer.",
+        "question": "Which total in Power BI gives you trouble?",
+        "scenario": "If one order ships to {city} and {a}, how many times does freight appear?",
+        "openings": [
+          {
+            "hook": "The total changed. Why?",
+            "recognition": "You added a product breakdown to a Power BI report. Suddenly the freight charge appears to have grown with every line on the invoice.",
+            "consequence": "A report that counts delivery costs twice can make perfectly good orders look like work you should turn down."
+          },
+          {
+            "hook": "How many times did you pay freight?",
+            "recognition": "One shipment contains four items. Each line in the export shows the full delivery charge.",
+            "consequence": "Sum that column in Power BI and a profitable order can look like a loss."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Start with one invoice.",
+            "proof": "I use a three-line order to check the individual amounts, filtered views and grand total against a calculation you can do by hand."
+          },
+          {
+            "proofTitle": "Filter down to one product.",
+            "proof": "I compare a single product’s share of delivery costs with the full invoice, then clear the filter and reconcile the total."
+          }
+        ]
+      },
+      {
+        "id": "refresh",
+        "subject": "your Power BI refresh",
+        "turn": "Show the age of the data.",
+        "solution": "I organise the refresh around your source files and display the latest transaction date alongside the last successful update.",
+        "outcome": "Your meeting could begin with a clear answer about which day’s business is actually in front of you.",
+        "question": "Which information needs to be current when you open Power BI?",
+        "scenario": "What if the figures from {a} are a day behind those from {city}?",
+        "openings": [
+          {
+            "hook": "Is that today’s figure?",
+            "recognition": "The Power BI report is open on the boardroom screen. The latest file is sitting in a folder, waiting for somebody to notice it arrived late.",
+            "consequence": "A decision about this morning’s orders can easily be made on yesterday’s figures when the report looks current."
+          },
+          {
+            "hook": "Updated at eight. As of when?",
+            "recognition": "Power BI refreshed this morning. The sales file it read was last replaced on Friday.",
+            "consequence": "If the timestamp looks current, a missing weekend of orders can look like a sudden drop in demand."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Hold back a file.",
+            "proof": "I test a late delivery, review the refresh history and check that the person responsible can recognise and resolve a missed update."
+          },
+          {
+            "proofTitle": "Give it yesterday’s file.",
+            "proof": "I run a refresh with an outdated extract and check whether a successful refresh could still leave you looking at old sales."
+          }
+        ]
+      },
+      {
+        "id": "roles",
+        "subject": "your Power BI report",
+        "turn": "Build one report with different views.",
+        "solution": "I define access rules in Power BI for report viewers and check workspace permissions as well as which rows each manager should see.",
+        "outcome": "When a manager changes responsibilities, you could review access in one place and retire the monthly pile of attachments.",
+        "question": "Who needs to see which figures in Power BI?",
+        "scenario": "Should someone responsible for {a} see individual transactions in {city}?",
+        "openings": [
+          {
+            "hook": "How many copies do you send?",
+            "recognition": "Each manager needs their own figures. Every month somebody filters the same workbook, saves a copy and hopes it goes to the right person.",
+            "consequence": "One wrong attachment can share more than you intended. A correction means doing the whole job again."
+          },
+          {
+            "hook": "Who gets the full picture?",
+            "recognition": "You send each branch its own figures. Every month someone filters the same report, saves a copy and checks the address before sending it.",
+            "consequence": "One forgotten filter could put another branch’s figures in the wrong inbox."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Sign in as a viewer.",
+            "proof": "I use test accounts with different responsibilities to check visible rows, totals and permitted exports against your access list."
+          },
+          {
+            "proofTitle": "Change someone’s territory.",
+            "proof": "I move a test viewer between regions, then reopen a saved report to check which customers they can see."
+          }
+        ]
+      }
+    ],
+    "scenario": "Would a manager in {a} and a bookkeeper in {city} get the same answer for the same period?"
+  },
+  {
+    "id": "search-engine-optimisation",
+    "name": "Search Engine Optimisation",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "language",
+        "subject": "your search strategy",
+        "turn": "Start with the problem they recognise.",
+        "solution": "I compare the language in your enquiries with search queries and write a useful explanation that connects the problem to the service.",
+        "outcome": "Someone could discover your business while they’re still trying to understand the problem you solve.",
+        "question": "How do customers describe the problem before they know what to ask for?",
+        "scenario": "Would a customer in {a} know the trade term you use in {city}?",
+        "openings": [
+          {
+            "hook": "What would they type?",
+            "recognition": "You know the proper name for the service. Your next customer knows what’s gone wrong and roughly how long it’s been happening.",
+            "consequence": "If every page starts with the technical term, you may be overlooking buyers who need your help working out what to ask for."
+          },
+          {
+            "hook": "Do customers know what to call it?",
+            "recognition": "Your team knows the name of the repair. Your customer knows the machine makes a noise every time it starts.",
+            "consequence": "If your page only names the procedure, someone describing the symptom may never recognise that you can help."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Which questions brought people in?",
+            "proof": "I review the queries and clicks the page attracts in Search Console alongside the kinds of enquiries you received that month."
+          },
+          {
+            "proofTitle": "Try the customer’s exact words.",
+            "proof": "I compare the wording of a recent enquiry with the search result and first paragraph, looking for the point where the explanation stops making sense."
+          }
+        ]
+      },
+      {
+        "id": "decision",
+        "subject": "your service guide",
+        "turn": "Publish the advice you give in person.",
+        "solution": "I turn your decision criteria into a search-friendly guide with examples, limitations and a clear route to the relevant service.",
+        "outcome": "Your next customer could arrive with a better understanding of the choices and a more useful question for you.",
+        "question": "Which buying decision do you find yourself explaining most often?",
+        "scenario": "What would a buyer in {a} need to know before making a trip to {city}?",
+        "openings": [
+          {
+            "hook": "They’re still comparing.",
+            "recognition": "A buyer wants to know when to repair something and when to replace it. Your website offers both services and leaves the decision to them.",
+            "consequence": "The business that helps them make the decision has a chance to earn their confidence before a quote even enters the picture."
+          },
+          {
+            "hook": "Repair it or replace it?",
+            "recognition": "You can usually explain the trade-off in five minutes. Your website gives each option a page and leaves the buyer to work out the difference.",
+            "consequence": "When another company explains where repair stops making sense, who is the customer likely to ask for an estimate?"
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Does the guide earn its place?",
+            "proof": "I compare the searches behind visits with the questions buyers ask afterwards and revise sections that leave them unsure."
+          },
+          {
+            "proofTitle": "Who should walk away?",
+            "proof": "I test the guide with an example where the service would be a poor fit and check whether the reader can tell why."
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "subject": "your content plan",
+        "turn": "Start with what you’ve paid for.",
+        "solution": "I review the searches and enquiries each page attracts, combine overlapping advice and plan new material around unanswered buyer questions.",
+        "outcome": "You could decide what deserves another article and what only needs a better explanation on a page you already own.",
+        "question": "What should a buyer be able to learn from your website?",
+        "scenario": "Could one clear answer serve readers in {city} and {a}?",
+        "openings": [
+          {
+            "hook": "Would you write it again?",
+            "recognition": "You’ve paid for a new article every month. Several answer much the same question. The one your best customers ask is still missing.",
+            "consequence": "A publishing schedule can keep costing you money long after it’s stopped giving a buyer anything new to work with."
+          },
+          {
+            "hook": "Another article on the same question?",
+            "recognition": "You’ve already explained the steps in a guide, answered half the question in a news post and buried the price factors in a third page.",
+            "consequence": "A buyer who lands on just one of those pages still has a reason to keep searching elsewhere."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Check what survived the edit.",
+            "proof": "I track relevant queries, clicks and qualified enquiries after each revision, keeping a record of what changed and when."
+          },
+          {
+            "proofTitle": "Follow an old reference.",
+            "proof": "I open links to the advice we combined and check whether the revised page still answers the particular question that earned each link."
+          }
+        ]
+      }
+    ],
+    "scenario": "Would a buyer in {a} search for the name of the service or the problem they’re trying to solve?"
+  },
+  {
+    "id": "conversion-optimisation",
+    "name": "Conversion Optimisation",
+    "group": "customer",
+    "stories": [
+      {
+        "id": "fields",
+        "subject": "your quote request",
+        "turn": "Earn the second question.",
+        "solution": "I separate what you need to reply from what you’ll need to price the work and test a shorter first step.",
+        "outcome": "You could make it easier to start a conversation while protecting the time you spend preparing estimates.",
+        "question": "Which details could wait until you reply?",
+        "scenario": "Could you quote for work in {a} with just a postal code for now?",
+        "openings": [
+          {
+            "hook": "Do you need that answer today?",
+            "recognition": "Your customer is ready to ask for a quote. Your form requires an exact start date, a project budget and the name of the person approving it.",
+            "consequence": "A perfectly good prospect might have none of those answers until you’ve had the first conversation."
+          },
+          {
+            "hook": "What if I don’t know the budget?",
+            "recognition": "Your customer wants to know what the work might cost. Your form asks them to choose a price range before you’ll hear the problem.",
+            "consequence": "Some will guess. Others will leave. Neither response helps you prepare a useful estimate."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Did better enquiries get through?",
+            "proof": "I compare form completions, requests worth quoting and time spent chasing missing details before recommending the change."
+          },
+          {
+            "proofTitle": "Count the follow-up questions.",
+            "proof": "I compare the extra conversations needed to price each job with the effort a shorter form saved the customer."
+          }
+        ]
+      },
+      {
+        "id": "uncertainty",
+        "subject": "your booking process",
+        "turn": "Answer the doubt where it starts.",
+        "solution": "I place a plain explanation of your terms beside the deposit and test whether customers can find the answer before they commit.",
+        "outcome": "You could take a deposit from someone who knows exactly what they’ve agreed to and what to do if plans change.",
+        "question": "What do people ask just before they book?",
+        "scenario": "Would somebody travelling from {a} want to know how to move the appointment?",
+        "openings": [
+          {
+            "hook": "What if my plans change?",
+            "recognition": "A customer is about to reserve a date. They can see the deposit. They can’t see what happens if they have to reschedule.",
+            "consequence": "A buyer can leave to look up the terms, get distracted and never return to finish the booking."
+          },
+          {
+            "hook": "Can I move the date?",
+            "recognition": "The customer has chosen a time and found their card. Now they’re looking for the rule about transferring a deposit.",
+            "consequence": "If they have to leave checkout to find the answer, the booking may have to wait for a reply."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Check the bookings you kept.",
+            "proof": "I compare completed reservations, later cancellations and questions about deposits so a busier calendar doesn’t hide a bigger problem."
+          },
+          {
+            "proofTitle": "What happens after payment?",
+            "proof": "I compare cancellations and questions about refunds alongside completed bookings, so we can see whether the terms were understood."
+          }
+        ]
+      },
+      {
+        "id": "choice",
+        "subject": "your offer page",
+        "turn": "Choose the decision that matters.",
+        "solution": "I test a clearer route to purchase while keeping the sample and detailed information available to buyers who still need them.",
+        "outcome": "You’d know what to keep testing and which clicks are worth paying attention to when you review sales.",
+        "question": "What would you most like visitors to do on this page?",
+        "scenario": "Which choice makes sense for someone in {a} who can’t visit {city}?",
+        "openings": [
+          {
+            "hook": "Which button would you press?",
+            "recognition": "Request a sample. Download a guide. Book a call. Start an order. You’ve given somebody who knows what they want four equally urgent decisions.",
+            "consequence": "An increase in downloads can look like progress while the orders you built the page for quietly decline."
+          },
+          {
+            "hook": "I’ve decided. How do I buy?",
+            "recognition": "Your customer has the sample. They know the finish. The first button they see offers to send another sample.",
+            "consequence": "Every detour gives a ready buyer another chance to put the order aside."
+          }
+        ],
+        "tests": [
+          {
+            "proofTitle": "Count orders per visit.",
+            "proof": "I agree on a comparison period and check sales, order value and traffic mix, flagging when there’s too little evidence to choose a winner."
+          },
+          {
+            "proofTitle": "Come back through a saved link.",
+            "proof": "I check whether someone who reviewed a sample yesterday can return to the same product and continue to checkout."
+          }
+        ]
+      }
+    ],
+    "scenario": "If buyers in {a} stop one step earlier than those in {b}, what would you check first?"
+  }
+]

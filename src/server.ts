@@ -5,6 +5,8 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import { lookup } from './commercial-store';
+import { attributionFields } from './app/site/service-pages';
 import { discoveryFiles } from './discovery';
 import { createTransport } from 'nodemailer';
 import {
@@ -439,10 +441,45 @@ app.post('/api/contact', async (req, res) => {
     return;
   }
 
-  const formName =
-    getStringField(body, 'formName', 100) ||
-    getStringField(body, 'form-name', 100) ||
-    'contact';
+  const slug = getStringField(body, 'slug');
+  const page = slug ? lookup(slug) : undefined;
+  const submittedForm = getStringField(body, 'formName', 100) || getStringField(body, 'form-name', 100);
+  if ((slug && !page) || (submittedForm && submittedForm !== (page?.keyword ?? 'belonging-systems-conversation') && submittedForm !== 'contact')) {
+    res.status(400).json({ ok: false, error: 'unknown_form' });
+    return;
+  }
+  const formName = page?.keyword ?? (submittedForm || 'contact');
+  const fields: Record<string,string> = {};
+  for (const key of ['name','first-name','last-name','email','message','phone','role','interest','stage','website']) {
+    fields[key] = getStringField(body, key);
+  }
+  // Campaign fields are bounded, self-reported observations. All commercial
+  // dimensions, including narrative version, come from the server inventory.
+  for (const tag of ['source','medium','campaign','content','term']) {
+    for (const prefix of ['utm_', 'first_utm_']) {
+      const key = prefix + tag;
+      fields[key] = getStringField(body,key,150).replace(/[\r\n]/g, ' ');
+    }
+  }
+  const entry = getStringField(body, 'campaign_entry', 250);
+  if (/^\/[a-z0-9/-]*$/.test(entry)) fields['campaign_entry'] = entry;
+  const original = getStringField(body, 'originalLanding', 250);
+  if (/^https:\/\/bretta\.io\/[a-z0-9/-]*$/.test(original)) fields['originalLanding'] = original;
+  const referrer = getStringField(body, 'referrer', 250);
+  if (/^https?:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(referrer)) fields['referrer'] = referrer;
+  if (page) {
+    for (const key of attributionFields) {
+      if (isRecord(body) && key in body && body[key] !== page[key]) {
+        res.status(400).json({ ok: false, error: 'invalid_attribution' });
+        return;
+      }
+      fields[key] = page[key];
+    }
+    const experience = getStringField(body,'experience');
+    if (['connection','gratitude','kindness','presence','systems-belonging'].includes(experience)) {
+      fields['experience'] = experience;
+    }
+  }
 
   const firstName = getStringField(body, 'first-name', 120);
   const lastName = getStringField(body, 'last-name', 120);
@@ -489,7 +526,7 @@ app.post('/api/contact', async (req, res) => {
     socketTimeout: 20000,
   });
 
-  const summary = getContactSubmissionSummary(body);
+  const summary = getContactSubmissionSummary(fields);
 
   try {
     await withTimeout(
@@ -546,6 +583,12 @@ for (const file of discoveryFiles) {
   });
 }
 
+app.get('/api/commercial/:slug', (req, res) => {
+  const page = lookup(req.params.slug);
+  if (!page) return res.status(404).end();
+  return res.json(page);
+});
+
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
@@ -558,6 +601,11 @@ app.use(
 );
 
 app.use((req, res, next) => {
+  const path = req.path.replace(/\/$/, '');
+  if (path && path !== '/thank-you' && !/^\/restaurants\/[^/]+$/.test(path) && !lookup(path.slice(1))) {
+    res.status(404).type('text/plain').send('Not found');
+    return;
+  }
   angularApp
     .handle(req)
     .then((response) =>
