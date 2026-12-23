@@ -41,10 +41,42 @@ try {
       return res.json();
     }),
   );
-  for (const width of [390, 1280]) {
+  // A short mobile viewport must start the scene before any input, even
+  // when the browser has no idle time. Inspect computed styles after hydration.
+  const checkInitialScene = async (tab) => {
+    await tab.waitForFunction(() => {
+      const canvas = document.querySelector('bretta-home canvas');
+      return (
+        canvas?.clientHeight &&
+        canvas.width >= canvas.clientWidth &&
+        canvas.height >= canvas.clientHeight
+      );
+    });
+    const state = await tab
+      .locator('bretta-scroll-experience-shell section')
+      .evaluate((section) => ({
+        y: scrollY,
+        reading: section.classList.contains('reading'),
+        position: getComputedStyle(section.querySelector('.sticky')).position,
+        frames: [...section.querySelectorAll('article')].map((el) => getComputedStyle(el).opacity),
+      }));
+    assert.deepEqual(
+      state,
+      {
+        y: 0,
+        reading: false,
+        position: 'sticky',
+        frames: ['1', '0', '0', '0', '0'],
+      },
+      tab.url(),
+    );
+  };
+  for (const width of [360, 390, 1280]) {
     for (const [i, id] of ids.entries()) {
       const tab = await browser.newPage({
-        viewport: { width, height: 850 },
+        viewport: { width, height: width === 360 ? 640 : 850 },
+        isMobile: width < 768,
+        hasTouch: width < 768,
         serviceWorkers: 'block',
       });
       tab.setDefaultTimeout(10000);
@@ -63,6 +95,11 @@ try {
       );
       // Cover every random branch deterministically without modifying app code.
       await tab.addInitScript((value) => (Math.random = () => value), (i + 0.5) / ids.length);
+      if (width === 360) {
+        await tab.addInitScript(() => {
+          window.requestIdleCallback = () => 0;
+        });
+      }
       const structure = () =>
         tab
           .locator('bretta-home')
@@ -113,6 +150,7 @@ try {
           const gl = document.querySelector('canvas')?.getContext('webgl');
           return gl && gl.getParameter(gl.CURRENT_PROGRAM) && !gl.isContextLost();
         });
+        await checkInitialScene(tab);
         await assertWidth();
         if (!record) {
           homeHead = await head();
@@ -171,6 +209,46 @@ try {
       assert.deepEqual(errors, []);
       await tab.close();
     }
+  }
+  for (const fallback of ['reduced-motion', 'no-webgl']) {
+    const tab = await browser.newPage({
+      viewport: { width: 360, height: 640 },
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: fallback === 'reduced-motion' ? 'reduce' : 'no-preference',
+    });
+    await tab.route('**/*', (route) =>
+      route
+        .request()
+        .url()
+        .startsWith(base + '/') && route.request().method() === 'GET'
+        ? route.continue()
+        : route.abort(),
+    );
+    await tab.addInitScript((disableWebGL) => {
+      Math.random = () => 0.1;
+      if (!disableWebGL) return;
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type === 'webgl' ? null : original.call(this, type, ...args);
+      };
+    }, fallback === 'no-webgl');
+    await tab.goto(base + '/' + slugs[0]);
+    const reading = tab.locator('bretta-connection-scroll-experience section.reading');
+    await reading.waitFor();
+    assert.equal(await reading.locator('canvas').isVisible(), false);
+    assert.deepEqual(
+      await reading
+        .locator('article')
+        .evaluateAll((nodes) => nodes.map((n) => getComputedStyle(n).opacity)),
+      Array(5).fill('1'),
+    );
+    if (fallback === 'reduced-motion') {
+      await tab.emulateMedia({ reducedMotion: 'no-preference' });
+      await checkInitialScene(tab);
+    }
+    await tab.close();
+    console.log('PASS', fallback);
   }
   writeFileSync('.generated/browser-report.json', JSON.stringify(report, null, 2));
   console.log('PASS', report.checks.length, 'browser checks', report.transfers);

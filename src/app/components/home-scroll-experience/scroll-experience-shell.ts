@@ -421,47 +421,32 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     this.updateViewportWidth();
 
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 660px)');
+    // Mobile browser chrome changes viewport height independently of motion preference.
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let startup: number | undefined;
     const updateMode = () => {
+      if (startup !== undefined) window.cancelAnimationFrame(startup);
       this.reading.set(motion.matches);
-      if (!this.reading() && !this.gl) this.startShaderScene();
-    };
-    motion.addEventListener('change', updateMode);
-    this.destroyRef.onDestroy(() => motion.removeEventListener('change', updateMode));
-    if (motion.matches) {
-      this.reading.set(true);
-      return;
-    }
+      if (motion.matches) return;
 
-    const start = () => {
-      if (this.isDestroyed) {
-        return;
-      }
-
-      window.requestAnimationFrame(() => {
-        if (this.isDestroyed) {
-          return;
+      // Measure the visible sticky canvas after Angular applies the layout.
+      startup = window.requestAnimationFrame(() => {
+        startup = undefined;
+        if (this.isDestroyed || this.reading()) return;
+        if (!this.gl) {
+          this.startShaderScene();
+        } else {
+          this.updateSceneFromScroll();
+          this.renderFrame();
         }
-
-        window.requestAnimationFrame(() => {
-          if (this.isDestroyed) {
-            return;
-          }
-
-          if (!this.reading() && !this.gl) this.startShaderScene();
-        });
       });
     };
-
-    const win = window as Window & {
-      requestIdleCallback?: (callback: IdleRequestCallback) => number;
-    };
-
-    if (typeof win.requestIdleCallback === 'function') {
-      win.requestIdleCallback(() => start());
-    } else {
-      window.setTimeout(start, 120);
-    }
+    motion.addEventListener('change', updateMode);
+    this.destroyRef.onDestroy(() => {
+      motion.removeEventListener('change', updateMode);
+      if (startup !== undefined) window.cancelAnimationFrame(startup);
+    });
+    updateMode();
   }
 
   protected isInternalRoute(value: string): boolean {
@@ -651,6 +636,7 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     const onResize = (): void => {
       this.updateViewportWidth();
+      if (this.reading()) return;
       this.resizeCanvas();
       this.updateSceneFromScroll();
       this.scheduleRender();
