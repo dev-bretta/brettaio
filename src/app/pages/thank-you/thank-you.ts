@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject, DOCUMENT } from '@angular/core';
+import { labels } from '../../components/lead-form/enquiry';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -24,18 +25,15 @@ import { RouterLink } from '@angular/router';
         <div class="relative z-10 mx-auto w-full max-w-5xl">
           <div class="max-w-3xl">
             <p class="text-sm font-medium uppercase tracking-[0.28em] text-white/45">
-              Inquiry received
+              Enquiry received
             </p>
 
             <h1 class="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
-              Thank you —
-              <br />
-              we’ll chat soon.
+              {{ labels.thanks }}
             </h1>
 
             <p class="mt-8 max-w-2xl text-lg leading-8 text-white/72">
-              Your enquiry has landed. I’ll review it properly and come back with a considered response,
-              not an automated brush-off.
+              {{ labels.success }}
             </p>
 
             <div class="mt-10 flex flex-wrap items-center gap-4">
@@ -61,6 +59,8 @@ import { RouterLink } from '@angular/router';
   styles: [],
 })
 export class ThankYou {
+  protected readonly labels = labels;
+
   constructor() {
     const doc = inject(DOCUMENT);
     const robots = doc.querySelector<HTMLMetaElement>('meta[name="robots"]')!;

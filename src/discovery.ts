@@ -77,7 +77,7 @@ const guides = skills.map((skill) => ({
 
 const summary = `# Bretta.io
 
-> Bretta is based in London, Ontario, Canada. Brett Connell helps businesses build websites and custom software, connect their data and automate recurring work.
+> Bretta is based in London, Ontario, Canada. I help businesses build websites and custom software, connect their data and automate recurring work.
 
 I work with businesses throughout Ontario. These examples describe work I can take on from London.
 

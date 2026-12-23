@@ -1,3 +1,6 @@
+import { isDevMode } from '@angular/core';
+import { contactPhone } from './app/site/contact-phone';
+import {configuration,verifyContact} from './contact-verification';
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
@@ -400,7 +403,7 @@ function getContactSubmissionSummary(body: unknown): string {
   return Object.entries(body)
     .filter(([key]) => key !== 'bot-field' && key !== 'form-name')
     .filter(([, value]) => typeof value === 'string' && value.trim().length > 0)
-    .map(([key, value]) => `${key}: ${(value as string).trim()}`)
+    .map(([key, value]) => `${key === 'businessName' ? 'Business name' : key}: ${(value as string).trim()}`)
     .join('\n');
 }
 
@@ -424,6 +427,10 @@ async function withTimeout<T>(
     }
   }
 }
+
+app.get('/api/contact/turnstile',(req,res)=>{
+  res.set('Cache-Control','no-store').json({sitekey:configuration(req, isDevMode())?.sitekey ?? null});
+});
 
 app.post('/api/contact', async (req, res) => {
   const ip = getClientIp(req);
@@ -449,7 +456,23 @@ app.post('/api/contact', async (req, res) => {
     return;
   }
   const formName = page?.keyword ?? (submittedForm || 'contact');
+  const callback = !!page || submittedForm === 'belonging-systems-conversation';
+  const phone = callback && isRecord(body)
+    ? contactPhone(body['phone'], 'CA', body['phoneExtension'])
+    : null;
+  if (callback && !phone) {
+    res.status(400).json({ ok: false, error: 'invalid_phone' });
+    return;
+  }
   const fields: Record<string,string> = {};
+  if (isRecord(body) && 'businessName' in body) {
+    const business = body['businessName'];
+    if (typeof business !== 'string' || business.length > 160 || /[\x00-\x1f\x7f\u2028\u2029]/.test(business)) {
+      res.status(400).json({ ok: false, error: 'invalid_business_name' });
+      return;
+    }
+    fields['businessName'] = business.trim();
+  }
   for (const key of ['name','first-name','last-name','email','message','phone','role','interest','stage','website']) {
     fields[key] = getStringField(body, key);
   }
@@ -475,10 +498,10 @@ app.post('/api/contact', async (req, res) => {
       }
       fields[key] = page[key];
     }
-    const experience = getStringField(body,'experience');
-    if (['connection','gratitude','kindness','presence','systems-belonging'].includes(experience)) {
-      fields['experience'] = experience;
-    }
+  }
+  const experience = getStringField(body, 'experience');
+  if (['connection', 'gratitude', 'kindness', 'presence', 'systems-belonging'].includes(experience)) {
+    fields['experience'] = experience;
   }
 
   const firstName = getStringField(body, 'first-name', 120);
@@ -487,8 +510,14 @@ app.post('/api/contact', async (req, res) => {
   const name = fallbackName || `${firstName} ${lastName}`.trim();
   const email = getStringField(body, 'email', 320);
 
-  if (!name || !isValidEmail(email) || (getStringField(body, 'slug') && !getStringField(body, 'message'))) {
+  if (!name || !isValidEmail(email) || (callback && !getStringField(body, 'message'))) {
     res.status(400).json({ ok: false, error: 'invalid_submission' });
+    return;
+  }
+
+  const verification = await verifyContact(configuration(req, isDevMode()), isRecord(body) ? body['cf-turnstile-response'] : null);
+  if (verification !== 'verified') {
+    res.status(verification === 'unavailable' ? 503 : 400).json({ok:false,error:'verification_' + verification});
     return;
   }
 
@@ -526,7 +555,20 @@ app.post('/api/contact', async (req, res) => {
     socketTimeout: 20000,
   });
 
+  if(phone)delete fields['phone']; // Already shown in the callback header.
   const summary = getContactSubmissionSummary(fields);
+  const header = [
+    'New bretta.io contact form submission',
+    '',
+    `Form: ${formName}`,
+    `Name: ${name}`,
+    `Email: ${email}`,
+  ].join('\n');
+  const escape = (value:string) => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const formatted = phone?.formatInternational();
+  const html = phone
+    ? `<div style="white-space:pre-wrap">${escape(header)}\n<strong>Phone number: <a href="${phone.getURI()}">${formatted}</a></strong>\n\n${escape(summary)}</div>`
+    : undefined;
 
   try {
     await withTimeout(
@@ -535,15 +577,8 @@ app.post('/api/contact', async (req, res) => {
         from: contactFromEmail,
         replyTo: email,
         subject: `bretta.io contact form — ${formName}`,
-        text: [
-          `New bretta.io contact form submission`,
-          '',
-          `Form: ${formName}`,
-          `Name: ${name}`,
-          `Email: ${email}`,
-          '',
-          summary,
-        ].join('\n'),
+        text: [header,...(phone ? [`Phone number: ${formatted}`] : []),'',summary].join('\n'),
+        html,
       }),
       25000,
     );

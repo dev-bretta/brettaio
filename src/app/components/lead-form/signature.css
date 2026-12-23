@@ -1,0 +1,145 @@
+/* The aperture exposes the original canvas. Only the rim casts a solid shadow. */
+aside {
+  grid-row: 1/3;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  --base: #151124;
+}
+/* Let width and viewport height determine the mark independently of the form.
+   The SVG viewBox includes 16/24px side bearings and 10px above and below. */
+aside {
+  isolation: isolate;
+  padding: 40px;
+  --art: min(23vw, 31svh, 280px);
+}
+.story {
+  margin: clamp(22px, 4svh, 46px) 0 16px;
+}
+.signature {
+  position: relative;
+  flex: none;
+  width: var(--art);
+  aspect-ratio: 300/350;
+  margin: auto;
+  left: -2px;
+  top: -7px;
+  --mark: url('/bretta-signature.svg') center/contain no-repeat;
+}
+/* Extend the opaque panel around the window without covering the live canvas. */
+.signature::before {
+  content: '';
+  position: absolute;
+  inset: -810px -225px;
+  z-index: -1;
+  background: radial-gradient(ellipse 250px 240px, #492767, var(--base));
+  mask:
+    linear-gradient(black, black),
+    url('/bretta-signature.svg') center/var(--art) auto no-repeat;
+  mask-composite: exclude;
+}
+.signature::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask: var(--mark);
+  background: linear-gradient(135deg, #f7ebff 2%, #ac77fc89 28%, #35195b29 59%, #ff8848bf 96%);
+}
+.signature i,
+.signature i::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  content: '';
+}
+.signature i {
+  filter: drop-shadow(2px 4px 0 #5a387e) drop-shadow(4px 6px 0 #291943)
+    drop-shadow(9px 16px 8px #05020d);
+}
+.signature i::before {
+  inset: 0;
+  background: linear-gradient(140deg, #fff, #b084ff 45%, #60369b 65%, #ff9868);
+  mask:
+    var(--mark),
+    url('/bretta-signature.svg') center/contain no-repeat;
+  mask-position:
+    center,
+    calc(50% + 3px) calc(50% + 4px);
+  mask-composite: exclude;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.wordmark b {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: white;
+  color: #161227;
+  font-size: 18px;
+}
+.story {
+  font-size: clamp(32px, min(3.15vw, 5svh), 46px);
+  letter-spacing: -0.052em;
+  line-height: 1.04;
+  font-weight: 600;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px), (max-height: 610px) {
+  aside {
+    padding: 0;
+    --art: 42px;
+    grid-row: 1;
+    flex-direction: row;
+    border-bottom: 1px solid #55426c;
+    background: var(--base);
+  }
+  .wordmark {
+    padding: 16px 0 16px var(--pad);
+    font-size: 17px;
+    gap: 9px;
+  }
+  .wordmark b {
+    width: 28px;
+    font-size: 15px;
+  }
+  .signature {
+    margin: auto 72px auto auto;
+    top: -2px;
+    left: 0;
+  }
+  .signature::before {
+    inset: -12px;
+    background: radial-gradient(ellipse, #492767, var(--base) 70%);
+  }
+  .signature i {
+    filter: drop-shadow(1px 2px 0 #603d85) drop-shadow(2px 3px 3px #070212);
+  }
+  .signature i::before {
+    mask-position:
+      center,
+      calc(50% + 1px) calc(50% + 1px);
+  }
+  .story {
+    display: none;
+  }
+}
+@media (max-height: 460px) {
+  aside {
+    --art: 30px;
+  }
+  .wordmark {
+    padding-block: 8px;
+  }
+}

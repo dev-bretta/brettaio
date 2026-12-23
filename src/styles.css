@@ -10,3 +10,25 @@ html { scroll-padding-top: 5rem }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important }
 }
+
+/* Keep the existing footer over the end of the sticky scene. */
+bretta-root:has(bretta-home) { display: block; position: relative }
+bretta-root:has(bretta-home) bretta-footer {
+  position: absolute;
+  inset: auto 0 0;
+}
+/* Keep the footer in place so dismissal never shifts the scroll position. */
+bretta-root:has(bretta-contact-dialog.before-footer) bretta-footer { visibility: hidden }
+bretta-root:has(bretta-home) footer {
+  background: transparent;
+  border: 0;
+}
+bretta-root:has(bretta-home) footer > div { padding-block: 1rem }
+@media (max-width: 767px) {
+  bretta-root:has(bretta-home) footer > div { padding: .75rem 10rem .75rem 1.5rem }
+  bretta-root:has(bretta-home) footer p { font-size: .7rem; line-height: 1rem; text-align: left }
+}
+html:has(bretta-contact-dialog) { overscroll-behavior-y: none }
+html:has(bretta-contact-dialog dialog[open]) { overflow: clip; overflow-anchor: none; overscroll-behavior: none; scroll-padding: 0 }
+/* The signature aperture reveals the existing live canvas without the story lettering. */
+bretta-home:has(dialog[open]) article { opacity:0 !important }

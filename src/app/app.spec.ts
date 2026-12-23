@@ -52,37 +52,65 @@ describe('Bretta', () => {
     fixture.detectChanges();
     const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
     expect(Array.from(form.querySelectorAll<HTMLInputElement>('[required]'), el => el.name))
-      .toEqual(['name', 'email', 'phone', 'interest', 'message']);
+      .toEqual(['name','phone','email','message']);
     expect(form.querySelector('[disabled]')).toBeNull();
   });
 
-  it('keeps service and campaign attribution and counts only accepted enquiries', () => {
+  it('handles a pasted international number without depending on keyboard events', async () => {
+    const fixture = TestBed.createComponent(LeadForm);
+    fixture.detectChanges();
+    await fixture.componentInstance.loadPhone();
+    fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#phone');
+    input.value = 'tel:+61412345678;ext=007';
+    input.dispatchEvent(new InputEvent('input', { inputType: 'insertFromPaste', bubbles: true }));
+    fixture.detectChanges();
+    expect(input.value).toBe('+61 412 345 678;ext=007');
+    expect(fixture.nativeElement.querySelector('#phone-country').value).toBe('AU');
+    expect(fixture.componentInstance.editor()?.parse(input.value)?.ext).toBe('007');
+  });
+
+  it('keeps service and campaign attribution and counts only accepted enquiries', async () => {
     const analytics = TestBed.inject(AnalyticsService);
     analytics.campaign['utm_source'] = 'test';
     analytics.campaign['first_utm_medium'] = 'search';
     analytics.campaign['originalLanding'] = 'https://bretta.io/';
     analytics.campaign['referrer'] = 'https://example.org';
     analytics.experience = 'presence';
+    const events=vi.spyOn(analytics,'trackEvent');
     const lead = vi.spyOn(analytics, 'trackLeadGenerated');
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(LeadForm);
     fixture.detectChanges();
     const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
+    await fixture.componentInstance.loadPhone();
+    fixture.detectChanges();
     const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]');
-    expect(Array.from(fields, (el) => el.name)).toEqual(['name', 'email', 'message']);
+    expect(Array.from(fields, (el) => el.name)).toEqual(['name','phone','email','message']);
     const visible = Array.from(form.querySelectorAll('input,textarea,select')).filter(
       el => !el.matches('[type=hidden]') && !el.closest('[hidden], .hidden'),
     );
-    expect(visible.map(el => el.id)).toEqual(['name', 'email', 'message']);
-    expect(visible.map(el => form.querySelector('label[for="' + el.id + '"]')?.textContent?.trim()))
-      .toEqual(['Your name', 'Your email', context.brief]);
+    expect(visible.map(el => el.id)).toEqual(['name','phone-country','phone','email','businessName','website','message']);
+    expect(Array.from(fields, el => form.querySelector('label[for="' + el.id + '"]')?.textContent?.trim()))
+      .toEqual(['Your name','Phone number', 'Email address', context.brief]);
+    form.querySelector<HTMLElement>('.challenge')!.scrollIntoView = vi.fn();
     const submit = () => form.dispatchEvent(new Event('submit', { cancelable: true }));
     submit();
     http.expectNone('/api/contact');
     fields[0].value = 'Test';
-    fields[1].value = 'test@example.invalid';
-    fields[2].value = 'A short project brief';
+    fields[2].value = 'test@example.invalid';
+    fields[3].value = 'A short project brief';
+    form.querySelector<HTMLInputElement>('#businessName')!.value = 'Example Studio';
+    submit();
+    http.expectNone('/api/contact');
+    fixture.componentInstance.verification.token.set('test');
+    for(const number of ['', '++44 1234567','xyz','123 ext 456789']){
+      fields[1].value=number;
+      submit();
+      http.expectNone('/api/contact');
+    }
+    fields[1].value='+44 (0)20 7946 0958 ext. 32';
     submit();
     submit();
     const first = http.expectOne('/api/contact');
@@ -107,11 +135,15 @@ describe('Bretta', () => {
       referrer: 'https://example.org',
       first_utm_medium: 'search',
       formName: context.keyword,
-      message: fields[2].value,
+      businessName: 'Example Studio',
+      message: fields[3].value,
+      phone:'+442079460958',
+      phoneExtension:'32',
     });
-    for (const key of ['phone', 'interest', 'stage', 'role', 'website']) {
+    for (const key of ['interest', 'stage', 'role']) {
       expect(first.request.body).not.toHaveProperty(key);
     }
+    vi.spyOn(fixture.componentInstance.verification,'retry').mockImplementation(()=>fixture.componentInstance.verification.token.set('replacement'));
     first.flush({ ok: false });
     expect(lead).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
@@ -119,6 +151,7 @@ describe('Bretta', () => {
     http.expectOne('/api/contact').flush({ ok: true });
     expect(lead).toHaveBeenCalledExactlyOnceWith(context.keyword, context);
     expect(navigate).toHaveBeenCalledWith('/thank-you');
+    expect(JSON.stringify(events.mock.calls)).not.toMatch(/7946|phoneExtension|phone_country/);
     http.verify();
   });
 });
