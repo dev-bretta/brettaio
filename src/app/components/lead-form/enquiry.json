@@ -1,0 +1,120 @@
+{
+  "common": {
+    "close": "Close enquiry",
+    "optional": "Optional",
+    "name": "Your name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "country": "Phone country or region",
+    "global": "International service",
+    "extension": "For an extension, add a number sign followed by up to six digits.",
+    "extensionHint": "Ext. #123",
+    "phoneUnavailable": "I couldn’t load phone validation. Please check your connection and try again.",
+    "businessName": "Business name",
+    "website": "Existing website",
+    "message": "What would you like to achieve?",
+    "sending": "Sending to Bretta…",
+    "reassurance": "I’ll review your enquiry personally and get back to you.",
+    "error": "I couldn’t receive your enquiry. Please try again.",
+    "invalid": {
+      "name": "Enter your name.",
+      "email": "Enter a valid email address.",
+      "phone": "Check the country and enter a valid phone number with its area code.",
+      "businessName": "Use a single line of up to 160 characters.",
+      "website": "Enter a website address like example.com.",
+      "message": "Tell me a little about your project."
+    },
+    "talk": "Talk to Bretta",
+    "cta": "Request a call from Bretta",
+    "description": "Tell me about your business and what you'd like to achieve. I'll personally give you a call to discuss how I can help.",
+    "thanks": "Thanks, I've received your enquiry.",
+    "success": "I'll personally review your enquiry and get back to you.",
+    "retry": "Retry verification",
+    "expired": "Verification expired or was already used. Please verify again.",
+    "unavailable": "Verification is unavailable. Please retry in a moment.",
+    "verify": "Please complete the verification before sending."
+  },
+  "home": {
+    "eyebrow": "Project enquiry",
+    "heading": "What would you like to build?",
+    "placeholder": "Where would you like to start?"
+  },
+  "families": {
+    "web": {
+      "services": [
+        "web-development",
+        "web-design",
+        "website-redesign",
+        "landing-page-design",
+        "ux-design",
+        "e-commerce-development"
+      ],
+      "heading": "What should your website do better?",
+      "placeholder": "What do your customers need?"
+    },
+    "data": {
+      "services": [
+        "business-intelligence",
+        "power-bi-development",
+        "dashboard-development",
+        "marketing-analytics",
+        "conversion-tracking"
+      ],
+      "heading": "Which decision needs better numbers?",
+      "placeholder": "What’s missing from your reports?"
+    },
+    "systems": {
+      "services": [
+        "software-development",
+        "workflow-automation",
+        "data-integration",
+        "web-application-development"
+      ],
+      "heading": "Where does the work slow down?",
+      "placeholder": "Describe a recent example."
+    },
+    "care": {
+      "services": [
+        "website-maintenance",
+        "website-performance",
+        "website-hosting",
+        "website-audit"
+      ],
+      "heading": "What’s getting in the way of a reliable site?",
+      "placeholder": "What have you noticed?"
+    },
+    "search": {
+      "services": [
+        "seo",
+        "search-engine-optimisation"
+      ],
+      "heading": "What do your customers search for?",
+      "placeholder": "Which searches matter most?"
+    },
+    "marketing": {
+      "services": [
+        "digital-marketing",
+        "email-marketing",
+        "lead-generation",
+        "conversion-optimisation"
+      ],
+      "heading": "Which customers would you like to reach?",
+      "placeholder": "What makes a good enquiry?"
+    }
+  },
+  "overrides": {
+    "affordable-web-development": {
+      "heading": "Let’s build a website that earns its keep.",
+      "placeholder": "What would a better site change?"
+    },
+    "custom-business-intelligence": {
+      "heading": "Let’s get your figures to agree."
+    },
+    "reliable-website-maintenance": {
+      "heading": "What needs to work every time?"
+    },
+    "professional-web-design": {
+      "heading": "What should a first visit feel like?"
+    }
+  }
+}

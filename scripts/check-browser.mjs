@@ -1,3 +1,4 @@
+import { checkContact } from './check-contact.mjs';
 // Optional developer tooling. Resolve Playwright from the workspace or local testing cache.
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -10,6 +11,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(
   require.resolve('playwright-core', { paths: [process.cwd(), '.generated/testing'] }),
 );
+process.env.NODE_ENV='development';
+process.env.TURNSTILE_LOCAL_TEST='1';
 const server = createServer(reqHandler).listen(0, '127.0.0.1');
 await once(server, 'listening');
 const base = 'http://127.0.0.1:' + server.address().port;
@@ -71,6 +74,7 @@ try {
       tab.url(),
     );
   };
+  await checkContact(browser, base, records[0], checkInitialScene);
   for (const width of [360, 390, 1280]) {
     for (const [i, id] of ids.entries()) {
       const tab = await browser.newPage({
@@ -86,6 +90,7 @@ try {
         if (m.type() === 'error' && /NG\d+/.test(m.text())) errors.push(m.text());
       });
       await tab.route('**/*', (r) =>
+        r.request().url().includes('challenges.cloudflare.com')?r.fulfill({contentType:'application/javascript',body:'window.turnstile={render(){return "test"},remove(){}}'}):
         r
           .request()
           .url()
@@ -189,18 +194,22 @@ try {
           });
           report.transfers.push({ path, width, ...transfer });
         }
-        await tab.evaluate(() => scrollTo(0, document.body.scrollHeight));
-        await tab.waitForSelector('bretta-lead-form textarea');
+        await tab.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.8));
+        await tab.locator('article button[aria-haspopup=dialog]').click();
+        await tab.waitForSelector('dialog[open] bretta-lead-form textarea');
         await assertWidth();
+        await tab.waitForSelector('#phone-country');
         if (!record) after = await structure();
         else {
           const fields = await tab
             .locator('bretta-lead-form :is(input,textarea,select):visible')
-            .evaluateAll((nodes) => nodes.map((n) => n.name));
-          assert.deepEqual(fields, ['name', 'email', 'message']);
+            .evaluateAll((nodes) => nodes.map((n) => n.id));
+          assert.deepEqual(fields, ['name','phone-country','phone','email','businessName','website','message']);
           assert.ok((await tab.locator('bretta-lead-form').textContent()).includes(record.brief));
           assert.deepEqual(await structure(), after, path);
         }
+        await tab.keyboard.press('Escape');
+        await tab.waitForSelector('dialog[open]', { state: 'detached' });
         report.checks.push({ width, id, path });
       }
       await navigate(records[1]);
@@ -243,6 +252,11 @@ try {
         .evaluateAll((nodes) => nodes.map((n) => getComputedStyle(n).opacity)),
       Array(5).fill('1'),
     );
+    await reading.locator('button[aria-haspopup=dialog]').click();
+    await tab.waitForSelector('dialog[open] textarea');
+    await tab.keyboard.press('Escape');
+    await tab.waitForSelector('dialog', { state: 'hidden' });
+    await tab.evaluate(() => scrollTo(0, 0));
     if (fallback === 'reduced-motion') {
       await tab.emulateMedia({ reducedMotion: 'no-preference' });
       await checkInitialScene(tab);

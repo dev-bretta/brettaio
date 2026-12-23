@@ -5,7 +5,7 @@ import { KINDNESS_WEAVE_FRAGMENT_SHADER } from './shaders/kindness-weave.shader'
 import { PRESENCE_BREATH_FRAGMENT_SHADER } from './shaders/presence-breath.shader';
 
 const primaryCta = {
-  primaryCtaLabel: 'Email Brett',
+  primaryCtaLabel: 'Email Bretta',
   primaryCtaHref: '',
   secondaryCtaLabel: 'Start a conversation',
   secondaryCtaHref: '@project-inquiry-panel',

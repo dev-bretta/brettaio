@@ -36,6 +36,9 @@ import { RouterLink } from '@angular/router';
       </nav>
     </header>
   `,
-  styles: [],
+  styles: [`
+    a:focus:not(:focus-visible) { outline: none }
+    a:focus-visible { outline: 2px solid #ceb5ff; outline-offset: 3px }
+  `],
 })
 export class Header {}

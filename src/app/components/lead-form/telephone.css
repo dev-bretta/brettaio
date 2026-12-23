@@ -1,0 +1,95 @@
+.telephone {
+  display: flex;
+  align-items: stretch;
+  background: var(--well);
+  border: 1px solid var(--edge);
+  box-shadow: var(--recessed);
+  border-radius: var(--control-radius);
+  transition: border-color var(--speed);
+}
+.telephone:hover {
+  border-color: var(--highlight);
+}
+.telephone.invalid {
+  border-color: var(--danger);
+}
+.telephone:focus-within {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.telephone input {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  outline: none;
+  padding-inline: 8px;
+  min-height: 44px;
+}
+.dial {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+  gap: 4px;
+  padding: 0 8px 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  border-radius: var(--control-radius) 0 0 var(--control-radius);
+  background: #ffffff05;
+  box-shadow: inset -1px 0 var(--edge);
+}
+.dial:hover,
+.dial:focus-within {
+  background: #aa86ff21;
+  color: var(--text);
+}
+.dial span:first-child {
+  font-size: 19px;
+}
+.dial svg {
+  color: var(--accent);
+}
+select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+option {
+  color: var(--text);
+  background: var(--surface);
+}
+@media (forced-colors: active) {
+  .telephone:focus-within {
+    outline-color: Highlight;
+  }
+}
+
+.phone-field {
+  position: relative;
+  min-width: 0;
+}
+.extension-hint {
+  position: absolute;
+  right: 0;
+  top: 1px;
+  color: var(--muted);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+.phone-field:focus-within .extension-hint {
+  opacity: 1;
+}
+.dial:focus-within {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+@media (min-width: 900px) and (max-width: 990px) {
+  .extension-hint {
+    display: none;
+  }
+}

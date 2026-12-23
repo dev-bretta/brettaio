@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { SERVICE_PAGE } from '../../site/service-context';
+import { ContactDialog } from '../lead-form/contact-dialog';
 import { RouterLink } from '@angular/router';
 
 import { AnalyticsService } from '../../core/analytics/analytics.service';
@@ -22,8 +23,6 @@ import {
   buildFrameRanges,
   buildHeroFrameState,
   buildSceneHeight,
-  buildSceneOpacity,
-  buildSceneTransform,
   buildShaderTimeFromScroll,
 } from '../../core/hero-scroll-motion/hero-scroll-motion';
 import {
@@ -173,7 +172,7 @@ function fitLines(lines: string[], count: number): string[] {
 
 @Component({
   selector: 'bretta-scroll-experience-shell',
-  imports: [RouterLink],
+  imports: [RouterLink, ContactDialog],
   template: `
     <section
       #heroSection
@@ -182,9 +181,7 @@ function fitLines(lines: string[], count: number): string[] {
       [style.min-height]="sceneHeight()"
     >
       <div
-        class="sticky top-0 h-screen overflow-hidden origin-top will-change-transform"
-        [style.opacity]="sceneOpacity()"
-        [style.transform]="sceneTransform()"
+        class="sticky top-0 h-dvh overflow-hidden origin-top will-change-transform"
       >
         <canvas
           #shaderCanvas
@@ -251,8 +248,10 @@ function fitLines(lines: string[], count: number): string[] {
                       @for (action of frame.actions; track action.label + action.href) {
                         @if (isScrollTarget(action.href)) {
                           <button
+                            #trigger
                             type="button"
-                            (click)="handleActionClick(action.href)"
+                            aria-haspopup="dialog"
+                            (click)="contact.open(trigger)"
                             [class]="actionClass(action)"
                           >
                             {{ action.label }}
@@ -284,8 +283,14 @@ function fitLines(lines: string[], count: number): string[] {
         </div>
       </div>
     </section>
+    <bretta-contact-dialog #contact [reading]="reading()" />
   `,
   styles: `
+    @media (max-width: 767px) and (max-height: 740px) {
+      section:not(.reading) article:last-child { top: -1.5rem }
+      section:not(.reading) article:last-child h2 { font-size: 2rem }
+      section:not(.reading) article:last-child > div { margin-top: 1rem }
+    }
     .reading, .reading .story > div > div { min-height: 0 !important }
     .reading .sticky, .reading .story, .reading article {
       position: relative; height: auto; opacity: 1 !important;
@@ -300,6 +305,9 @@ function fitLines(lines: string[], count: number): string[] {
 export class ScrollExperienceShell implements AfterViewInit {
   protected readonly reading = signal(false);
   private isDestroyed = false;
+
+  @ViewChild(ContactDialog, { static: true })
+  private readonly contact!: ContactDialog;
 
   @ViewChild('heroSection', { static: true })
   private readonly sectionRef?: ElementRef<HTMLElement>;
@@ -375,16 +383,9 @@ export class ScrollExperienceShell implements AfterViewInit {
     )
   );
 
-  protected readonly sceneOpacity = computed(() =>
-    buildSceneOpacity(this.scrollProgress())
-  );
-
-  protected readonly sceneTransform = computed(() =>
-    buildSceneTransform(this.scrollProgress())
-  );
-
   protected readonly frameStates = computed<HeroStageFrameState[]>(() => {
-    const progress = this.scrollProgress();
+    // Hold the fully revealed final frame while the shader continues to the end.
+    const progress = Math.min(this.scrollProgress(), 0.95);
     const ranges = this.frameRanges();
     const frameCount = this.frames().length;
 
@@ -474,40 +475,6 @@ export class ScrollExperienceShell implements AfterViewInit {
       return;
     }
 
-    if (this.isScrollTarget(value)) {
-      this.scrollToTarget(value);
-    }
-  }
-
-  protected scrollToTarget(value: string): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
-    const targetId = value.replace('@', '');
-    const element = document.getElementById(targetId);
-
-    if (!element) {
-      console.warn(`Scroll target not found: ${targetId}`);
-      return;
-    }
-
-    const absoluteTop = window.scrollY + element.getBoundingClientRect().top;
-
-    if (targetId === 'project-inquiry-panel' && this.isMobile()) {
-      window.scrollTo({
-        top: Math.max(0, absoluteTop),
-        behavior: 'auto',
-      });
-      return;
-    }
-
-    const headerOffset = this.viewportWidth() < 768 ? 88 : 104;
-
-    window.scrollTo({
-      top: Math.max(0, absoluteTop - headerOffset),
-      behavior: this.reading() ? 'auto' : 'smooth',
-    });
   }
 
   protected frameTransform(frameIndex: number): string {
@@ -528,9 +495,9 @@ export class ScrollExperienceShell implements AfterViewInit {
     const subject = encodeURIComponent(this.page?.name ?? 'Conversation — bretta.io');
     const body = encodeURIComponent(
       [
-        'Hi Brett,',
+        'Hi Bretta,',
         '',
-        this.page?.url ?? "I'm reaching out about connection, belonging, systems, or the work you are building.",
+        this.page?.url ?? "I'd like to talk about my project.",
         '',
         'Name:',
         'Context:',
@@ -684,6 +651,8 @@ export class ScrollExperienceShell implements AfterViewInit {
     });
   }
 
+  private previousScrollY?: number;
+
   private updateSceneFromScroll(): void {
     const section = this.sectionRef?.nativeElement;
 
@@ -698,7 +667,18 @@ export class ScrollExperienceShell implements AfterViewInit {
     const rawProgress = -rect.top / maxTravel;
     const progress = Math.min(Math.max(rawProgress, 0), 1);
 
+    const previous = this.scrollProgress();
     this.scrollProgress.set(progress);
+
+    // The CTA is fully revealed 10% into the last frame. Leave the first
+    // half of that frame for reading, independently of input device or speed.
+    const last = this.frameRanges().at(-1)!;
+    const threshold = (last.start + last.end) / 2;
+    // Mobile browsers can deliver resize before scroll in the same swipe.
+    const downward = this.previousScrollY !== undefined && window.scrollY > this.previousScrollY;
+    this.previousScrollY = window.scrollY;
+    this.contact.updatePosition(previous, progress, threshold, downward);
+
     this.shaderTime = buildShaderTimeFromScroll(
       progress,
       this.config().scrollTimeRange
