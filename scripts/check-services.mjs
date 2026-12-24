@@ -19,6 +19,23 @@ const manifest = JSON.parse(read(dist + 'server/commercial/manifest.json'));
 const { markets, offers } = JSON.parse(read('scripts/content/baseline.json'));
 const report = '.generated/sitemap-audit.json';
 const server = createServer(reqHandler);
+const video = 'https://bretta.io/brettaio.MP4';
+const image = 'https://bretta.io/qualified-1024.webp';
+const preview = {
+  'og:type': 'website',
+  'og:video': video,
+  'og:video:secure_url': video,
+  'og:video:type': 'video/mp4',
+  'og:video:width': '1280',
+  'og:video:height': '720',
+  'og:image': image,
+  'og:image:secure_url': image,
+  'og:image:type': 'image/webp',
+  'og:image:width': '1024',
+  'og:image:height': '683',
+  'twitter:card': 'summary_large_image',
+  'twitter:image': image,
+};
 let base;
 async function structure(path, page) {
   const response = await fetch(base + path, { redirect: 'manual' });
@@ -26,6 +43,7 @@ async function structure(path, page) {
   assert.match(response.headers.get('content-type') ?? '', /^text\/html\b/, path);
   assert.doesNotMatch(response.headers.get('x-robots-tag') ?? '', /noindex|none/i, path);
   const html = await response.text();
+  assert.ok(Buffer.byteLength(html) < 1_000_000, path);
   assert.ok(html.includes('rel="canonical" href="https://bretta.io' + path + '"'), path);
   assert.doesNotMatch(html, /BreadcrumbList|bretta-catalogue|href="\/(services|locations)/);
   const tags = [];
@@ -36,10 +54,17 @@ async function structure(path, page) {
   let title;
   const text = (node) =>
     node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join(' ');
-  function visit(node) {
+  function visit(node, inHead = false) {
     if (node.tagName === 'meta') {
       const attrs = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
-      meta[attrs.name ?? attrs.property] = attrs.content;
+      const key = attrs.name ?? attrs.property;
+      if (/^(og:|twitter:|description$)/.test(key)) {
+        assert.ok(inHead && !Object.hasOwn(meta, key), path + ' duplicate or misplaced ' + key);
+        if (key.startsWith('og:')) assert.equal(attrs.property, key, path);
+        if (key.startsWith('og:video')) assert.ok(Object.hasOwn(preview, key), path);
+        assert.ok(!key.startsWith('twitter:player'), path);
+      }
+      meta[key] = attrs.content;
     }
     if (node.tagName === 'title' && node.namespaceURI.includes('xhtml')) title = text(node);
     if (node.tagName === 'h1') headings.push(text(node).trim());
@@ -49,23 +74,27 @@ async function structure(path, page) {
     if (node.tagName === 'script' || node.tagName === 'style') return;
     if (node.tagName)
       tags.push(node.tagName + ':' + (node.attrs.find((a) => a.name === 'class')?.value ?? ''));
-    for (const child of node.childNodes ?? []) visit(child);
+    for (const child of node.childNodes ?? []) visit(child, inHead || node.tagName === 'head');
     if (node.tagName) tags.push('/');
   }
   visit(parse(html));
   assert.equal(tags.filter((t) => t.startsWith('bretta-home:')).length, 1);
   assert.equal(tags.filter((t) => t.startsWith('article:')).length, 5);
+  for (const [property, value] of Object.entries(preview))
+    assert.equal(meta[property], value, path + ' ' + property);
+  assert.ok(meta['og:image:alt']?.trim(), path);
+  assert.equal(meta['twitter:image:alt'], meta['og:image:alt'], path);
+  for (const prefix of ['og:', 'twitter:']) {
+    assert.equal(meta[prefix + 'title'], title, path);
+    assert.equal(meta[prefix + 'url'], 'https://bretta.io' + path, path);
+    assert.equal(meta[prefix + 'description'], meta.description, path);
+  }
   if (page) {
     assert.equal(title, page.title, path);
     assert.deepEqual(headings, [page.name], path);
     assert.match(meta.robots, /^index,/, path);
     assert.doesNotMatch(meta.robots, /noindex|none/i, path);
-    for (const prefix of ['og:', 'twitter:']) {
-      assert.equal(meta[prefix + 'title'], page.title, path);
-      assert.equal(meta[prefix + 'url'], page.url, path);
-      assert.equal(meta[prefix + 'description'], page.description, path);
-      assert.ok(meta[prefix + 'image:alt'].includes(page.name), path);
-    }
+    assert.ok(meta['og:image:alt'].includes(page.name), path);
     assert.equal(meta.description, page.description, path);
     const service = schemas.flatMap((s) => s['@graph'] ?? []).find((s) => s['@type'] === 'Service');
     assert.equal(service?.url, page.url, path);
@@ -87,6 +116,11 @@ async function structure(path, page) {
   return tags;
 }
 async function retiredChecks() {
+  for (const path of ['/thank-you', '/restaurants/jimbos-pub', '/restaurants/missing']) {
+    const res = await fetch(base + path, { redirect: 'manual' });
+    assert.equal(res.status, 200, path);
+    assert.doesNotMatch(await res.text(), /og:video|brettaio\.MP4/i, path);
+  }
   const services = new Set(
     Object.values(JSON.parse(read('scripts/content/legacy.json'))).map((o) => o.service),
   );
@@ -105,7 +139,7 @@ async function retiredChecks() {
   ]) {
     const res = await fetch(base + path, { redirect: 'manual' });
     assert.equal(res.status, 404, path);
-    await res.body.cancel();
+    assert.doesNotMatch(await res.text(), /og:video|brettaio\.MP4/i, path);
   }
 }
 async function checkPairs(pairs) {

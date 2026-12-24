@@ -1,6 +1,6 @@
 import type { ServicePage } from '../../site/service-pages';
 import { ActivatedRoute } from '@angular/router';
-import { SERVICE_PAGE, applyServiceHead } from '../../site/service-context';
+import { SERVICE_PAGE, applyHomeHead } from '../../site/service-context';
 import { Component, inject } from '@angular/core';
 
 import { HomeScrollExperienceHost } from '../../components/home-scroll-experience/home-scroll-experience-host';
@@ -31,6 +31,6 @@ export class Home {
     | undefined;
 
   constructor() {
-    if (this.page) applyServiceHead(this.page);
+    applyHomeHead(this.page);
   }
 }

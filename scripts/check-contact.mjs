@@ -96,6 +96,7 @@ export async function checkContact(browser, base, london, checkInitialScene) {
             new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
         );
       const shot = async (stage) => {
+        if (process.argv.includes('--no-screenshots')) return;
         await tab.screenshot({
           path:
             '.generated/phase2e-contact-' +
