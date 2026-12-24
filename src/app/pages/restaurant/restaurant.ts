@@ -1,14 +1,18 @@
-import { DOCUMENT, NgOptimizedImage } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser, NgOptimizedImage } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  PLATFORM_ID,
+  TransferState,
   computed,
   effect,
   inject,
+  makeStateKey,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta, type MetaDefinition, Title } from '@angular/platform-browser';
 import { map } from 'rxjs';
 
 import type {
@@ -1041,9 +1045,6 @@ export class Restaurant {
     this.updateNameMeta('twitter:image', socialImage.src);
     this.updateNameMeta('twitter:image:alt', socialImage.alt);
 
-    this.removePropertyMeta('og:video');
-    this.removePropertyMeta('og:video:secure_url');
-    this.removePropertyMeta('og:video:type');
     this.removePropertyMeta('og:image:type');
     this.removePropertyMeta('og:image:width');
     this.removePropertyMeta('og:image:height');
@@ -1065,7 +1066,49 @@ export class Restaurant {
     this.removeStructuredData();
   }
 
+  // Restaurant SEO replaces the image and removes its dimensions and the default
+  // schema. Restore the original head even when the first request was restaurant SSR.
+  private preserveSiteHead(): void {
+    const state = inject(TransferState);
+    const head = this.document.head;
+    const snapshot = () => ({
+      title: this.title.getTitle(),
+      canonical: head.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href,
+      schema: head.querySelector('script[data-bretta-seo="default"]')!.textContent,
+      tags: Array.from(
+        head.querySelectorAll<HTMLMetaElement>(
+          'meta[property^="og:"],meta[name^="twitter:"],meta[name="description"],meta[name="robots"]',
+        ),
+        (tag): MetaDefinition =>
+          tag.name
+            ? { name: tag.name, content: tag.content }
+            : { property: tag.getAttribute('property')!, content: tag.content },
+      ),
+    });
+    const key = makeStateKey<ReturnType<typeof snapshot> | null>('restaurantOriginalHead');
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) {
+      state.set(key, snapshot());
+      return;
+    }
+    const original = state.get(key, null) ?? snapshot();
+    state.remove(key);
+    inject(DestroyRef).onDestroy(() => {
+      this.removeStructuredData();
+      this.removeNameMeta('keywords');
+      this.removeNameMeta('googlebot');
+      this.title.setTitle(original.title);
+      this.upsertCanonicalLink(original.canonical);
+      for (const tag of original.tags) this.meta.updateTag(tag);
+      const schema = this.document.createElement('script');
+      schema.type = 'application/ld+json';
+      schema.dataset['brettaSeo'] = 'default';
+      schema.textContent = original.schema;
+      head.appendChild(schema);
+    });
+  }
+
   constructor() {
+    this.preserveSiteHead();
     effect(() => {
       const site = this.restaurant();
 

@@ -37,7 +37,33 @@ export const resolveServicePage: ResolveFn<ServicePage> = (route) => {
   );
 };
 
-export function applyServiceHead(page: ServicePage) {
+const video = 'https://bretta.io/brettaio.MP4';
+const videoPreview = {
+  'og:video': video,
+  'og:video:secure_url': video,
+  'og:video:type': 'video/mp4',
+  'og:video:width': '1280',
+  'og:video:height': '720',
+};
+
+// Only Home owns these tags. Reuse the server-rendered nodes during hydration.
+export function applyHomeHead(page?: ServicePage) {
+  const doc = inject(DOCUMENT);
+  const twitter = doc.head.querySelector('meta[name="twitter:card"]');
+  const tags = Object.entries(videoPreview).map(([property, content]) => {
+    const tag = doc.head.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)
+      ?? doc.head.insertBefore(doc.createElement('meta'), twitter);
+    tag.setAttribute('property', property);
+    tag.content = content;
+    return tag;
+  });
+  if (isPlatformBrowser(inject(PLATFORM_ID))) {
+    inject(DestroyRef).onDestroy(() => tags.forEach((tag) => tag.remove()));
+  }
+  if (page) applyServiceHead(page);
+}
+
+function applyServiceHead(page: ServicePage) {
   const doc = inject(DOCUMENT);
   const state = inject(TransferState);
   const orgId = 'https://bretta.io/#organization';

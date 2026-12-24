@@ -86,6 +86,9 @@ try {
       tab.setDefaultTimeout(10000);
       const errors = [];
       tab.on('pageerror', (e) => errors.push(e.message));
+      tab.on('request', (req) => {
+        if (/\.mp4$/i.test(new URL(req.url()).pathname)) errors.push('Unexpected video download');
+      });
       tab.on('console', (m) => {
         if (m.type() === 'error' && /NG\d+/.test(m.text())) errors.push(m.text());
       });
@@ -128,14 +131,22 @@ try {
           document.querySelector('meta[name=description]').content,
           document.querySelector('meta[property="og:url"]').content,
         ]);
+      const changeRoute = (path) =>
+        tab.evaluate((url) => {
+          history.pushState({}, '', url);
+          window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+        }, path);
+      const preview = async () =>
+        tab.evaluate(() => ({
+          social: Array.from(
+            document.head.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"]'),
+            (m) => [m.getAttribute('property') ?? m.name, m.content],
+          ).sort(),
+          schemas: Array.from(document.head.querySelectorAll('script[type="application/ld+json"]'),
+            (s) => JSON.parse(s.textContent)),
+        }));
       const navigate = async (record) => {
-        await tab.evaluate(
-          (path) => {
-            history.pushState({}, '', path);
-            window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
-          },
-          record ? '/' + record.slug : '/',
-        );
+        await changeRoute(record ? '/' + record.slug : '/');
         await tab.waitForFunction(
           (title) => document.title === title,
           record?.title ?? homeHead[0],
@@ -144,7 +155,9 @@ try {
           await head(),
           record ? [record.title, record.url, record.description, record.url] : homeHead,
         );
+        assert.deepEqual(await preview(), previews.get(record?.slug));
       };
+      const previews = new Map();
       let homeHead, before, after;
       for (const record of [null, ...records]) {
         const path = '/' + (record?.slug ?? '');
@@ -156,6 +169,9 @@ try {
           return gl && gl.getParameter(gl.CURRENT_PROGRAM) && !gl.isContextLost();
         });
         await checkInitialScene(tab);
+        const hydrated = await preview();
+        assert.equal(hydrated.social.filter(([key]) => key.startsWith('og:video')).length, 5);
+        previews.set(record?.slug, hydrated);
         await assertWidth();
         if (!record) {
           homeHead = await head();
@@ -215,6 +231,24 @@ try {
       await navigate(records[1]);
       await navigate(null);
       await navigate(records[0]);
+      if (i === 0 && width === 360) {
+        for (const [path, selector] of [
+          ['/thank-you', 'bretta-thank-you'],
+          ['/restaurants/jimbos-pub', 'bretta-restaurant'],
+          ['/restaurants/missing', 'bretta-restaurant'],
+        ]) {
+          await changeRoute(path);
+          await tab.waitForSelector(selector, { state: 'attached' });
+          assert.equal(await tab.locator('meta[property^="og:video"]').count(), 0, path);
+          await navigate(null);
+          await navigate(records[0]);
+        }
+        // A restaurant as the initial SSR document has no default schema in its head.
+        await tab.goto(base + '/restaurants/jimbos-pub');
+        await tab.waitForSelector('bretta-restaurant', { state: 'attached' });
+        await navigate(records[1]);
+        await navigate(null);
+      }
       assert.deepEqual(errors, []);
       await tab.close();
     }
