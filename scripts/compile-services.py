@@ -19,6 +19,15 @@ def sitemap(path, urls, index=False):
     write(path, '\n'.join([*rows, f'</{root}>', '']).encode())
 
 
+def write_discovery(inventory):
+    # The Express root aliases serve these same 500 leaf files in root scope.
+    # Never advertise the nested organisational index to crawlers.
+    sitemap(PUBLIC / 'sitemap-google.xml',
+            [BASE + 'sitemap-' + pair + '.xml' for pair in inventory.pairs], True)
+    write(PUBLIC / 'robots.txt',
+          f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap-google.xml\n'.encode())
+
+
 def compile_all(inventory):
     baseline = inventory.baseline
     old = {f'{pair}-{mid}-ontario' for pair in baseline['offers'] for mid in baseline['markets']}
@@ -26,7 +35,7 @@ def compile_all(inventory):
     if set(inventory.pairs) != expected or len(expected) != 500:
         raise ValueError('Expected 500 adjective-keyword relationships')
     pairs = [*inventory.pairs, *inventory.extra]
-    leaves, files, seen, fingerprints = [], set(), set(), {}
+    files, seen, fingerprints = set(), set(), {}
     for pair in pairs:
         pages = inventory.batch(pair)
         paths = {p['slug'] for p in pages}
@@ -43,7 +52,6 @@ def compile_all(inventory):
                     raise ValueError('Ineligible sitemap entry ' + page['slug'])
             filename = pair + '.xml'
             files.add(filename)
-            leaves.append(BASE + 'sitemaps/' + filename)
             sitemap(MAPS / filename, [p['url'] for p in pages])
     if len(old) != 5000 or not old <= seen or not inventory.prerender <= seen or len(seen - old) != 48000:
         raise ValueError('Check baseline coverage and prerender inventory')
@@ -55,7 +63,7 @@ def compile_all(inventory):
         sitemap(MAPS / filename, [f'{BASE}sitemaps/{adjective}-{key}.xml'
                                    for key in inventory.services], True)
     sitemap(PUBLIC / 'sitemap.xml', indexes, True)
-    sitemap(PUBLIC / 'sitemap-google.xml', leaves, True)
+    write_discovery(inventory)
     for path in OUTPUT.glob('*.json.gz'):
         if path.name[:-8] not in pairs:
             path.unlink()
@@ -72,16 +80,19 @@ def compile_all(inventory):
     manifest = dict(pairs=pairs, markets=list(inventory.markets), fingerprints=fingerprints,
                     compatibilityOnly=list(inventory.extra))
     write(OUTPUT / 'manifest.json', encode(manifest))
-    print('Routes', len(seen), 'Original', len(old), 'Commercial URLs listed', len(leaves)*100,
+    print('Routes', len(seen), 'Original', len(old), 'Commercial URLs listed', len(expected)*100,
           'Compatibility only', len(inventory.extra)*100, 'XML files', len(files)+2)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--benchmark', action='store_true')
+    parser.add_argument('--discovery-only', action='store_true')
     args = parser.parse_args()
     inv = Inventory()
-    if args.benchmark:
+    if args.discovery_only:
+        write_discovery(inv)
+    elif args.benchmark:
         for count in [1, 10, 50, 500]:
             start = time.perf_counter()
             size = sum(len(gzip.compress(encode(inv.batch(pair)), compresslevel=5, mtime=0))

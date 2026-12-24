@@ -9,6 +9,7 @@
     "build": "node --max-old-space-size=6144 ./node_modules/@angular/cli/bin/ng.js build",
     "postbuild": "node scripts/package-content.mjs",
     "sitemap:check": "node scripts/check-services.mjs --sitemaps",
+    "migration:check": "node scripts/check-services.mjs && python3 scripts/migration-report.py",
     "content:generate": "python3 scripts/compile-services.py",
     "content:benchmark": "python3 scripts/compile-services.py --benchmark",
     "content:audit": "python3 scripts/audit-commercial-content.py",

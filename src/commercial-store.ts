@@ -8,13 +8,13 @@ import type { ServicePage } from './app/site/service-pages';
 function createStore() {
   const release = join(import.meta.dirname, 'commercial');
   const root = existsSync(join(release, 'manifest.json')) ? release : '.generated/commercial';
-  const manifest: { pairs: string[]; markets: string[] } = JSON.parse(
+  const manifest: { pairs: string[]; markets: string[]; compatibilityOnly: string[] } = JSON.parse(
     readFileSync(join(root, 'manifest.json'), 'utf8'),
   );
   const pairs = new Set(manifest.pairs);
   const endings = manifest.markets.map(id => '-' + id + '-ontario').sort((a,b) => b.length-a.length);
   const cache = new Map<string, ServicePage[]>();
-  return (slug: string) => {
+  const lookup = (slug: string) => {
     if (!/^[a-z0-9-]{1,160}-ontario$/.test(slug)) return;
     const ending = endings.find(part => slug.endsWith(part) && pairs.has(slug.slice(0, -part.length)));
     if (!ending) return;
@@ -29,9 +29,16 @@ function createStore() {
     cache.set(pair, pages);
     return pages.find(p => p.slug === slug);
   };
+  const sitemapPairs = new Set(pairs);
+  for (const pair of manifest.compatibilityOnly) sitemapPairs.delete(pair);
+  return { lookup, sitemapPairs };
 }
 
 let store: ReturnType<typeof createStore> | undefined;
 export function lookup(slug: string) {
-  return (store ??= createStore())(slug);
+  return (store ??= createStore()).lookup(slug);
+}
+
+export function isSitemapPair(pair: string) {
+  return (store ??= createStore()).sitemapPairs.has(pair);
 }
