@@ -291,6 +291,16 @@ function fitLines(lines: string[], count: number): string[] {
       section:not(.reading) article:last-child h2 { font-size: 2rem }
       section:not(.reading) article:last-child > div { margin-top: 1rem }
     }
+    /* On short landscape screens the bottom-aligned frame can rise behind the logo. */
+    @media (min-width: 768px) and (max-height: 680px) {
+      section:not(.reading) .story > div { align-items: safe end; padding-top: 6.5rem }
+    }
+    @media (min-width: 768px) and (max-height: 550px) {
+      section:not(.reading) article h2 { font-size: clamp(2rem, 8vh, 2.75rem) }
+      section:not(.reading) article > p { margin-bottom: .5rem }
+      section:not(.reading) article > div { margin-top: .75rem; line-height: 1.4 }
+      section:not(.reading) article > div p { margin-bottom: .5rem }
+    }
     .reading, .reading .story > div > div { min-height: 0 !important }
     .reading .sticky, .reading .story, .reading article {
       position: relative; height: auto; opacity: 1 !important;

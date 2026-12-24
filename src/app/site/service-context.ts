@@ -73,6 +73,8 @@ function applyServiceHead(page: ServicePage) {
       '@id': orgId,
       name: 'Bretta',
       legalName: 'Bretta Etc Ltd.',
+      alternateName: 'Brettaio',
+      logo: 'https://bretta.io/brand/brettaio-960.webp',
       url: 'https://bretta.io/',
     },
   ];

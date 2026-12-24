@@ -107,6 +107,10 @@ button[type='submit']:disabled {
   form {
     grid-template-columns: minmax(0, 1fr);
   }
+  label {
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
   button[type='submit'] {
     width: 100%;
     padding-inline: 12px;

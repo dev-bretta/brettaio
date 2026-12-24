@@ -171,6 +171,10 @@ try {
         await checkInitialScene(tab);
         const hydrated = await preview();
         assert.equal(hydrated.social.filter(([key]) => key.startsWith('og:video')).length, 5);
+        const organization = hydrated.schemas
+          .flatMap((schema) => schema['@graph'] ?? [])
+          .find((item) => item['@type'] === 'Organization');
+        assert.equal(organization?.logo, 'https://bretta.io/brand/brettaio-960.webp', path);
         previews.set(record?.slug, hydrated);
         await assertWidth();
         if (!record) {
