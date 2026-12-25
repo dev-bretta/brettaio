@@ -158,6 +158,14 @@ try {
         assert.deepEqual(await preview(), previews.get(record?.slug));
       };
       const previews = new Map();
+      const checkTunnel = async (open) => {
+        if (id !== 'gratitude') return;
+        await tab.waitForFunction((expected) => {
+          const gl = document.querySelector('canvas').getContext('webgl');
+          const program = gl.getParameter(gl.CURRENT_PROGRAM);
+          return gl.getUniform(program, gl.getUniformLocation(program, 'uFullViewport')) === expected;
+        }, open);
+      };
       let homeHead, before, after;
       for (const record of [null, ...records]) {
         const path = '/' + (record?.slug ?? '');
@@ -169,6 +177,19 @@ try {
           return gl && gl.getParameter(gl.CURRENT_PROGRAM) && !gl.isContextLost();
         });
         await checkInitialScene(tab);
+        const header = await tab.locator('bretta-header nav').evaluate((nav) => {
+          const logo = nav.querySelector('img').getBoundingClientRect();
+          return {
+            background: getComputedStyle(nav, '::before').backgroundImage,
+            top: logo.top,
+            bottom: nav.getBoundingClientRect().bottom - logo.bottom,
+          };
+        });
+        assert.equal(header.background, 'none');
+        if (id === 'gratitude') {
+          assert.ok(header.top >= 6 && Math.abs(header.top - header.bottom) < 1, path);
+          await checkTunnel(false);
+        }
         const hydrated = await preview();
         assert.equal(hydrated.social.filter(([key]) => key.startsWith('og:video')).length, 5);
         const organization = hydrated.schemas
@@ -217,6 +238,14 @@ try {
         await tab.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * 0.8));
         await tab.locator('article button[aria-haspopup=dialog]').click();
         await tab.waitForSelector('dialog[open] bretta-lead-form textarea');
+        await checkTunnel(true);
+        assert.equal(
+          await tab.locator(
+            'bretta-header a:visible, bretta-footer footer:visible, bretta-cta-dock a:visible, bretta-back-to-top button:visible',
+          ).count(),
+          0,
+          path,
+        );
         await assertWidth();
         await tab.waitForSelector('#phone-country');
         if (!record) after = await structure();
@@ -230,6 +259,8 @@ try {
         }
         await tab.keyboard.press('Escape');
         await tab.waitForSelector('dialog[open]', { state: 'detached' });
+        await checkTunnel(false);
+        assert.ok(await tab.locator('bretta-header a').isVisible());
         report.checks.push({ width, id, path });
       }
       await navigate(records[1]);

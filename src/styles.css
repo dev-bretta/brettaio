@@ -11,6 +11,16 @@ html { scroll-padding-top: 5rem }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important }
 }
 
+/* Gratitude's tunnel has a black band covering 9.5% of each edge. */
+bretta-root:has(bretta-gratitude-scroll-experience section:not(.reading)) bretta-header {
+  header { background: black }
+  nav {
+    height: max(60px, 9.5dvh);
+    padding-block: 0;
+  }
+  bretta-retro-logo { width: clamp(84px, 13.5dvh, 184px) }
+}
+
 /* Keep the existing footer over the end of the sticky scene. */
 bretta-root:has(bretta-home) { display: block; position: relative }
 bretta-root:has(bretta-home) bretta-footer {
@@ -30,6 +40,8 @@ bretta-root:has(bretta-home) footer > div { padding-block: 1rem }
 }
 html:has(bretta-contact-dialog) { overscroll-behavior-y: none }
 html:has(bretta-contact-dialog dialog[open]) { overflow: clip; overflow-anchor: none; overscroll-behavior: none; scroll-padding: 0 }
-/* Keep only the dialog's branding and the live canvas visible behind the form. */
-bretta-root:has(dialog[open]) bretta-header { visibility: hidden }
-bretta-home:has(dialog[open]) article { opacity:0 !important }
+/* Keep layout and scroll position intact. The dialog supplies the only tint. */
+bretta-root:has(bretta-contact-dialog dialog[open]) {
+  :is(bretta-header, bretta-footer, bretta-cta-dock, bretta-back-to-top),
+  bretta-scroll-experience-shell .sticky > div { visibility: hidden }
+}

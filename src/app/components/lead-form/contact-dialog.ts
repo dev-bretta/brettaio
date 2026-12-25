@@ -1,8 +1,11 @@
 import {
   Component,
+  afterNextRender,
   afterRenderEffect,
+  computed,
   ElementRef,
   inject,
+  Injector,
   input,
   signal,
   viewChild,
@@ -33,7 +36,7 @@ type DialogState = 'armed' | 'pending' | 'automatic' | 'manual' | 'dismissed' | 
     >
       <aside>
         <p class="story">{{ copy.heading }}</p>
-        @if (state() === 'manual' || state() === 'automatic') {
+        @if (active()) {
           <bretta-retro-logo
             sizes="(max-height: 460px) 76px, (max-width: 899px) 108px, (max-height: 610px) 108px, min(354px, 40vw - 92px)"
           />
@@ -58,7 +61,7 @@ type DialogState = 'armed' | 'pending' | 'automatic' | 'manual' | 'dismissed' | 
           </svg>
         </button>
       </header>
-      <div #body class="content" (focusin)="revealField()">
+      <div #body class="content" (focusin)="onFieldFocus()">
         <h2 id="contact-title">{{ labels.talk }}</h2>
         <p id="contact-description" class="description">{{ labels.description }}</p>
         <bretta-lead-form />
@@ -72,9 +75,11 @@ export class ContactDialog {
   protected readonly labels = labels;
   protected readonly copy = enquiryFor(inject(SERVICE_PAGE, { optional: true }));
   protected readonly state = signal<DialogState>('armed');
+  readonly active = computed(() => this.state() === 'manual' || this.state() === 'automatic');
   protected readonly lead = viewChild.required(LeadForm);
   private readonly panel = viewChild.required<ElementRef<HTMLDialogElement>>('panel');
   private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
+  private readonly injector = inject(Injector);
   private viewportListeners?: AbortController;
   private returnFocus?: HTMLElement;
   private lastWheel = -Infinity;
@@ -114,7 +119,12 @@ export class ContactDialog {
     }
   }
 
-  protected revealField(): void {
+  protected onFieldFocus(): void {
+    // Leaving a required field can insert an error above the new focus target.
+    afterNextRender(() => this.revealField(), { injector: this.injector });
+  }
+
+  private revealField(): void {
     const field = document.activeElement;
     const body = this.body().nativeElement;
     if (!field || !body.contains(field)) return;

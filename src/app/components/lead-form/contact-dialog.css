@@ -1,40 +1,33 @@
 :host {
   --surface: #191625;
-  --well: #0e0d19;
   --text: #fbf8ff;
   --muted: #c8c0d3;
   --hint: #a79eb6;
   --edge: #54495f;
   --highlight: #746383;
   --accent: #ff945f;
-  --ink: #27140f;
   --focus: #ceb5ff;
-  --danger: #ffac9d;
   --card-radius: 30px;
-  --control-radius: 15px;
-  --round: 999px;
   --raised: -3px -4px 12px #b7a4ed12, 9px 16px 40px #05040b99, inset 1px 1px 1px #ffffff16;
   --button: -3px -3px 7px #ffffff0c, 4px 5px 10px #0e0b16b3, inset 1px 1px 1px #ffffff14;
   --recessed: inset 3px 4px 8px #0806108c, inset -1px -1px 3px #b09dc214, 0 1px 1px #ffffff0d;
-  --primary:
-    inset 0 1px 1px #ffe3c6aa, inset 0 -2px 3px #bc411178, 0 6px 12px #0e07159c,
-    0 1px 18px #ff793221;
   --speed: 160ms;
   --pad: clamp(24px, 4vw, 40px);
   --gap: 12px;
 }
 dialog {
+  --clearance: 32px;
   position: fixed;
   inset: auto 0;
   margin: 0 auto;
   top: calc(var(--viewport-top, 0px) + var(--viewport-height, 100dvh) / 2);
   translate: 0 -50%;
-  width: min(68rem, 100% - 2 * max(14px, env(safe-area-inset-left), env(safe-area-inset-right)));
+  width: min(68rem, 100% - 2 * max(32px, env(safe-area-inset-left), env(safe-area-inset-right)));
   max-width: none;
   height: 798px;
   max-height: calc(
     var(--viewport-height, 100dvh) - 2 *
-      max(16px, env(safe-area-inset-top), env(safe-area-inset-bottom))
+      max(var(--clearance), env(safe-area-inset-top), env(safe-area-inset-bottom))
   );
   color-scheme: dark;
   color: var(--text);
@@ -52,7 +45,7 @@ dialog[open] {
   grid-template-rows: auto minmax(0, 1fr);
 }
 dialog::backdrop {
-  background: rgb(7 5 13 / 36%);
+  background: rgb(7 5 13 / 66%);
   touch-action: none;
 }
 header,
@@ -87,7 +80,7 @@ button {
   height: 44px;
   width: 44px;
   border: 1px solid var(--edge);
-  border-radius: var(--round);
+  border-radius: 50%;
   background: linear-gradient(135deg, #43394f, #292434);
   box-shadow: var(--button);
   cursor: pointer;
@@ -135,6 +128,7 @@ h2 {
 }
 @media (max-width: 899px), (max-height: 610px) {
   dialog[open] {
+    --clearance: 16px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);
     height: 984px;
@@ -219,5 +213,24 @@ h2 {
   }
   .description {
     margin-block: 6px 14px;
+  }
+}
+@media (min-width: 900px) and (611px <= height <= 770px) {
+  :host {
+    --gap: 8px;
+    --pad: 32px;
+  }
+  header {
+    padding-block: 10px 0;
+  }
+  h2 {
+    font-size: 38px;
+  }
+  .description {
+    line-height: 1.35;
+    margin-block: 4px 10px;
+  }
+  .content {
+    padding-bottom: 16px;
   }
 }

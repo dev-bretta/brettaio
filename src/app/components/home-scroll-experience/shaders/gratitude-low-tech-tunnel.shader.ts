@@ -3,6 +3,7 @@ export const GRATITUDE_TUNNEL_FRAGMENT_SHADER = `
 
   uniform vec3 iResolution;
   uniform float iTime;
+  uniform bool uFullViewport;
 
   #define PI 3.14159265359
 
@@ -28,7 +29,7 @@ export const GRATITUDE_TUNNEL_FRAGMENT_SHADER = `
     vec2 fragCoord = gl_FragCoord.xy;
     vec2 uv = (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
 
-    if (abs(uv.y) > 0.405) {
+    if (!uFullViewport && abs(uv.y) > 0.405) {
       gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
       return;
     }

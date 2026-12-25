@@ -24,6 +24,11 @@ bretta-root:has(bretta-thank-you) {
     padding-top: env(safe-area-inset-top);
   }
 
+  /* Match the centred max-w-5xl confirmation text, including its safe gutters. */
+  bretta-header nav {
+    max-width: calc(64rem + var(--safe-left) + var(--safe-right));
+  }
+
   bretta-header nav,
   bretta-thank-you,
   bretta-footer footer > div {

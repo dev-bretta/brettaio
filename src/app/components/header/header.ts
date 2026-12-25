@@ -9,7 +9,7 @@ import { BrettaRetroLogo } from '../bretta-logo/bretta-logo';
     <header class="fixed inset-x-0 top-0 z-50 pointer-events-none bg-transparent">
       <nav
         aria-label="Global"
-        class="mx-auto grid max-w-7xl justify-start px-6 py-4 md:p-6 lg:px-8"
+        class="mx-auto flex max-w-7xl items-center px-6 py-4 sm:px-8 md:py-6"
       >
         <a routerLink="/" class="pointer-events-auto -m-1.5 p-1.5">
           <bretta-retro-logo
@@ -30,13 +30,6 @@ import { BrettaRetroLogo } from '../bretta-logo/bretta-logo';
     }
     @media (max-height: 360px) {
       bretta-retro-logo { width: 76px }
-    }
-    /* Keep the white tagline readable over the brightest parts of the shader. */
-    nav::before, a { grid-area: 1 / 1 }
-    nav::before {
-      content: '';
-      margin: -16% -36% -22%;
-      background: radial-gradient(ellipse 50% 48% at 50% 62%, #050310b3 32%, transparent);
     }
     a:focus:not(:focus-visible) { outline: none }
     a:focus-visible { outline: 2px solid #ceb5ff; outline-offset: 3px }
