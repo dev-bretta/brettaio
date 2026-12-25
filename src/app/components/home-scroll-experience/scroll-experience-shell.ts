@@ -6,6 +6,7 @@ import {
   NgZone,
   PLATFORM_ID,
   ViewChild,
+  afterRenderEffect,
   computed,
   inject,
   input,
@@ -417,9 +418,19 @@ export class ScrollExperienceShell implements AfterViewInit {
   private positionLocation: number | null = null;
   private timeLocation: WebGLUniformLocation | null = null;
   private resolutionLocation: WebGLUniformLocation | null = null;
+  private fullViewportLocation: WebGLUniformLocation | null = null;
 
   private renderRequestId: number | null = null;
   private shaderTime = 0;
+
+  constructor() {
+    // The scene is scroll-driven, so opening or dismissing a dialog needs
+    // one redraw of the letterboxed tunnel even when scrollY is unchanged.
+    afterRenderEffect(() => {
+      const active = this.contact.active();
+      if (this.fullViewportLocation) this.renderFrame(active);
+    });
+  }
 
   ngAfterViewInit(): void {
     this.destroyRef.onDestroy(() => {
@@ -604,6 +615,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     this.positionLocation = gl.getAttribLocation(program, 'a_position');
     this.timeLocation = gl.getUniformLocation(program, 'iTime');
     this.resolutionLocation = gl.getUniformLocation(program, 'iResolution');
+    this.fullViewportLocation = gl.getUniformLocation(program, 'uFullViewport');
 
     const onScroll = (): void => {
       if (this.reading()) return;
@@ -726,7 +738,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
 
-  private renderFrame(): void {
+  private renderFrame(fullViewport = this.contact.active()): void {
     const canvas = this.canvasRef?.nativeElement;
     const gl = this.gl;
     const program = this.program;
@@ -760,6 +772,9 @@ export class ScrollExperienceShell implements AfterViewInit {
       gl.uniform3f(this.resolutionLocation, canvas.width, canvas.height, 1.0);
     }
 
+    if (this.fullViewportLocation) {
+      gl.uniform1i(this.fullViewportLocation, fullViewport ? 1 : 0);
+    }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 

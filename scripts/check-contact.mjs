@@ -117,6 +117,10 @@ export async function checkContact(browser, base, london, checkInitialScene) {
         await dialog.locator('#phone-country').waitFor();
         assert.equal(await close.evaluate((el) => el === document.activeElement), true);
         assert.ok(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth));
+        const box = await dialog.boundingBox();
+        assert.ok(Math.abs(box.y * 2 + box.height - height) < 1);
+        assert.ok(Math.abs(box.x * 2 + box.width - width) < 1);
+        if (width >= 900) assert.ok(Math.min(box.x, box.y) >= 32);
       };
       const waitClosed = async () => {
         await tab.locator('dialog').waitFor({ state: 'hidden' });
@@ -318,6 +322,16 @@ export async function checkContact(browser, base, london, checkInitialScene) {
       await tab.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
       await waitOpen();
       assert.equal(await footer.isVisible(), false);
+      // Blurring an empty message inserts a validation error above the CTA.
+      await dialog.locator('#message').focus();
+      await dialog.locator('[type=submit]').focus();
+      await dialog.locator('#error-message').waitFor();
+      await paint();
+      assert.ok(await scroller.evaluate((body) => {
+        const bounds = body.getBoundingClientRect();
+        const button = body.querySelector('[type=submit]').getBoundingClientRect();
+        return button.top >= bounds.top - 1 && button.bottom <= bounds.bottom + 1;
+      }), 'focused CTA must remain visible after validation');
       await dialog.locator('[type=submit]').click();
       await paint();
       assert.equal(await dialog.locator('[aria-invalid=true]').count(), 4);
