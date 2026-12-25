@@ -147,6 +147,15 @@ export async function checkContact(browser, base, london, checkInitialScene) {
       assert.ok(html.includes('application/ld+json'));
       await tab.waitForSelector('bretta-connection-scroll-experience canvas');
       await checkInitialScene(tab);
+      const homeLink = tab.getByRole('link', { name: 'Brettaio — Better Websites Home' });
+      assert.equal(await homeLink.getAttribute('href'), '/');
+      assert.equal(await tab.locator('dialog img').count(), 0);
+      const headerImage = tab.locator('bretta-header img');
+      await headerImage.evaluate((img) => img.decode());
+      assert.equal(
+        await headerImage.evaluate((img) => img.currentSrc),
+        base + '/brand/brettaio-480.webp',
+      );
       assert.ok(
         await tab
           .locator('canvas')
@@ -188,6 +197,8 @@ export async function checkContact(browser, base, london, checkInitialScene) {
       } else await gesture(100, width / 2, height / 2);
       await waitOpen();
       assert.equal(await footer.isVisible(), false);
+      assert.equal(await headerImage.isVisible(), false);
+      await dialog.locator('aside img').evaluate((img) => img.decode());
       const end = await tab.evaluate(() => scrollY);
       await tab.waitForSelector('.challenge > div');
       assert.equal(await tab.locator('#contact-title').innerText(), 'Talk to Bretta');
@@ -205,17 +216,17 @@ export async function checkContact(browser, base, london, checkInitialScene) {
         assert.equal((await dialog.locator('[for=message]').textContent()).trim(), record.brief);
       }
       const scroller = dialog.locator('.content');
-      if (width >= 768)
+      if (width >= 768 || (width === 430 && (!record || record === london)))
         assert.ok(
           await scroller.evaluate((node) => node.scrollHeight <= node.clientHeight),
-          'desktop fit',
+          'callback form fit at ' + width,
         );
       const geometry = () =>
         dialog.evaluate((el) => {
           const r = el.getBoundingClientRect(),
             panel = el.querySelector('aside'),
             p = panel.getBoundingClientRect(),
-            b = panel.querySelector('.signature').getBoundingClientRect();
+            b = panel.querySelector('img').getBoundingClientRect();
           return [
             r.height,
             b.width,
@@ -228,14 +239,17 @@ export async function checkContact(browser, base, london, checkInitialScene) {
           ];
         });
       const initialGeometry = await geometry();
+      const [, w, h, left, right, bottom, gap, padding] = initialGeometry;
+      assert.ok(Math.abs(w / h - 480 / 259) < 0.001, JSON.stringify(initialGeometry));
       if (width >= 900) {
-        const [, w, h, left, right, bottom, gap, padding] = initialGeometry;
         assert.equal(padding, '40px');
         assert.ok(
-          Math.abs(w / h - 300 / 350) < 0.001 && Math.min(left, right, bottom) >= 40 && gap >= 8,
+          Math.abs(left - right) < 1 && Math.min(left, right, bottom) >= 40 && gap >= 8,
           JSON.stringify(initialGeometry),
         );
         if (record === london) console.log('Artwork', width, initialGeometry);
+      } else {
+        assert.ok(left >= 16 && right >= 72 && bottom >= 8, JSON.stringify(initialGeometry));
       }
       assert.deepEqual(
         await dialog
@@ -273,6 +287,7 @@ export async function checkContact(browser, base, london, checkInitialScene) {
       }
       await gesture(-100);
       await waitClosed();
+      assert.ok(await headerImage.isVisible());
       await tab.waitForFunction(
         () => document.activeElement === document.querySelector('article button'),
       );

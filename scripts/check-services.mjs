@@ -6,6 +6,7 @@ import { once } from 'node:events';
 import { gunzipSync } from 'node:zlib';
 import { parse } from 'parse5';
 import { reqHandler } from '../dist/brettaio/server/server.mjs';
+import { checkRedirects } from './check-migration.mjs';
 
 import { execFileSync } from 'node:child_process';
 import { availableParallelism } from 'node:os';
@@ -47,6 +48,7 @@ async function structure(path, page) {
   assert.ok(html.includes('rel="canonical" href="https://bretta.io' + path + '"'), path);
   assert.doesNotMatch(html, /BreadcrumbList|bretta-catalogue|href="\/(services|locations)/);
   const tags = [];
+  const icons = [];
   const articles = [];
   const meta = {};
   const headings = [];
@@ -55,6 +57,13 @@ async function structure(path, page) {
   const text = (node) =>
     node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join(' ');
   function visit(node, inHead = false) {
+    if (node.tagName === 'link') {
+      const { rel, href, sizes, type } = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
+      if (['icon', 'apple-touch-icon', 'manifest'].includes(rel)) {
+        assert.ok(inHead && /\?v=[\w.-]+$/.test(href), path + ' unversioned or misplaced ' + rel);
+        icons.push([rel, href.split('?')[0], sizes, type]);
+      }
+    }
     if (node.tagName === 'meta') {
       const attrs = Object.fromEntries(node.attrs.map((a) => [a.name, a.value]));
       const key = attrs.name ?? attrs.property;
@@ -78,6 +87,12 @@ async function structure(path, page) {
     if (node.tagName) tags.push('/');
   }
   visit(parse(html));
+  assert.deepEqual(icons, [
+    ['icon', '/favicon.ico', '16x16 32x32 48x48', undefined],
+    ['apple-touch-icon', '/apple-touch-icon.png', '180x180', undefined],
+    ['icon', '/favicon.svg', 'any', 'image/svg+xml'],
+    ['manifest', '/site.webmanifest', undefined, undefined],
+  ], path);
   assert.equal(tags.filter((t) => t.startsWith('bretta-home:')).length, 1);
   assert.equal(tags.filter((t) => t.startsWith('article:')).length, 5);
   for (const [property, value] of Object.entries(preview))
@@ -132,7 +147,7 @@ async function retiredChecks() {
   ];
   assert.equal(retired.length, 122);
   for (const path of [
-    ...retired,
+    ...retired.flatMap((path) => [path, path + '/']),
     '/services/compare',
     '/compare-ontario',
     '/api/commercial/services-web-development-ontario',
@@ -164,7 +179,7 @@ async function validate() {
   const audit = JSON.parse(
     execFileSync('python3', ['scripts/check-sitemaps.py'], { encoding: 'utf8' }),
   );
-  for (const file of [...audit.files, 'robots.txt']) {
+  for (const file of [...audit.files, ...Object.keys(audit.googleAliases), 'robots.txt']) {
     const res = await fetch(base + '/' + file, { redirect: 'manual' });
     assert.equal(res.status, 200, file);
     assert.match(
@@ -172,11 +187,13 @@ async function validate() {
       file.endsWith('.xml') ? /^(application|text)\/xml\b/ : /^text\/plain\b/,
       file,
     );
-    assert.equal(await res.text(), read(dist + 'browser/' + file), file);
+    if (file === 'robots.txt') assert.equal(res.headers.get('cache-control'), 'no-store');
+    assert.equal(await res.text(), read(dist + 'browser/' + (audit.googleAliases[file] ?? file)), file);
   }
   assert.equal(offers.length * markets.length, 5000);
   assert.ok(offers.every((pair) => manifest.pairs.includes(pair)));
   await retiredChecks();
+  const redirects = await checkRedirects(base, manifest);
   const n = Math.min(6, availableParallelism());
   console.log('Validating', manifest.pairs.length * markets.length, 'rendered routes with', n, 'workers');
   const tasks = Array.from(
@@ -204,6 +221,7 @@ async function validate() {
     validated,
     original: 5000,
     retired404: 122,
+    redirects,
     frames: validated * 5,
     workers: n,
     passed: true,

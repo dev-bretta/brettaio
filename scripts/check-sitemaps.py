@@ -73,7 +73,10 @@ for index in entries('sitemap.xml', adjectives, True):
             slugs.add(slug)
         require(slugs == {f'{pair}-{mid}-ontario' for mid in inv.markets}, pair)
         entries(leaf, slugs)
-entries('sitemap-google.xml', leaves, True)
+aliases = {'sitemap-' + pair + '.xml': leaf for leaf, pair in leaves.items()}
+entries('sitemap-google.xml', aliases, True)
+require(len(aliases) == len(leaves) and all('/' not in a for a in aliases),
+        'Google child maps must cover root URLs')
 require(len(seen) == 50000 and len(leaves) == 500 and len(files) == 522, 'Wrong inventory')
 for folder in (browser, public):
     maps = {p.relative_to(folder).as_posix() for p in (folder / 'sitemaps').rglob('*.xml')}
@@ -82,7 +85,7 @@ for folder in (browser, public):
     lines = (folder / 'robots.txt').read_text().splitlines()
     require([s for s in lines if s.lower().startswith('sitemap:')] ==
             ['Sitemap: ' + BASE + 'sitemap-google.xml'], 'robots.txt')
-print(json.dumps(dict(files=sorted(files), rootReferences=len(adjectives), adjectiveIndexes=len(adjectives),
+print(json.dumps(dict(files=sorted(files), googleAliases=aliases, rootReferences=len(adjectives), adjectiveIndexes=len(adjectives),
                       keywordsPerAdjective=len(inv.services), commercialSitemaps=len(leaves),
                       geographicUrlsPerMap=len(inv.markets), uniqueUrls=len(seen),
                       directGoogleReferences=len(leaves), nestedGoogleReferences=0,

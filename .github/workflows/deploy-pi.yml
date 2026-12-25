@@ -99,4 +99,13 @@ jobs:
           systemctl is-active brettaio-web
           curl -I http://127.0.0.1:4100
 
+          # A stale CDN response can outlive a successful origin deployment.
+          for file in robots.txt sitemap-google.xml; do
+            expected="$DEPLOY_DIR/browser/$file"
+            curl -fsS --max-time 15 "http://127.0.0.1:4100/$file" | cmp - "$expected"
+            if ! curl -fsS --max-time 15 "https://bretta.io/$file" | cmp -s - "$expected"; then
+              echo "::warning::Public /$file differs from the verified release or is unreachable. Check Cloudflare and purge only the stale URL."
+            fi
+          done
+
           echo "bretta.io artifact deploy complete."

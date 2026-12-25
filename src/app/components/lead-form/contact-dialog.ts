@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { SERVICE_PAGE } from '../../site/service-context';
+import { BrettaRetroLogo } from '../bretta-logo/bretta-logo';
 import { enquiryFor, labels } from './enquiry';
 import { LeadForm } from './lead-form';
 
@@ -15,7 +16,7 @@ type DialogState = 'armed' | 'pending' | 'automatic' | 'manual' | 'dismissed' | 
 
 @Component({
   selector: 'bretta-contact-dialog',
-  imports: [LeadForm],
+  imports: [BrettaRetroLogo, LeadForm],
   host: {
     '[class.before-footer]': "!reading() && state() !== 'dismissed'",
     '(window:wheel)': 'wheel($event)',
@@ -31,9 +32,12 @@ type DialogState = 'armed' | 'pending' | 'automatic' | 'manual' | 'dismissed' | 
       (cancel)="cancel($event)"
     >
       <aside>
-        <div class="wordmark"><b aria-hidden="true">B</b> bretta.io</div>
         <p class="story">{{ copy.heading }}</p>
-        <div class="signature" aria-hidden="true"><i></i></div>
+        @if (state() === 'manual' || state() === 'automatic') {
+          <bretta-retro-logo
+            sizes="(max-height: 460px) 76px, (max-width: 899px) 108px, (max-height: 610px) 108px, min(354px, 40vw - 92px)"
+          />
+        }
       </aside>
       <header>
         <p>{{ copy.eyebrow }}</p>

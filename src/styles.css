@@ -30,5 +30,6 @@ bretta-root:has(bretta-home) footer > div { padding-block: 1rem }
 }
 html:has(bretta-contact-dialog) { overscroll-behavior-y: none }
 html:has(bretta-contact-dialog dialog[open]) { overflow: clip; overflow-anchor: none; overscroll-behavior: none; scroll-padding: 0 }
-/* The signature aperture reveals the existing live canvas without the story lettering. */
+/* Keep only the dialog's branding and the live canvas visible behind the form. */
+bretta-root:has(dialog[open]) bretta-header { visibility: hidden }
 bretta-home:has(dialog[open]) article { opacity:0 !important }

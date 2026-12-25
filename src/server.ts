@@ -8,7 +8,8 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
-import { lookup } from './commercial-store';
+import { isSitemapPair, lookup } from './commercial-store';
+import redirects from './legacy-redirects.json';
 import { attributionFields } from './app/site/service-pages';
 import { discoveryFiles } from './discovery';
 import { createTransport } from 'nodemailer';
@@ -25,6 +26,7 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+const legacyDestinations = new Map(redirects.map(({ from, to }) => ['/' + from, to]));
 
 const BLOCKLIST_FILE =
   process.env['BRETTAIO_BLOCKLIST_FILE'] ||
@@ -624,11 +626,26 @@ app.get('/api/commercial/:slug', (req, res) => {
   return res.json(page);
 });
 
+// Root-level Google sitemap URLs share the organisational files. A child
+// sitemap under /sitemaps/ alone cannot cover root URLs via robots discovery.
+app.get(/^\/sitemap-([a-z0-9-]+)\.xml$/, (req, res, next) => {
+  const pair = req.params[0];
+  if (!isSitemapPair(pair)) return next();
+  res.set('Cache-Control', 'public, max-age=300, must-revalidate');
+  res.sendFile(join(browserDistFolder, 'sitemaps', pair + '.xml'));
+});
+
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
     setHeaders(response, file) {
-      if (/\.(xml|json|html|txt|webmanifest)$/.test(file)) response.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+      // Browsers may also request the bare favicon without the version in the HTML.
+      if (/^\/favicon\.(ico|svg)$/.test(response.req.url ?? '')) {
+        response.setHeader('Cache-Control', 'no-cache');
+        return;
+      }
+      if (file === join(browserDistFolder, 'robots.txt')) response.setHeader('Cache-Control', 'no-store');
+      else if (/\.(xml|json|html|txt|webmanifest)$/.test(file)) response.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
     },
     index: false,
     redirect: false,
@@ -638,6 +655,14 @@ app.use(
 app.use((req, res, next) => {
   const path = req.path.replace(/\/$/, '');
   if (path && path !== '/thank-you' && !/^\/restaurants\/[^/]+$/.test(path) && !lookup(path.slice(1))) {
+    // Current routes always win. A target must itself be a live commercial
+    // record, never a second redirect or a URL supplied in the request.
+    const target = legacyDestinations.get(path);
+    if (target && (req.method === 'GET' || req.method === 'HEAD') && lookup(target)) {
+      const query = req.originalUrl.indexOf('?');
+      res.redirect(301, '/' + target + (query < 0 ? '' : req.originalUrl.slice(query)));
+      return;
+    }
     res.status(404).type('text/plain').send('Not found');
     return;
   }
