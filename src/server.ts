@@ -626,6 +626,13 @@ app.get('/api/commercial/:slug', (req, res) => {
   return res.json(page);
 });
 
+// A standalone, non-indexed Search Console pilot. Keep it outside both
+// published sitemap indexes and robots.txt during the controlled experiment.
+app.get('/sitemap-google-pilot.xml', (_req, res) => {
+  res.set('Cache-Control', 'public, max-age=300, must-revalidate');
+  res.type('application/xml').sendFile(join(browserDistFolder, 'sitemap-google-pilot.xml'));
+});
+
 // Root-level Google sitemap URLs share the organisational files. A child
 // sitemap under /sitemaps/ alone cannot cover root URLs via robots discovery.
 app.get(/^\/sitemap-([a-z0-9-]+)\.xml$/, (req, res, next) => {
