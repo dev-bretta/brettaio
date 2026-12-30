@@ -81,7 +81,11 @@ require(len(seen) == 50000 and len(leaves) == 500 and len(files) == 522, 'Wrong 
 for folder in (browser, public):
     maps = {p.relative_to(folder).as_posix() for p in (folder / 'sitemaps').rglob('*.xml')}
     maps.update(p.name for p in folder.glob('*.xml'))
-    require(files == maps, 'Orphaned or missing XML ' + str(files ^ maps))
+    # The pilot is validated separately and stays outside both published indexes.
+    pilot = 'sitemap-google-pilot.xml'
+    require((ROOT / 'public' / pilot).is_file(), 'Missing standalone pilot')
+    require((browser / pilot).read_bytes() == (public / pilot).read_bytes(), 'Stale pilot build')
+    require(files <= maps and maps - files == {pilot}, 'Unexpected XML ' + str(maps - files))
     lines = (folder / 'robots.txt').read_text().splitlines()
     require([s for s in lines if s.lower().startswith('sitemap:')] ==
             ['Sitemap: ' + BASE + 'sitemap-google.xml'], 'robots.txt')
