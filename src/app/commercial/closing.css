@@ -1,9 +1,9 @@
 #pricing {
-  height: 450dvh;
+  height: calc(450dvh + var(--price-read, 0px));
   display: grid;
   place-items: center;
   position: relative;
-  padding-top: 350dvh;
+  padding-top: calc(350dvh + var(--price-read, 0px));
 }
 .closing {
   text-align: center;
@@ -38,4 +38,9 @@
     font-size: 0.9rem;
     margin-right: 1rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pricing {height:auto;padding:5rem 0 12rem}
+  .closing {opacity:1}
 }

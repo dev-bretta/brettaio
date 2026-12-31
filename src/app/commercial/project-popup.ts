@@ -27,9 +27,7 @@ import { PricingExperienceCoordinator } from './pricing-experience.coordinator';
           }
           <nav aria-label="Project links">
             @if (p.website) {
-              <a [href]="p.website" rel="noreferrer nofollow" target="_blank"
-                >Visit website ↗</a
-              >
+              <a [href]="p.website">Visit website ↗</a>
             } @else if (p.demo || p.id === 'restaurant-menu-development') {
               <a [href]="p.demo || '/restaurants/jimbos-pub#menu'"
                 >{{ p.demo ? 'Visit restaurant' : 'Explore menu' }} ↗</a

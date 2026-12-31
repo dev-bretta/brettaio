@@ -17,7 +17,7 @@ NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 LEGACY = 'sitemap-google-legacy.xml'
 PRIMARY = 'sitemap-google.xml'
 FLAG = BASE + 'affordable-web-development-london-ontario'
-CORE = [BASE]  # Work is review-only. No new restaurant or confirmation page submissions approved.
+CORE = [BASE, BASE + 'work/bretta-io']
 
 
 def xml(locations, index=False):

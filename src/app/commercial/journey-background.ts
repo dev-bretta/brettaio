@@ -73,7 +73,10 @@ export function journeyBackground() {
       kind === 'pricing' ? 'bretta-pricing dialog' : 'bretta-contact-dialog dialog',
     );
     if (!panel) return;
-    if (canvas.nextElementSibling !== panel) panel.before(canvas);
+    const closing = passage === -1 ? document.querySelector('bretta-work #pricing') : null;
+    canvas.classList.toggle('closing-background', !!closing);
+    if (closing) closing.prepend(canvas);
+    else if (canvas.nextElementSibling !== panel) panel.before(canvas);
     canvas.style.opacity = String(Math.min(1, p * 3.3));
     draw ??= create();
     time = passage ? 8.05 + passage * 0.42 : 6.8 + p * 1.25;

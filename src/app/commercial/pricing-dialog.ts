@@ -82,7 +82,12 @@ import type { PricingTierId } from './pricing.types';
         <button (click)="discuss()">Request a custom solution ↗</button>
       </div>
     </div>
-  </dialog>`,
+  </dialog>
+  @if (flow.motion.scene() && flow.motion.phase() !== 'interactive') {
+    <button class="motion-close" type="button"
+      [attr.aria-label]="flow.motion.scene() === 'pricing' ? 'Close pricing' : 'Close contact'"
+      (click)="flow.motion.interrupt()">✕</button>
+  }`,
   styleUrl: './pricing-dialog.css',
 })
 export class PricingDialog {
@@ -111,7 +116,7 @@ export class PricingDialog {
         if (!this.flow.canOpen()) return;
         motion.launch('pricing', () => {
           if (this.flow.openManually()) this.open(trigger);
-        });
+        }, trigger);
       };
       destroy.onDestroy(() => {
         motion.finishPricing = undefined;
@@ -131,7 +136,7 @@ export class PricingDialog {
     this.flow.motion.interactive('pricing');
     if (this.flow.motion.automatic()) dialog.show();
     else dialog.showModal();
-    dialog.scrollTop = 0;
+    if (!this.flow.motion.automatic()) dialog.scrollTop = 0;
   }
   protected close() {
     this.panel().nativeElement.close();

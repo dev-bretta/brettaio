@@ -274,3 +274,43 @@ body[data-journey] bretta-contact-dialog dialog:not(:modal) header {
 body[data-journey] bretta-pricing dialog:not(:modal) {
   touch-action: pan-y;
 }
+
+[data-project='bretta-io'] {
+  --base: #141023;
+  --surface: #302143;
+  --accent: #ffaf72;
+}
+html:has(body[data-manual-journey]) {overflow: clip; scrollbar-gutter: stable}
+body:not([data-journey='pricing']) bretta-pricing dialog:not([open]) {
+  display:flex;
+  visibility:hidden;
+  pointer-events:none;
+}
+body[data-journey='pricing'] bretta-pricing dialog:not(:modal) {
+  overflow:hidden;
+  overscroll-behavior:auto;
+  overflow-anchor:none;
+}
+body[data-journey] :is(bretta-contact-dialog dialog:not([open]) header button, bretta-pricing dialog:not([open]) .close),
+body[data-passage] bretta-pricing .close {visibility:hidden}
+bretta-pricing .motion-close {
+  position:fixed;
+  z-index:150;
+  right:max(5vw,env(safe-area-inset-right));
+  top:max(16px,env(safe-area-inset-top));
+  width:48px;
+  height:48px;
+  padding:0;
+  background:#332a44;
+  color:white;
+  border-radius:20px;
+  border:1px solid #fff5;
+  touch-action:manipulation;
+}
+bretta-pricing .motion-close:focus-visible {outline:3px solid #ffcc9c}
+bretta-contact-dialog dialog[open] header {position:relative;z-index:2}
+bretta-contact-dialog dialog[open] header button {touch-action:manipulation;position:relative}
+bretta-work .journey-background.closing-background {
+  position:absolute; inset:auto 0 0; z-index:0;
+}
+bretta-work .closing {position:relative;z-index:1}

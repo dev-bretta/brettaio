@@ -32,8 +32,8 @@
           <a class="button" [href]="demo">Visit restaurant website ↗</a>
           <a class="button" [href]="demo + '#menu'">Explore menu ↓</a>
         } @else if (project?.website; as website) {
-          <a class="button" [href]="website" rel="noreferrer nofollow" target="_blank"
-            >Visit website ↗</a
+          <a class="button" [href]="website"
+            >Visit Bretta.io ↗</a
           >
         }
       </div>
@@ -55,15 +55,23 @@
         </div>
         <p>{{ p.story }}</p>
       </section>
+      @if (p.coverage; as coverage) {
+        <section class="coverage">
+          <div><b>{{coverage.keywords}}</b>{{p.id === 'bretta-io' ? 'Keyword groups' : p.id === 'enzo-concrete' ? 'Service groups' : 'Keywords'}}</div>
+          <div><b>{{coverage.locations}}</b>{{p.id === 'bretta-io' ? 'Markets' : 'Locations'}}</div>
+          <div><b>{{coverage.pages.toLocaleString('en-US')}}</b>{{coverage.label}}</div>
+          <p>{{coverage.note}}</p>
+        </section>
+      }
       <section class="detail" aria-label="Project details">
         <picture>
-          <source media="(max-width: 720px)" [srcset]="'/work-media/' + p.detail + '-small.webp'" />
-          <img [src]="'/work-media/' + p.detail + '.webp'" [alt]="p.detailAlt" loading="lazy" />
+          <source media="(max-width: 720px)" [srcset]="p.id === 'bretta-io' ? '/qualified-640.webp' : '/work-media/' + p.detail + '-small.webp'" />
+          <img [src]="p.id === 'bretta-io' ? '/qualified-1024.webp' : '/work-media/' + p.detail + '.webp'" [alt]="p.detailAlt" loading="lazy" />
         </picture>
-        <div>
+        <div class="capabilities">
           @for (item of p.evidence; track item[0]) {
-            <h3>{{ item[0] }}</h3>
-            <p>{{ item[1] }}</p>
+            <section><h3>{{ item[0] }}</h3>
+            <p>{{ item[1] }}</p></section>
           }
           @if (p.demo) {
             <a class="button" [href]="p.demo + '#menu'"
@@ -126,68 +134,8 @@
           >
         </section>
       }
-    } @else {
-      <nav class="related" aria-label="Website planning"><a [href]="london">What does a London website cost? ↗</a></nav>
-      <div class="grid-work">
-        @for (item of projects; track item.id) {
-          <bretta-project-card
-            [attr.data-project]="item.id"
-            [class.featured]="$first"
-            [project]="item"
-          />
-        }
-      </div>
     }
   </div>
-  <section id="pricing" #pricing class="pricing-strip">
-    <div class="wrap">
-      <small>Managed services</small>
-      <h2>What would it take for your business?</h2>
-      <p>
-        I can look after your website, connect enquiries to your existing tools and report on the
-        work people ask for.
-      </p>
-      <button class="button" #plans (click)="flow.showPricing?.(plans)" aria-haspopup="dialog">
-        Compare pricing ↗
-      </button>
-    </div>
-  </section>
-  <div class="wrap">
-    @if (project) {
-      <nav class="related" aria-label="Related work and services">
-        <small>Bretta services</small>
-        @for (service of services; track service.slug) {
-          <a [href]="'/' + service.slug">{{ service.title }} ↗</a>
-        }
-      </nav>
-      <div class="grid-work">
-        @for (item of related; track item.id) {
-          <bretta-project-card [attr.data-project]="item.id" [project]="item" />
-        }
-      </div>
-    }
-    <section class="custom">
-      <small>Other ways to work together</small>
-      <h2>Something more specific?</h2>
-      <p>
-        Bring a difficult handoff, a spreadsheet you keep rebuilding or a process you want to learn.
-        We can design a solution or work through it together.
-      </p>
-      <div class="actions">
-        <button class="button" #custom (click)="ask(custom, 'custom-concept')">
-          Request a custom solution
-        </button>
-        <button class="button" #learn (click)="ask(learn, 'education-mentoring')">
-          Education and mentoring
-        </button>
-      </div>
-    </section>
-    <section id="contact" #ending class="outro">
-      <h2>Tell me about your project.</h2>
-      <button class="button" #trigger aria-haspopup="dialog" (click)="contact.open(trigger)">
-        Request a callback ↗
-      </button>
-    </section>
-  </div>
-  <bretta-contact-dialog #contact [reading]="true" />
 </article>
+<bretta-insert [mosaic]="!project" [work]="true" />
+<bretta-contact-dialog [reading]="true" />

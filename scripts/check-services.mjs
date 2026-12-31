@@ -95,14 +95,11 @@ async function structure(path, page) {
       }
       collect(node);
       const projects = links.filter(href => href?.startsWith('/work/'));
-      assert.ok(links.includes('/work') && projects.length && projects.length <= 5, path);
+      assert.ok(links.includes('/work') && projects.length && projects.length <= 6, path);
       assert.equal(new Set(projects).size, projects.length, path);
-      if (!page || london) assert.equal(projects.length, 5, path);
-      if (!page) assert.ok(links.includes('/' + flagship.slug), path);
-      if (london) {
-        assert.equal(projects[0], '/work/enzo-concrete');
-        assert.ok(links.includes('/local-seo-london-ontario') && links.includes('/affordable-workflow-automation-london-ontario'));
-      }
+      if (!page || london) assert.equal(projects.length, 6, path);
+      assert.ok(links.every(href => !href?.endsWith('-ontario')), path);
+      if (london) assert.equal(projects[0], '/work/enzo-concrete');
       assert.ok(text(node).includes('What would you like to build?'), path);
       return;
     }
@@ -169,11 +166,13 @@ async function retiredChecks() {
     assert.doesNotMatch(await res.text(), /og:video|brettaio\.MP4/i, path);
   }
   assert.equal((await fetch(base + '/review')).status, 404);
-  for (const slug of ['', '/enzo-concrete', '/browning-build-group', '/jimbos-pub', '/scores-original-sports-grill', '/restaurant-menu-development']) {
+  for (const slug of ['', '/bretta-io', '/enzo-concrete', '/browning-build-group', '/jimbos-pub', '/scores-original-sports-grill', '/restaurant-menu-development']) {
     const response = await fetch(base + '/work' + slug);
     assert.equal(response.status, 200, slug);
     const body = await response.text();
     assert.ok(body.includes('rel="canonical" href="https://bretta.io/work' + slug + '"'), slug);
+    assert.doesNotMatch(body, /<a\b[^>]*href="\/[^"]+-ontario"/i);
+    if (!slug) assert.equal((body.match(/class="tile"/g) ?? []).length, 6);
     assert.doesNotMatch(body, /Local review|bretta-gallery|bbg\.bretta\.io|noindex/i);
   }
   const services = new Set(
