@@ -1,3 +1,4 @@
+import { flagship } from '../../site/london-links';
 import {
   AfterViewInit,
   Component,
@@ -360,7 +361,8 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     return frames.map((frame, index) => {
       const copy = this.page?.frames[index];
-      if (copy) {
+      if (copy && this.page?.slug === flagship) frame = { ...frame, ...copy };
+      else if (copy) {
         frame = {
           ...frame,
           eyebrow: copy.eyebrow || frame.eyebrow,

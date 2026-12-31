@@ -1,3 +1,4 @@
+import editorial from './app/site/london-web.json';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -27,7 +28,8 @@ function createStore() {
     }
     cache.delete(pair);
     cache.set(pair, pages);
-    return pages.find(p => p.slug === slug);
+    const page=pages.find(p=>p.slug===slug);
+    return page && slug===editorial.slug ? {...page,...editorial} : page;
   };
   const sitemapPairs = new Set(pairs);
   for (const pair of manifest.compatibilityOnly) sitemapPairs.delete(pair);

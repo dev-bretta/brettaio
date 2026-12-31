@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 pilot = ROOT / 'public/sitemap-google-pilot.xml'
-index = ET.parse(ROOT / 'public/sitemap-google.xml').getroot()
+index = ET.parse(ROOT / 'public/sitemap-google-legacy.xml').getroot()
 current = {row.find(f'{NS}loc').text for row in index.findall(f'{NS}sitemap')}
 excluded = {
     'https://bretta.io/sitemap-affordable-' + name + '.xml' for name in [

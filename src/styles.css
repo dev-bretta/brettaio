@@ -45,3 +45,15 @@ bretta-root:has(bretta-contact-dialog dialog[open]) {
   :is(bretta-header, bretta-footer, bretta-cta-dock, bretta-back-to-top),
   bretta-scroll-experience-shell .sticky > div { visibility: hidden }
 }
+
+/* A readable document when the animated shell has no scripting engine. */
+@media (scripting: none) {
+  bretta-scroll-experience-shell {
+    section, .sticky, .story, .story > div > div, .interlude {min-height:0!important;height:auto!important;position:relative!important;padding-block:0!important}
+    canvas,.sticky > div:not(.story),#pricing,button {display:none!important}
+    .story > div {display:block!important;padding-block:9rem 3rem!important}
+    .story article {position:relative!important;margin-block-end:3rem}
+    .story article,.story article > div {opacity:1!important;filter:none!important;transform:none!important;pointer-events:auto!important}
+  }
+  bretta-root:has(bretta-contact-dialog.before-footer) bretta-footer {visibility:visible}
+}

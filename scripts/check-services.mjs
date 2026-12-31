@@ -1,3 +1,4 @@
+import flagship from '../src/app/site/london-web.json' with {type:'json'};
 // Run after npm run build. Compare rendered markup independently of Angular transfer state.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -46,7 +47,10 @@ async function structure(path, page) {
   const html = await response.text();
   assert.ok(Buffer.byteLength(html) < 1_000_000, path);
   assert.ok(html.includes('rel="canonical" href="https://bretta.io' + path + '"'), path);
-  assert.doesNotMatch(html, /BreadcrumbList|bretta-catalogue|href="\/(services|locations)/);
+  const london=page?.slug===flagship.slug;
+  if(london) page={...page,...flagship};
+  else assert.doesNotMatch(html,/BreadcrumbList/);
+  assert.doesNotMatch(html, /bretta-catalogue|href="\/(services|locations)/);
   const tags = [];
   const icons = [];
   const articles = [];
@@ -81,6 +85,11 @@ async function structure(path, page) {
       schemas.push(JSON.parse(text(node)));
     if (node.tagName === 'article') articles.push(node);
     if (node.tagName === 'script' || node.tagName === 'style') return;
+    // Compare the common structure separately from the small London link pilot.
+    if(node.tagName==='nav' && node.attrs.some(a=>a.name==='aria-label'&&a.value==='Planning a website in London')){
+      assert.ok(['/', '/'+flagship.slug,'/local-seo-london-ontario','/affordable-workflow-automation-london-ontario'].includes(path));
+      return;
+    }
     if (node.tagName)
       tags.push(node.tagName + ':' + (node.attrs.find((a) => a.name === 'class')?.value ?? ''));
     for (const child of node.childNodes ?? []) visit(child, inHead || node.tagName === 'head');
@@ -112,6 +121,11 @@ async function structure(path, page) {
     assert.ok(meta['og:image:alt'].includes(page.name), path);
     assert.equal(meta.description, page.description, path);
     const service = schemas.flatMap((s) => s['@graph'] ?? []).find((s) => s['@type'] === 'Service');
+    if(london){
+      const crumbs=schemas.flatMap(s=>s['@graph']??[]).find(s=>s['@type']==='BreadcrumbList');
+      assert.deepEqual(crumbs?.itemListElement.map(i=>i.item),['https://bretta.io/',page.url]);
+      assert.equal(service?.provider['@id'],'https://bretta.io/#organization');
+    }
     assert.equal(service?.url, page.url, path);
     assert.equal(service.serviceType, page.service, path);
     assert.equal(service.areaServed.name, page.city + ', Ontario, Canada', path);
@@ -169,7 +183,11 @@ async function checkPairs(pairs) {
       const slug = pair + '-' + city + '-ontario';
       const page = pages.get(slug);
       assert.ok(page && page.indexable && page.url === 'https://bretta.io/' + slug, slug);
-      assert.deepEqual(await structure('/' + slug, page), home, slug);
+      const actual = await structure('/' + slug, page);
+      if(slug===flagship.slug){
+        // The edited route uses a single complete heading per frame.
+        assert.equal(actual.filter(t=>t.startsWith('h2:')).length,6);
+      }else assert.deepEqual(actual,home,slug);
       count++;
     }
   }
