@@ -1,0 +1,129 @@
+.paper {
+  background: var(--cream);
+  color: var(--ink);
+  position: relative;
+}
+.paper:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  background: linear-gradient(100deg, var(--accent), var(--base));
+}
+.paper small {
+  color: var(--ink);
+}
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  flex: 1;
+  min-width: 0;
+}
+select,
+input {
+  width: 100%;
+  min-height: 50px;
+  background: #fff9;
+  border: 1px solid #35271755;
+  border-radius: 20px;
+  padding: 0 14px;
+  font: 1rem system-ui;
+  display: block;
+  margin-top: 5px;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.categories button {
+  border-radius: 20px;
+  min-height: 48px;
+  border: 1px solid #35271755;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.93rem;
+}
+.categories button[aria-pressed='true'] {
+  background: var(--base);
+  color: white;
+}
+.course {
+  margin: 2.6rem 0;
+}
+.course > p {
+  margin-bottom: 1rem;
+}
+.dishes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5%;
+}
+.dish {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  text-align: left;
+  border-top: 1px solid #35271740;
+  font-weight: 650;
+  gap: 8px;
+  min-height: 56px;
+  padding: 16px 0;
+}
+.dish:hover {
+  background: #ffffff8c;
+}
+.dish strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.dish em {
+  font-size: 0.92rem;
+  font-style: normal;
+  font-weight: 400;
+  display: block;
+  margin-top: 4px;
+}
+dialog {
+  margin: auto;
+  width: min(92%, 520px);
+  max-height: 86dvh;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--cream);
+  box-shadow: var(--raised-control);
+}
+dialog::backdrop {
+  background: #070710bd;
+  backdrop-filter: blur(8px);
+}
+.close {
+  float: right;
+  width: 48px;
+}
+dialog h3 {
+  margin: 1.1rem 0;
+}
+dialog p {
+  margin: 0.75rem 0;
+}
+@media (max-width: 900px) {
+  .dishes {
+    grid-template-columns: 1fr;
+  }
+  .categories {
+    display: none;
+  }
+  .filters {
+    flex-direction: column;
+  }
+  .dish {
+    font-size: 1rem;
+  }
+}

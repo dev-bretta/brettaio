@@ -1,3 +1,4 @@
+import { review, workPaths } from '../../pages/work/work.links';
 import type { ServicePage } from '../../site/service-pages';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
@@ -29,6 +30,8 @@ export class AnalyticsService {
       return;
     }
 
+    // First-party form context only. Never copy the enquiry itself into analytics.
+    const path = window.location.pathname.replace(/\/$/, '');
     // Keep the most recent tagged entry across plain links in this tab.
     const query = new URLSearchParams(window.location.search);
     const tags = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -41,12 +44,19 @@ export class AnalyticsService {
       referrer: this.document.referrer ? new URL(this.document.referrer).origin : '',
     };
     for (const [key, value] of Object.entries(this.campaign)) first['first_' + key] = value;
+    if (workPaths.includes(path)) this.campaign['workPath'] = path;
     let acquisition = first;
     try {
+      if (this.campaign['workPath']) {
+        sessionStorage.setItem('brettaWork', path);
+      } else if (workPaths.length) {
+        const previousWork = sessionStorage.getItem('brettaWork');
+        if (previousWork && workPaths.includes(previousWork)) this.campaign['workPath'] = previousWork;
+      }
       const original = sessionStorage.getItem('brettaFirstVisit');
       if (original) acquisition = JSON.parse(original);
       else sessionStorage.setItem('brettaFirstVisit', JSON.stringify(first));
-      if (Object.keys(this.campaign).length) {
+      if (tags.some(key => this.campaign[key])) {
         this.campaign['campaign_entry'] = window.location.pathname;
         sessionStorage.setItem('brettaCampaign', JSON.stringify(this.campaign));
       } else {
@@ -76,6 +86,7 @@ export class AnalyticsService {
       return;
     }
 
+    if (review) return;
     const pageLocation = `${window.location.origin}${path}`;
     const pageTitle = this.title.getTitle() || this.document.title || 'bretta.io';
 
@@ -129,6 +140,6 @@ export class AnalyticsService {
       return;
     }
 
-    window.gtag('event', name, params);
+    if (!review) window.gtag('event', name, params);
   }
 }

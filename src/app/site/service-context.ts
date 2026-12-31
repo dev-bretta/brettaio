@@ -1,4 +1,5 @@
 import { flagship } from './london-links';
+import { projects } from '../pages/work/work.links';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   DestroyRef,
@@ -104,6 +105,7 @@ function applyServiceHead(page: ServicePage) {
     '<',
     '\\u003c',
   );
+  const photo = london ? projects.find(p=>p.socialImage && p.market===page.city+', '+page.province) : undefined;
   const changes: [string, string, string][] = [
     ['title', '', page.title],
     [
@@ -122,10 +124,13 @@ function applyServiceHead(page: ServicePage) {
     [
       'meta[property="og:image:alt"],meta[name="twitter:image:alt"]',
       'content',
-      page.name + ' – illustration of website screens connected across a map at dusk',
+      photo?.alt ?? page.name + ' – illustration of website screens connected across a map at dusk',
     ],
     ['script[data-bretta-seo="default"]', '', schema],
   ];
+  if(photo?.socialImage) changes.push(
+    ['meta[property="og:image"],meta[property="og:image:secure_url"],meta[name="twitter:image"]','content',photo.socialImage],
+    ['meta[property="og:image:width"]','content','1200'],['meta[property="og:image:height"]','content','630']);
   // Save the original homepage metadata across hydration and restore it on exit.
   const nodes = changes.flatMap(([selector, attr, value]) =>
     Array.from(doc.head.querySelectorAll(selector), (el) => ({ el, attr, value })),

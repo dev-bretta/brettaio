@@ -1,103 +1,109 @@
 import { Component, input, output } from '@angular/core';
-
 export type CtaDockAction = 'email' | 'sms' | 'call' | 'top';
-
 @Component({
   selector: 'bretta-cta-dock',
-  template: `
-    <div class="fixed right-6 bottom-6 z-[60] grid grid-cols-2 gap-3 md:hidden">
-      <a
-        [attr.href]="emailHref()"
-        aria-label="Email Bretta"
-        (click)="emitAction('email')"
-        class="flex size-14 items-center justify-center rounded-full border border-white/15 bg-[#190d28]/90 text-white shadow-[0_12px_35px_rgba(0,0,0,0.35)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-[#221136]/95"
+  template: ` <nav aria-label="Quick actions">
+    <a
+      [href]="callHref()"
+      [attr.aria-label]="'Call ' + business()"
+      (click)="actionTriggered.emit('call')"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M5 3h4l1.5 5-3 2a18 18 0 0 0 7 7l2-3 5 1.5v4C21 25 0 15 3 4Z" /></svg
+      >Call
+    </a>
+    @if (menu()) {
+      <a [href]="menu()" aria-label="Explore menu" (click)="menuRequested.emit()"
+        ><svg viewBox="0 0 24 24">
+          <path d="M3 4h7q2 0 2 2 0-2 2-2h7v16h-7q-2 0-2 1-1-1-2-1H3Z M12 6v14" /></svg
+        >Menu</a
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="size-5"
-          aria-hidden="true"
-        >
-          <path d="M4 6h16v12H4z" />
-          <path d="m4 7 8 6 8-6" />
-        </svg>
-      </a>
-
-      <a
-        [attr.href]="smsHref()"
-        aria-label="Text Bretta"
-        (click)="emitAction('sms')"
-        class="flex size-14 items-center justify-center rounded-full border border-white/15 bg-[#190d28]/90 text-white shadow-[0_12px_35px_rgba(0,0,0,0.35)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-[#221136]/95"
+      <a [href]="directions()" aria-label="Directions"
+        ><svg viewBox="0 0 24 24">
+          <path d="M12 22S4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z" />
+          <circle cx="12" cy="10" r="3" /></svg
+        >Directions</a
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="size-5"
-          aria-hidden="true"
-        >
-          <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
-      </a>
-
-      <a
-        [attr.href]="callHref()"
-        aria-label="Call Bretta"
-        (click)="emitAction('call')"
-        class="flex size-14 items-center justify-center rounded-full border border-white/15 bg-[#190d28]/90 text-white shadow-[0_12px_35px_rgba(0,0,0,0.35)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-[#221136]/95"
+    } @else {
+      <a [href]="smsHref()" aria-label="Text Bretta" (click)="actionTriggered.emit('sms')"
+        ><svg viewBox="0 0 24 24"><path d="M3 4h18v14H9l-6 4Z M7 9h10M7 13h6" /></svg>Text</a
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="size-5"
-          aria-hidden="true"
-        >
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.46-1.29a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92Z" />
-        </svg>
-      </a>
-
-      <button
-        type="button"
-        aria-label="Back to top"
-        (click)="emitAction('top')"
-        class="flex size-14 items-center justify-center rounded-full border border-white/15 bg-[#190d28]/90 text-white shadow-[0_12px_35px_rgba(0,0,0,0.35)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-white/30 hover:bg-[#221136]/95"
+      <a [href]="emailHref()" aria-label="Email Bretta" (click)="actionTriggered.emit('email')"
+        ><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2Z M2 6l10 7L22 6" /></svg>Email</a
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="size-5"
-          aria-hidden="true"
-        >
-          <path d="m18 15-6-6-6 6" />
-        </svg>
-      </button>
-    </div>
+    }
+    <button aria-label="Back to top" (click)="top()">
+      <svg viewBox="0 0 24 24"><path d="M5 13l7-7 7 7M12 6v15" /></svg>Top
+    </button>
+  </nav>`,
+  styles: `
+    nav {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      nav {
+        position: fixed;
+        z-index: 61;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(9px + env(safe-area-inset-bottom));
+        display: flex;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 25px;
+        background: var(--surface, #181323);
+        box-shadow:
+          0 8px 25px #05041280,
+          inset 0 1px #fff3;
+      }
+      svg {
+        height: 19px;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      a,
+      button {
+        width: clamp(62px, 20vw, 82px);
+        min-height: 50px;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 3px;
+        background: #ffffff09;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 20px;
+        box-shadow: var(--raised-control);
+      }
+      :focus-visible {
+        outline: 2px solid #ffaf80;
+      }
+      a:active,
+      button:active {
+        background: #ffffff24;
+      }
+    }
   `,
-  styles: [],
 })
 export class CtaDock {
-  readonly emailHref = input.required<string>();
-  readonly smsHref = input.required<string>();
+  readonly emailHref = input('');
+  readonly smsHref = input('');
+  readonly menu = input('');
+  readonly directions = input('');
+  readonly business = input('Bretta');
   readonly callHref = input.required<string>();
-
   readonly actionTriggered = output<CtaDockAction>();
-
-  protected emitAction(action: CtaDockAction): void {
-    this.actionTriggered.emit(action);
+  readonly menuRequested = output<void>();
+  top() {
+    if (!this.menu()) this.actionTriggered.emit('top');
+    else
+      window.scrollTo({
+        top: 0,
+        behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth',
+      });
   }
 }

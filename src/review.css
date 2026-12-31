@@ -1,0 +1,276 @@
+[data-project='browning-build-group'] {
+  --base: #0d2522;
+  --surface: #234339;
+  --accent: #ffc697;
+}
+[data-project='enzo-concrete'] {
+  --base: #191b20;
+  --surface: #343942;
+  --accent: #ffac72;
+}
+[data-project='jimbos-pub'] {
+  --base: #2a0f1b;
+  --surface: #51212b;
+  --accent: #ffc66a;
+}
+[data-project='scores-original-sports-grill'] {
+  --base: #0b192f;
+  --surface: #243552;
+  --accent: #ff928c;
+}
+[data-project='restaurant-menu-development'] {
+  --base: #271915;
+  --surface: #45291e;
+  --accent: #ffac6e;
+}
+.journey-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 72;
+  filter: brightness(0.66);
+}
+body[data-journey] :is(bretta-header, bretta-cta-dock, bretta-back-to-top, bretta-footer, .rest) {
+  opacity: var(--recede);
+  pointer-events: none;
+}
+body[data-journey] .closing {
+  visibility: hidden;
+}
+body[data-journey] .story button,
+body[data-journey] bretta-header * {
+  pointer-events: none;
+}
+body[data-journey] bretta-contact-dialog dialog {
+  transition: none !important;
+}
+body[data-journey] bretta-contact-dialog dialog::backdrop {
+  transition: none !important;
+  background: rgb(7 5 13/0.38);
+}
+/* Match the native backdrop at handoff, including when reversing. */
+body[data-journey='contact'] bretta-contact-dialog:has(dialog:not(:modal))::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: rgb(7 5 13 / 38%);
+  opacity: var(--travel);
+}
+body[data-journey='contact'] bretta-contact-dialog dialog:not([open]) {
+  display: grid;
+  z-index: 90;
+  pointer-events: none;
+  will-change: opacity, transform;
+  opacity: clamp(0, (var(--travel) - 0.06) * 1.6, 1) !important;
+  transform: perspective(1450px)
+    translate3d(0, calc(56px * (1 - var(--travel))), calc(-500px * (1 - var(--travel))))
+    rotateX(calc(10deg * (1 - var(--travel)))) scale(calc(0.6 + var(--travel) * 0.4));
+}
+body:has(bretta-pricing dialog[open]) .rest {
+  visibility: hidden;
+}
+
+body[data-journey='pricing'] bretta-pricing dialog:not([open]) {
+  display: flex;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: clamp(0, var(--travel) * 5, 1);
+}
+body[data-journey='pricing'] bretta-pricing dialog:not([open]) .bar,
+body[data-journey='pricing'] bretta-pricing dialog:not([open]) .terms {
+  opacity: clamp(0, var(--travel) * 3, 1);
+  transform: translateY(calc(30px * (1 - var(--travel))));
+}
+:is(
+    body[data-journey='pricing'] bretta-pricing dialog:not([open]),
+    body[data-passage] bretta-pricing dialog[open]
+  )
+  section {
+  --p: clamp(0, (var(--travel) - var(--lag)) / (1 - var(--lag)), 1);
+  --depth: calc((1 - var(--p)) * (1 - var(--p)));
+  will-change: transform, opacity;
+  opacity: clamp(0, var(--p) * 1.85, 1);
+  transform: translate3d(
+      calc(var(--side) * 94% * var(--depth)),
+      calc(54px * var(--depth)),
+      calc(-640px * var(--depth))
+    )
+    rotateY(calc(var(--side) * -22deg * var(--depth))) rotateX(calc(9deg * var(--depth)))
+    scale(calc(1 - 0.45 * var(--depth)));
+}
+@media (max-width: 979px) {
+  :is(
+      body[data-journey='pricing'] bretta-pricing dialog:not([open]),
+      body[data-passage] bretta-pricing dialog[open]
+    )
+    section {
+    --side: 0;
+    --lag: 0.04;
+    transform-origin: center 40%;
+  }
+}
+
+body:has(.commercial-visible) bretta-header header {
+  background: #100d17f7;
+}
+body[data-journey='contact'] bretta-contact-dialog dialog:not([open]) {
+  grid-template-columns: 40% minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+@media (max-width: 899px), (max-height: 610px) {
+  body[data-journey='contact'] bretta-contact-dialog dialog:not([open]) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+}
+bretta-lead-form .challenge:empty:has(+ .error) {
+  display: none;
+}
+/* The approved card transforms run backwards ahead of the form. */
+body[data-passage] bretta-pricing dialog[open] {
+  --travel: calc(1 - var(--depart));
+  opacity: clamp(0, (1 - var(--depart)) * 3, 1);
+}
+body[data-passage] bretta-pricing .bar,
+body[data-passage] bretta-pricing .terms {
+  opacity: clamp(0, 1 - var(--depart) * 1.6, 1);
+}
+bretta-pricing .advance {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+bretta-pricing .advance .next {
+  font-size: 0.9rem;
+  background: none;
+  color: #fff7f0;
+  box-shadow: none;
+  font-weight: 500;
+}
+@media (max-width: 700px) {
+  bretta-pricing .advance {
+    gap: 5px;
+  }
+  bretta-pricing .advance .next {
+    font-size: 0;
+    min-width: 48px;
+    padding: 0;
+  }
+  bretta-pricing .next::after {
+    content: '↓';
+    font-size: 1.4rem;
+  }
+  bretta-pricing .bar small {
+    letter-spacing: 0;
+  }
+  bretta-pricing .bar h2 {
+    font-size: clamp(1.35rem, 6vw, 2.1rem);
+  }
+}
+body:has(bretta-dining) {
+  scroll-padding-top: 115px;
+}
+html:has(bretta-dining) {
+  scroll-padding-top: calc(2.9vh + clamp(70px, 6.3vw, 105px));
+}
+@media (min-width: 1000px) and (min-height: 660px) {
+  bretta-contact-dialog dialog[aria-labelledby] {
+    --pad: clamp(20px, 2.2vw, 38px);
+    --clearance: clamp(12px, 2vh, 32px);
+    --gap: clamp(6px, calc(5dvh - 30px), 16px);
+    width: min(1200px, 94vw);
+    height: auto;
+    grid-template-columns: 35% minmax(0, 1fr) !important;
+  }
+  bretta-contact-dialog dialog[aria-labelledby] header {
+    padding-block: 8px 0;
+  }
+  bretta-contact-dialog dialog[aria-labelledby] aside {
+    padding: clamp(20px, 3vw, 46px);
+  }
+  bretta-contact-dialog dialog[aria-labelledby] aside .story {
+    font-size: clamp(2rem, 4.6vh, 2.9rem);
+  }
+  bretta-contact-dialog dialog[aria-labelledby] .content {
+    padding: 0 var(--pad) clamp(14px, 2vh, 26px);
+  }
+  bretta-contact-dialog dialog[aria-labelledby] h2 {
+    font-size: clamp(32px, 4.4vh, 46px);
+  }
+  bretta-contact-dialog dialog[aria-labelledby] p.description {
+    font-size: 1rem;
+    line-height: 1.3;
+    margin: 6px 0 clamp(9px, 1.6vh, 20px);
+  }
+  #belonging-systems-form {
+    gap: var(--gap) 20px;
+  }
+  #belonging-systems-form label {
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  #belonging-systems-form :is(input, select#interest) {
+    min-height: clamp(40px, 5.4dvh, 48px);
+    padding-block: 6px;
+  }
+  #belonging-systems-form .telephone input {
+    min-height: calc(clamp(40px, 5.4dvh, 48px) - 2px);
+  }
+  #belonging-systems-form textarea {
+    height: clamp(64px, 8.5dvh, 108px);
+    min-height: 56px;
+  }
+  #belonging-systems-form .error {
+    line-height: 1.25;
+    margin-top: 3px;
+  }
+  #belonging-systems-form .challenge {
+    grid-column: 1;
+    min-height: 68px;
+    align-items: center;
+  }
+  #belonging-systems-form .challenge + .actions {
+    grid-column: 2;
+    align-self: center;
+  }
+  #belonging-systems-form .challenge:empty + .error {
+    grid-column: 1;
+    align-self: center;
+  }
+  #belonging-systems-form .challenge:empty + .error + .actions {
+    grid-column: 2;
+    align-self: center;
+  }
+  #belonging-systems-form .actions button {
+    min-height: 48px;
+    padding-inline: 12px;
+  }
+  bretta-contact-dialog dialog[aria-labelledby]:has([aria-invalid='true']) {
+    --gap: 6px;
+  }
+}
+
+/* Scroll-controlled surfaces stay on the document timeline. */
+body[data-journey] dialog[open]:not(:modal) {
+  z-index: 96;
+  overscroll-behavior: auto;
+}
+body[data-journey] bretta-contact-dialog dialog:not(:modal) .content {
+  overscroll-behavior: auto;
+}
+html:has(bretta-contact-dialog dialog[open]:not(:modal) :is(input, select, textarea, iframe):focus),
+html:has(bretta-contact-dialog dialog[open] [type='submit']:disabled) {
+  overflow: clip;
+  scrollbar-gutter: stable;
+}
+body[data-journey] bretta-contact-dialog dialog:not(:modal) header {
+  touch-action: pan-y;
+}
+body[data-journey] bretta-pricing dialog:not(:modal) {
+  touch-action: pan-y;
+}

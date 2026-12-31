@@ -1,3 +1,5 @@
+import { PricingExperienceCoordinator } from '../../commercial/pricing-experience.coordinator';
+import { commercialEnabled } from '../../pages/work/work.links';
 import type { PhoneEditor } from './phone-editor';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -34,6 +36,14 @@ type ContactResponse = {
           <input name="bot-field" tabindex="-1" autocomplete="off" />
         </label>
       </p>
+      @if(commercialEnabled){
+        <div class="wide">
+          <label for="interest">What would you like to discuss? @if(flow.selectedTier(); as tier){<span>Plan · {{tier}}</span>}</label>
+          <select #interest id="interest" name="interest" [value]="flow.selectedInterest()" (change)="chooseInterest(interest.value)">
+            @for(item of flow.interests;track item.value){<option [value]="item.value" [selected]="item.value===flow.selectedInterest()">{{item.label}}</option>}
+          </select>
+        </div>
+      }
       @for (field of fields; track field.key) {
         <div
           [class.phone-field]="field.key === 'phone'"
@@ -202,6 +212,12 @@ export class LeadForm {
     this.verification.close();
   }
   protected readonly labels = labels;
+  protected readonly commercialEnabled = commercialEnabled;
+  protected readonly flow = inject(PricingExperienceCoordinator);
+  protected chooseInterest(value:string){
+    const interest=this.flow.interests.find(i=>i.value===value);
+    if(interest)this.flow.setInterest(interest.value);
+  }
   protected readonly fields = [
     { key: 'name', type: 'text', autocomplete: 'name', required: true, max: 180 },
     { key: 'phone', required: true },
@@ -308,6 +324,11 @@ export class LeadForm {
     }
     if (this.analytics.experience) formData.set('experience', this.analytics.experience);
     for (const [key, value] of Object.entries(this.analytics.campaign)) formData.set(key, value);
+    const tier=this.flow.selectedTier();
+    if(commercialEnabled && tier)formData.set('pricingTier',tier);
+    if(commercialEnabled)formData.set('conversionEntry',this.flow.entryPoint);
+    const project = this.flow.project();
+    if (commercialEnabled && project) formData.set('example_project', project);
     const payload = Object.fromEntries(formData.entries());
 
     this.analytics.trackEvent('contact_form_submit_attempt', {

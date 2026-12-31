@@ -85,9 +85,25 @@ async function structure(path, page) {
       schemas.push(JSON.parse(text(node)));
     if (node.tagName === 'article') articles.push(node);
     if (node.tagName === 'script' || node.tagName === 'style') return;
-    // Compare the common structure separately from the small London link pilot.
-    if(node.tagName==='nav' && node.attrs.some(a=>a.name==='aria-label'&&a.value==='Planning a website in London')){
-      assert.ok(['/', '/'+flagship.slug,'/local-seo-london-ontario','/affordable-workflow-automation-london-ontario'].includes(path));
+    // The editorial insert varies by service. Validate it separately from the five frames.
+    if (node.tagName === 'bretta-insert') {
+      tags.push('bretta-insert');
+      const links = [];
+      function collect(n) {
+        if (n.tagName === 'a') links.push(n.attrs.find(a => a.name === 'href')?.value);
+        for (const child of n.childNodes ?? []) collect(child);
+      }
+      collect(node);
+      const projects = links.filter(href => href?.startsWith('/work/'));
+      assert.ok(links.includes('/work') && projects.length && projects.length <= 5, path);
+      assert.equal(new Set(projects).size, projects.length, path);
+      if (!page || london) assert.equal(projects.length, 5, path);
+      if (!page) assert.ok(links.includes('/' + flagship.slug), path);
+      if (london) {
+        assert.equal(projects[0], '/work/enzo-concrete');
+        assert.ok(links.includes('/local-seo-london-ontario') && links.includes('/affordable-workflow-automation-london-ontario'));
+      }
+      assert.ok(text(node).includes('What would you like to build?'), path);
       return;
     }
     if (node.tagName)
@@ -96,6 +112,8 @@ async function structure(path, page) {
     if (node.tagName) tags.push('/');
   }
   visit(parse(html));
+  assert.equal(tags.filter(t => t === 'bretta-insert').length, 1, path);
+  assert.doesNotMatch(html, /Local review|bretta-gallery|href="\/review"|bbg\.bretta\.io/i, path);
   assert.deepEqual(icons, [
     ['icon', '/favicon.ico', '16x16 32x32 48x48', undefined],
     ['apple-touch-icon', '/apple-touch-icon.png', '180x180', undefined],
@@ -145,10 +163,18 @@ async function structure(path, page) {
   return tags;
 }
 async function retiredChecks() {
-  for (const path of ['/thank-you', '/restaurants/jimbos-pub', '/restaurants/missing']) {
+  for (const path of ['/thank-you', '/restaurants/jimbos-pub', '/restaurants/scores-original-sports-grill', '/restaurants/missing']) {
     const res = await fetch(base + path, { redirect: 'manual' });
-    assert.equal(res.status, 200, path);
+    assert.equal(res.status, path === '/restaurants/missing' ? 404 : 200, path);
     assert.doesNotMatch(await res.text(), /og:video|brettaio\.MP4/i, path);
+  }
+  assert.equal((await fetch(base + '/review')).status, 404);
+  for (const slug of ['', '/enzo-concrete', '/browning-build-group', '/jimbos-pub', '/scores-original-sports-grill', '/restaurant-menu-development']) {
+    const response = await fetch(base + '/work' + slug);
+    assert.equal(response.status, 200, slug);
+    const body = await response.text();
+    assert.ok(body.includes('rel="canonical" href="https://bretta.io/work' + slug + '"'), slug);
+    assert.doesNotMatch(body, /Local review|bretta-gallery|bbg\.bretta\.io|noindex/i);
   }
   const services = new Set(
     Object.values(JSON.parse(read('scripts/content/legacy.json'))).map((o) => o.service),

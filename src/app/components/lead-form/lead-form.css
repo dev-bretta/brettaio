@@ -1,7 +1,7 @@
 :host {
   --well: #0e0d19;
   --danger: #ffac9d;
-  --control-radius: 15px;
+  --control-radius: 20px;
 }
 form {
   display: grid;
@@ -26,12 +26,13 @@ label span {
   font-weight: 400;
   margin-left: 5px;
 }
+select#interest,
 input,
 textarea {
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 46px;
+  min-height: 48px;
   padding: 9px 15px;
   border: 1px solid var(--edge);
   border-radius: var(--control-radius);
@@ -63,7 +64,7 @@ textarea:focus {
   background: #1b1724;
   border-color: var(--focus);
 }
-:is(input, textarea, button):focus-visible {
+:is(input, textarea, select#interest, button):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
@@ -84,7 +85,7 @@ button[type='submit'] {
   min-height: 54px;
   padding: 12px 24px;
   width: 100%;
-  border-radius: 17px;
+  border-radius: 20px;
   border: 1px solid var(--accent);
   background: linear-gradient(160deg, #ffa16a, #ff793e);
   color: #27140f;
@@ -123,7 +124,7 @@ button[type='submit']:disabled {
     padding-inline: 12px;
   }
   input {
-    min-height: 46px;
+    min-height: 48px;
     padding-block: 9px;
   }
 }

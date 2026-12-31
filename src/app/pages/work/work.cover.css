@@ -1,0 +1,204 @@
+article {
+  --accent: #ffaf80;
+  --base: #14121c;
+  --surface: #29223b;
+  color: #fff9f2;
+  background: var(--base);
+  font:
+    400 1rem/1.6 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: 80%;
+
+  margin: auto;
+}
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #15151c;
+}
+.cover picture,
+.cover::before,
+.cover::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.cover::before {
+  content: '';
+  background:
+    linear-gradient(180deg, #08061599, transparent 30%, #100e19f5),
+    linear-gradient(90deg, #100d1ac2, transparent 85%);
+}
+.cover::after,
+.feature::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(104deg, transparent, var(--accent) 23%, #957bbb77 65%, transparent);
+  transform: rotate(-0.55deg);
+  transform-origin: left;
+}
+.cover picture {
+  z-index: -2;
+}
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lead {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 78svh;
+  padding: clamp(9rem, 14vw, 14rem) 0 2rem;
+}
+.draft,
+small,
+.lead nav {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.draft {
+  position: absolute;
+  top: 3.6rem;
+  right: 10%;
+  color: #fff;
+  font-size: 0.62rem;
+  text-shadow: 0 1px 4px black;
+}
+.lead nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+.lead nav a {
+  color: white;
+}
+.lead nav a:hover {
+  text-decoration: underline;
+}
+h1,
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  text-wrap: balance;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+}
+h1 {
+  font-size: clamp(3.8rem, 9vw, 10rem);
+}
+em,
+.button span,
+.related span {
+  color: var(--accent);
+}
+[data-project] h1 {
+  font-size: clamp(3.3rem, 6.3vw, 8rem);
+  max-width: 15ch;
+}
+[data-project='enzo-concrete'] h1,
+[data-project='scores-original-sports-grill'] h1 {
+  font-family: system-ui, sans-serif;
+  font-weight: 740;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+[data-project='jimbos-pub'] h1 {
+  font-style: italic;
+}
+[data-project='restaurant-menu-development'] h1 {
+  max-width: 17ch;
+}
+.intro {
+  font-size: clamp(1.12rem, 1.6vw, 1.5rem);
+  max-width: 45ch;
+  line-height: 1.45;
+  margin-top: 1.6rem;
+  text-shadow: 0 1px 6px #0008;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  border-top: 1px solid #ffffff45;
+  padding-top: 1.45rem;
+}
+.foot small {
+  color: #e2dce5;
+  font-size: 0.65rem;
+}
+.jump,
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.jump span {
+  border: 1px solid #fff6;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.cover::before {
+  background:
+    linear-gradient(0deg, var(--base), transparent 95%),
+    linear-gradient(90deg, #07060bc9, #07060b35 96%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cover img {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(7%);
+  }
+}
+@media (max-width: 800px) {
+  .wrap {
+    width: 90%;
+  }
+  .lead {
+    min-height: 72svh;
+    padding: 8rem 0 1.75rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 13vw, 6rem);
+  }
+  [data-project] h1 {
+    font-size: clamp(2rem, 10vw, 5rem);
+  }
+  .lead nav {
+    font-size: 0.61rem;
+    gap: 0.6rem;
+  }
+  .foot small {
+    display: none;
+  }
+  .intro {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+}

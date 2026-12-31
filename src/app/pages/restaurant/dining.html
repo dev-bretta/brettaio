@@ -1,0 +1,163 @@
+@if (restaurant(); as site) {
+  <article [class.grill]="!isPub()">
+    <header>
+      <picture>
+        <source media="(max-width:720px)" [srcset]="'/work-media/' + theme().hero + '-small.webp'" />
+        <img
+          [src]="'/work-media/' + theme().hero + '.webp'"
+          fetchpriority="high"
+          [alt]="isPub() ? 'Jimbo’s patio at dusk' : 'Loaded nachos from Score’s'"
+        />
+      </picture>
+      <div class="inner">
+        <nav aria-label="Restaurant">
+          <strong>{{ site.city }}, {{ site.province }}</strong
+          ><a [href]="path() + '#menu'">Menu</a><a [href]="path() + '#visit'">Visit us</a>
+        </nav>
+        <div class="intro">
+          <small>{{
+            isPub() ? 'Wings • Patio • Karaoke' : 'Pickup • Delivery • Daily specials'
+          }}</small>
+          <h1>{{ site.name }}</h1>
+          <p>{{ site.tagline }}</p>
+          <div class="actions">
+            <a class="action" [href]="path() + '#menu'">Explore menu ↓</a>
+            <a class="action" [href]="site.heroCtas.call">Call {{ site.phone }}</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="inner highlights">
+      <small>{{ isPub() ? 'From the pub' : 'From the grill' }}</small>
+      <h2>{{ isPub() ? 'Patio favourites' : 'Game day picks' }}</h2>
+      <div class="features">
+        @for (image of theme().images; track image; let i = $index) {
+          <button (click)="filter(theme().categories[i])">
+            <img
+              [src]="'/work-media/' + image + '-small.webp'"
+              [alt]="
+                isPub()
+                  ? ['Wings and dip', 'Pub burger', 'The patio'][i]
+                  : ['Ultimate nachos', 'Fish and chips', 'Drinks at the bar'][i]
+              "
+            />
+            <span>{{ theme().categories[i] }} <b>↓</b></span>
+          </button>
+        }
+      </div>
+      <p>
+        {{ site.promoCards[isPub() ? 1 : 0].description }}
+        <a [href]="site.heroCtas.call">Call for today’s specials</a>
+      </p>
+    </section>
+    <section class="paper" id="menu">
+      <div class="inner">
+        <small>{{ site.name }}</small>
+        <h2>Menu</h2>
+        <div class="filters">
+          <label
+            >Category
+            <select #select [value]="selected()" (change)="filter(select.value)">
+              <option value="">Full menu</option>
+              @for (section of site.menuSections; track section.title) {
+                <option [value]="section.title" [selected]="section.title === selected()">
+                  {{ section.title }}
+                </option>
+              }
+            </select>
+          </label>
+          <label
+            >Find a dish
+            <input
+              type="search"
+              placeholder="Search the menu"
+              [value]="query()"
+              #search
+              (input)="query.set(search.value); selected.set('')"
+            />
+          </label>
+        </div>
+        <nav class="categories" aria-label="Menu categories">
+          <button [attr.aria-pressed]="!selected()" (click)="filter('')">All</button>
+          @for (section of site.menuSections; track section.title) {
+            <button [attr.aria-pressed]="selected() === section.title" (click)="filter(section.title)">
+              {{ section.title }}
+            </button>
+          }
+        </nav>
+        @for (section of results(); track section.title) {
+          <section class="course" [id]="menuSectionId(section.title)">
+            <h3>{{ section.title }}</h3>
+            @if (section.description) {
+              <p>{{ section.description }}</p>
+            }
+            <div class="dishes">
+              @for (item of section.items; track $index) {
+                <button aria-haspopup="dialog" class="dish" (click)="inspect(item, section)">
+                  <span
+                    >{{ item.name }}
+                    @if (item.description) {
+                      <em>{{ item.description }}</em>
+                    }
+                  </span>
+                  <strong>{{ item.price }} <span aria-hidden="true">＋</span></strong>
+                </button>
+              }
+            </div>
+          </section>
+        } @empty {
+          <p>No matching items. Try another dish.</p>
+        }
+        @if (selected() || query()) {
+          <button class="action" (click)="filter('')">Show full menu</button>
+        }
+      </div>
+    </section>
+    <section id="visit" class="inner visit">
+      <div>
+        <small>London, Ontario</small>
+        <h2>Visit us</h2>
+        <p>{{ site.address }}</p>
+        <p>{{ site.highlights[isPub() ? 2 : 1].description }}</p>
+        <div class="actions">
+          <a class="action" [href]="site.heroCtas.directions">Directions ↗</a
+          ><a class="action" [href]="site.heroCtas.call">{{ site.phone }}</a>
+        </div>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        @for (row of site.hours; track row.day) {
+          <div class="hour">
+            <span>{{ row.day }}</span
+            >{{ row.open }} – {{ row.close }}
+          </div>
+        }
+      </div>
+    </section>
+    <footer><div class="inner">
+      <small>About this local demonstration</small>
+      <a [href]="'/work/'+site.slug">View case study ↗</a>
+      <a href="/work/restaurant-menu-development">How I build digital menus ↗</a>
+    </div></footer>
+    <bretta-cta-dock
+      [business]="site.name"
+      [callHref]="site.heroCtas.call!"
+      [directions]="site.heroCtas.directions!"
+      [menu]="path() + '#menu'"
+      (menuRequested)="selected.set(''); query.set('')"
+    />
+    <dialog #dish aria-labelledby="dish-title">
+      <button class="close" autofocus aria-label="Close dish details" (click)="dish.close()">✕</button>
+      @if (detail(); as info) {
+        <small>{{ info.category.title }}</small>
+        <h3 id="dish-title">{{ info.item.name }}</h3>
+        <strong>{{ info.item.price }}</strong>
+        <p>{{ info.item.description }}</p>
+        <p>{{ info.category.description }}</p>
+        <a class="action" [href]="site.heroCtas.call">Call {{ site.phone }}</a>
+      }
+    </dialog>
+  </article>
+}
+
+<bretta-contact-dialog [reading]="true" />
