@@ -5,6 +5,7 @@ import hashlib
 import json
 import time
 from xml.sax.saxutils import escape
+from google_sitemaps import publish
 from commercial import BASE, ROOT, OUTPUT, Inventory, encode, write
 
 PUBLIC = ROOT / 'public'
@@ -20,10 +21,7 @@ def sitemap(path, urls, index=False):
 
 
 def write_discovery(inventory):
-    # The Express root aliases serve these same 500 leaf files in root scope.
-    # Never advertise the nested organisational index to crawlers.
-    sitemap(PUBLIC / 'sitemap-google.xml',
-            [BASE + 'sitemap-' + pair + '.xml' for pair in inventory.pairs], True)
+    publish(list(inventory.pairs), write=True)
     write(PUBLIC / 'robots.txt',
           f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap-google.xml\n'.encode())
 
@@ -63,7 +61,6 @@ def compile_all(inventory):
         sitemap(MAPS / filename, [f'{BASE}sitemaps/{adjective}-{key}.xml'
                                    for key in inventory.services], True)
     sitemap(PUBLIC / 'sitemap.xml', indexes, True)
-    write_discovery(inventory)
     for path in OUTPUT.glob('*.json.gz'):
         if path.name[:-8] not in pairs:
             path.unlink()
@@ -80,8 +77,9 @@ def compile_all(inventory):
     manifest = dict(pairs=pairs, markets=list(inventory.markets), fingerprints=fingerprints,
                     compatibilityOnly=list(inventory.extra))
     write(OUTPUT / 'manifest.json', encode(manifest))
+    write_discovery(inventory)
     print('Routes', len(seen), 'Original', len(old), 'Commercial URLs listed', len(expected)*100,
-          'Compatibility only', len(inventory.extra)*100, 'XML files', len(files)+2)
+          'Compatibility only', len(inventory.extra)*100, 'XML files', len(files)+9)
 
 
 if __name__ == '__main__':

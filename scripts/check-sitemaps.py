@@ -74,10 +74,23 @@ for index in entries('sitemap.xml', adjectives, True):
         require(slugs == {f'{pair}-{mid}-ontario' for mid in inv.markets}, pair)
         entries(leaf, slugs)
 aliases = {'sitemap-' + pair + '.xml': leaf for leaf, pair in leaves.items()}
-entries('sitemap-google.xml', aliases, True)
+entries('sitemap-google-legacy.xml', aliases, True)
 require(len(aliases) == len(leaves) and all('/' not in a for a in aliases),
         'Google child maps must cover root URLs')
 require(len(seen) == 50000 and len(leaves) == 500 and len(files) == 522, 'Wrong inventory')
+primary = ['sitemap-core.xml', *[f'sitemap-commercial-{i:02d}.xml' for i in range(1, 6)]]
+require(entries('sitemap-google.xml', primary, True) == primary, 'Primary index order')
+entries(primary[0], [''])
+combined = set()
+for i, filename in enumerate(primary[1:]):
+    expected = [f'{pair}-{mid}-ontario' for pair in list(inv.pairs)[100*i:100*(i+1)]
+                for mid in inv.markets]
+    urls = entries(filename, expected)
+    require(len(urls) == 10000 and combined.isdisjoint(urls), filename)
+    if i == 0:
+        require('affordable-web-development-london-ontario' in urls, 'Flagship missing')
+    combined.update(urls)
+require(combined == seen, 'Unexpected change in Google inventory')
 for folder in (browser, public):
     maps = {p.relative_to(folder).as_posix() for p in (folder / 'sitemaps').rglob('*.xml')}
     maps.update(p.name for p in folder.glob('*.xml'))
@@ -92,6 +105,6 @@ for folder in (browser, public):
 print(json.dumps(dict(files=sorted(files), googleAliases=aliases, rootReferences=len(adjectives), adjectiveIndexes=len(adjectives),
                       keywordsPerAdjective=len(inv.services), commercialSitemaps=len(leaves),
                       geographicUrlsPerMap=len(inv.markets), uniqueUrls=len(seen),
-                      directGoogleReferences=len(leaves), nestedGoogleReferences=0,
-                      homepageMaps=0, catalogueUrls=0, duplicates=0, missingCombinations=0,
+                      directGoogleReferences=len(primary), nestedGoogleReferences=0,
+                      homepageMaps=1, catalogueUrls=0, duplicates=0, missingCombinations=0,
                       orphanedFiles=0, compatibilityOnlyPairs=sorted(inv.extra))))

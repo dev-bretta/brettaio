@@ -1,3 +1,4 @@
+import { flagship } from './london-links';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   DestroyRef,
@@ -93,6 +94,12 @@ function applyServiceHead(page: ServicePage) {
       provider: { '@id': orgId },
     });
   }
+  const london = page.slug===flagship;
+  if(london) graph.push({
+    '@type':'BreadcrumbList','@id':page.url+'#breadcrumbs',
+    itemListElement:[{ '@type':'ListItem',position:1,name:'Bretta',item:'https://bretta.io/' },
+      { '@type':'ListItem',position:2,name:page.name,item:page.url }]
+  });
   const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll(
     '<',
     '\\u003c',

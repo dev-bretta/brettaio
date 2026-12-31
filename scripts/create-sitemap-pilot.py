@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://bretta.io/'
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-INDEX = ROOT / 'public/sitemap-google.xml'
+INDEX = ROOT / 'public/sitemap-google-legacy.xml'
 XML = ROOT / 'public/sitemap-google-pilot.xml'
 CSV = ROOT / 'scripts/sitemap-google-pilot.csv'
 AFFECTED = {
