@@ -18,7 +18,7 @@ bretta-root:has(bretta-gratitude-scroll-experience section:not(.reading)) bretta
     height: max(60px, 9.5dvh);
     padding-block: 0;
   }
-  bretta-retro-logo { width: clamp(84px, 13.5dvh, 184px) }
+  .brand { width:clamp(84px,13.5dvh,166px);max-width:100% }
 }
 
 /* Keep the existing footer over the end of the sticky scene. */
@@ -35,16 +35,28 @@ bretta-root:has(bretta-home) footer {
 }
 bretta-root:has(bretta-home) footer > div { padding-block: 1rem }
 @media (max-width: 767px) {
-  bretta-root:has(bretta-home) footer > div { padding: .75rem 10rem .75rem 1.5rem }
+  bretta-root:has(bretta-home) footer > div { padding: .75rem 1rem calc(5rem + env(safe-area-inset-bottom)) 1.5rem }
   bretta-root:has(bretta-home) footer p { font-size: .7rem; line-height: 1rem; text-align: left }
 }
 html:has(bretta-contact-dialog) { overscroll-behavior-y: none }
-html:has(bretta-contact-dialog dialog[open]) { overflow: clip; overflow-anchor: none; overscroll-behavior: none; scroll-padding: 0 }
+html:has(bretta-contact-dialog dialog:modal) { overflow: clip; overflow-anchor: none; overscroll-behavior: none; scroll-padding: 0 }
 /* Keep layout and scroll position intact. The dialog supplies the only tint. */
 bretta-root:has(bretta-contact-dialog dialog[open]) {
   :is(bretta-header, bretta-footer, bretta-cta-dock, bretta-back-to-top),
   bretta-scroll-experience-shell .sticky > div { visibility: hidden }
 }
+
+
+:root { --raised-control: inset 1px 1px 1px #ffffff2b,inset -1px -1px 1px #06031038,-2px -2px 6px #e8daff0a,3px 5px 12px #09030f44 }
+html:has(dialog:modal) { overflow:clip; scrollbar-gutter:stable; overscroll-behavior:none }
+body:has(dialog[open]) :is(bretta-cta-dock,bretta-back-to-top,bretta-header) { visibility:hidden }
+body:has(input:focus,textarea:focus,select:focus) bretta-cta-dock { visibility:hidden }
+bretta-root:has(bretta-work) footer > div { padding-bottom:calc(6rem + env(safe-area-inset-bottom)) }
+bretta-root:has(bretta-work) header nav { margin-inline:auto }
+@media(min-width:768px){html:has(bretta-work){scroll-padding-top:9rem}}
+
+:root {--amber:#ffb680;--midnight:#14111d;--violet:#29223b;--inner:80%;--corner:20px}
+@media(max-width:800px){:root{--inner:89%}}
 
 /* A readable document when the animated shell has no scripting engine. */
 @media (scripting: none) {

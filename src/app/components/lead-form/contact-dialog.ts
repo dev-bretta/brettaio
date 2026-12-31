@@ -1,5 +1,7 @@
+import { commercialEnabled } from '../../pages/work/work.links';
 import {
   Component,
+  DestroyRef,
   afterNextRender,
   afterRenderEffect,
   computed,
@@ -10,6 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { PricingExperienceCoordinator } from '../../commercial/pricing-experience.coordinator';
 import { SERVICE_PAGE } from '../../site/service-context';
 import { BrettaRetroLogo } from '../bretta-logo/bretta-logo';
 import { enquiryFor, labels } from './enquiry';
@@ -21,7 +24,7 @@ type DialogState = 'armed' | 'pending' | 'automatic' | 'manual' | 'dismissed' | 
   selector: 'bretta-contact-dialog',
   imports: [BrettaRetroLogo, LeadForm],
   host: {
-    '[class.before-footer]': "!reading() && state() !== 'dismissed'",
+    '[class.before-footer]': "!commercialEnabled && !reading() && state() !== 'dismissed'",
     '(window:wheel)': 'wheel($event)',
     '(window:touchstart)': 'touchStart($event)',
     '(window:touchend)': 'touchEnd($event)',
@@ -30,13 +33,17 @@ type DialogState = 'armed' | 'pending' | 'automatic' | 'manual' | 'dismissed' | 
   template: `
     <dialog
       #panel
+      [class.approach]="flow.motion.scene() === 'contact' && flow.motion.phase() !== 'interactive'"
+      [attr.inert]="
+        flow.motion.scene() === 'contact' && flow.motion.phase() !== 'interactive' ? '' : null
+      "
       aria-labelledby="contact-title"
       aria-describedby="contact-description"
       (cancel)="cancel($event)"
     >
       <aside>
         <p class="story">{{ copy.heading }}</p>
-        @if (active()) {
+        @if (active() || flow.motion.scene() === 'contact') {
           <bretta-retro-logo
             sizes="(max-height: 460px) 76px, (max-width: 899px) 108px, (max-height: 610px) 108px, min(354px, 40vw - 92px)"
           />
@@ -71,6 +78,9 @@ type DialogState = 'armed' | 'pending' | 'automatic' | 'manual' | 'dismissed' | 
   styleUrls: ['./contact-dialog.css', './signature.css'],
 })
 export class ContactDialog {
+  protected readonly commercialEnabled = commercialEnabled;
+  protected readonly flow = inject(PricingExperienceCoordinator);
+  private readonly openFromFlow = (trigger?: HTMLElement) => this.open(trigger);
   readonly reading = input.required<boolean>();
   protected readonly labels = labels;
   protected readonly copy = enquiryFor(inject(SERVICE_PAGE, { optional: true }));
@@ -87,7 +97,19 @@ export class ContactDialog {
   private touch: { x: number; y: number } | null = null;
 
   open(trigger?: HTMLElement): void {
-    if (this.panel().nativeElement.open) return;
+    if (!this.flow.canOpen()) return;
+    if (commercialEnabled && trigger) {
+      if (!['plan', 'custom'].includes(this.flow.entryPoint))
+        this.flow.entryPoint = trigger.closest('bretta-header') ? 'navigation' : 'inline';
+      this.flow.motion.launch('contact', () => this.settle(trigger));
+      return;
+    }
+    if (commercialEnabled) this.flow.entryPoint = 'final-scroll';
+    this.settle(trigger);
+  }
+  private settle(trigger?: HTMLElement) {
+    this.flow.motion.interactive('contact');
+    this.flow.contactOpened();
     if (this.state() === 'returning') {
       // A manual CTA takes precedence over an in-flight smooth return.
       window.scrollTo({ top: window.scrollY, behavior: 'instant' });
@@ -98,11 +120,19 @@ export class ContactDialog {
     // Touch activation does not always focus the CTA before showModal().
     this.returnFocus =
       trigger ??
+      (commercialEnabled
+        ? Array.from(
+            document.querySelectorAll<HTMLElement>(
+              'bretta-header .toggle,bretta-header div button:last-child',
+            ),
+          ).find((el) => el.offsetWidth > 0)
+        : undefined) ??
       dialog
         .closest('bretta-scroll-experience-shell')
         ?.querySelector<HTMLElement>('button[aria-haspopup=dialog]') ??
       undefined;
-    dialog.showModal();
+    if (this.flow.motion.automatic()) dialog.show();
+    else dialog.showModal();
     this.lead().startCheck();
     const viewport = window.visualViewport;
     if (viewport) {
@@ -145,7 +175,14 @@ export class ContactDialog {
     this.viewportListeners?.abort();
     this.lead().verification.close();
     this.panel().nativeElement.close();
-    if (!closeButton) {
+    this.flow.contactDismissed();
+    this.flow.entryPoint = 'contact';
+    this.flow.project.set(null);
+    if (
+      commercialEnabled ||
+      !closeButton ||
+      (this.state() === 'manual' && !this.returnFocus?.closest('bretta-scroll-experience-shell'))
+    ) {
       // Escape and upward gestures leave the footer reachable.
       this.state.set('dismissed');
       this.returnFocus?.focus({ preventScroll: true });
@@ -166,6 +203,8 @@ export class ContactDialog {
   }
 
   ngOnDestroy(): void {
+    if (this.flow.showContact === this.openFromFlow) this.flow.showContact = undefined;
+    if (this.active()) this.flow.contactDismissed();
     this.viewportListeners?.abort();
     if (this.touch) this.endTouch();
   }
@@ -181,11 +220,40 @@ export class ContactDialog {
       if (previous >= threshold || current === 0) this.state.set('armed');
     } else if (previous < threshold && state === 'armed') {
       // Initial restoration and viewport changes are not downward intent.
-      this.state.set(downward ? 'pending' : 'dismissed');
+      this.state.set(downward && this.flow.canOpen() ? 'pending' : 'dismissed');
     }
   }
 
   constructor() {
+    this.flow.showContact = this.openFromFlow;
+    const destroy = inject(DestroyRef);
+    if (commercialEnabled)
+      afterRenderEffect(() => {
+        if (this.flow.motion.scene() === 'contact') void this.lead().loadPhone();
+      });
+    if (commercialEnabled)
+      afterNextRender(() => {
+        destroy.onDestroy(
+          this.flow.motion.register(
+            'contact',
+            this.panel().nativeElement,
+            (trigger) => {
+              if (
+                !trigger &&
+                !['pricing-continue', 'plan', 'custom'].includes(this.flow.entryPoint)
+              )
+                this.flow.entryPoint = 'final-scroll';
+              this.settle(trigger);
+            },
+            () => {
+              this.viewportListeners?.abort();
+              this.lead().verification.close();
+              this.state.set('dismissed');
+              this.flow.state.set('contact-dismissed');
+            },
+          ),
+        );
+      });
     afterRenderEffect((cleanup) => {
       if (this.state() !== 'pending' || this.reading()) return;
       // Let Angular reveal the final frame and its focus target before
@@ -199,6 +267,7 @@ export class ContactDialog {
 
   private acceptsGesture(target: EventTarget | null): boolean {
     return (
+      !commercialEnabled &&
       this.state() === 'automatic' &&
       target instanceof Node &&
       !this.body().nativeElement.contains(target)
@@ -210,7 +279,12 @@ export class ContactDialog {
     const body = this.body().nativeElement;
     if (body.contains(document.activeElement)) return;
     const form = body.querySelector('form');
-    if (form && Array.from(new FormData(form)).some(([key, value]) => key !== 'formName' && value))
+    if (
+      form &&
+      Array.from(new FormData(form)).some(
+        ([key, value]) => !['formName', 'interest'].includes(key) && value,
+      )
+    )
       return;
     this.dismiss();
   }

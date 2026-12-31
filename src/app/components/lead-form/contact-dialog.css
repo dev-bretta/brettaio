@@ -76,11 +76,11 @@ button {
   box-sizing: border-box;
   display: grid;
   place-items: center;
-  flex: 0 0 44px;
-  height: 44px;
-  width: 44px;
+  flex: 0 0 48px;
+  height: 48px;
+  width: 48px;
   border: 1px solid var(--edge);
-  border-radius: 50%;
+  border-radius: 20px;
   background: linear-gradient(135deg, #43394f, #292434);
   box-shadow: var(--button);
   cursor: pointer;
@@ -127,7 +127,7 @@ h2 {
   text-wrap: pretty;
 }
 @media (max-width: 899px), (max-height: 610px) {
-  dialog[open] {
+  dialog[open], dialog.approach {
     --clearance: 16px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);

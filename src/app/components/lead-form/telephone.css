@@ -50,7 +50,7 @@
 .dial svg {
   color: var(--accent);
 }
-select {
+.dial select {
   position: absolute;
   inset: 0;
   width: 100%;

@@ -1,0 +1,41 @@
+#pricing {
+  height: 450dvh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding-top: 350dvh;
+}
+.closing {
+  text-align: center;
+  opacity: var(--closing, 0);
+}
+.closing h2 {
+  font-size: clamp(2.2rem, 5vw, 5.5rem);
+  max-width: 15ch;
+  text-wrap: balance;
+  line-height: 0.97;
+  letter-spacing: -0.055em;
+  margin: 0.18em 0;
+}
+.closing button {
+  color: #ffca9e;
+  margin: 1.3rem 1.6rem 0 0;
+  border-bottom: 1px solid #ffcb9e80;
+}
+:is(button, .lead a):hover {
+  color: white;
+}
+:host-context(.reading) #pricing {
+  height: auto;
+  padding: 6rem 0 11rem;
+}
+:host-context(.reading) .closing,
+:host-context(.reading) #selected-work {
+  opacity: 1;
+}
+@media (max-width: 620px) {
+  .closing button {
+    font-size: 0.9rem;
+    margin-right: 1rem;
+  }
+}

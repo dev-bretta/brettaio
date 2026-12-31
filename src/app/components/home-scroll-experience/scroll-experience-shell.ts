@@ -1,4 +1,7 @@
 import { flagship } from '../../site/london-links';
+import { CommercialInsert } from '../../commercial/insert';
+import { PricingExperienceCoordinator } from '../../commercial/pricing-experience.coordinator';
+import { commercialEnabled } from '../../pages/work/work.links';
 import {
   AfterViewInit,
   Component,
@@ -174,22 +177,17 @@ function fitLines(lines: string[], count: number): string[] {
 
 @Component({
   selector: 'bretta-scroll-experience-shell',
-  imports: [RouterLink, ContactDialog],
+  imports: [RouterLink, ContactDialog, CommercialInsert],
   template: `
     <section
       #heroSection
       [class.reading]="reading()"
       class="relative z-10 text-white"
       [style.min-height]="sceneHeight()"
+      [class.journey]="commercialEnabled"
     >
-      <div
-        class="sticky top-0 h-dvh overflow-hidden origin-top will-change-transform"
-      >
-        <canvas
-          #shaderCanvas
-          class="absolute inset-0 h-full w-full"
-          aria-hidden="true"
-        ></canvas>
+      <div class="sticky top-0 h-dvh overflow-hidden origin-top will-change-transform">
+        <canvas #shaderCanvas class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
 
         <div class="absolute inset-0 bg-black/50"></div>
 
@@ -243,7 +241,9 @@ function fitLines(lines: string[], count: number): string[] {
 
                   @if (frame.actions?.length) {
                     <div
-                      [attr.inert]="!reading() && frameStates()[frameIndex].ctaOpacity < 0.1 ? '' : null"
+                      [attr.inert]="
+                        !reading() && frameStates()[frameIndex].ctaOpacity < 0.1 ? '' : null
+                      "
                       class="mt-10 flex flex-wrap items-center gap-3 sm:gap-4"
                       [style.opacity]="frameStates()[frameIndex].ctaOpacity"
                     >
@@ -284,37 +284,114 @@ function fitLines(lines: string[], count: number): string[] {
           </div>
         </div>
       </div>
+      @if (commercialEnabled) {
+        <div #interlude class="interlude" [style.--length]="sceneHeight()">
+          <bretta-insert />
+        </div>
+      }
     </section>
     <bretta-contact-dialog #contact [reading]="reading()" />
   `,
   styles: `
+    .journey:not(.reading) .interlude {
+      padding-top: calc(var(--length) - 150dvh);
+      pointer-events: none;
+    }
+    bretta-insert {
+      pointer-events: auto;
+    }
+    .journey .story {
+      opacity: var(--story, 1);
+    }
     @media (max-width: 767px) and (max-height: 740px) {
-      section:not(.reading) article:last-child { top: -1.5rem }
-      section:not(.reading) article:last-child h2 { font-size: 2rem }
-      section:not(.reading) article:last-child > div { margin-top: 1rem }
+      section:not(.reading) article:last-child {
+        top: -1.5rem;
+      }
+      section:not(.reading) article:last-child h2 {
+        font-size: 2rem;
+      }
+      section:not(.reading) article:last-child > div {
+        margin-top: 1rem;
+      }
     }
     /* On short landscape screens the bottom-aligned frame can rise behind the logo. */
     @media (min-width: 768px) and (max-height: 680px) {
-      section:not(.reading) .story > div { align-items: safe end; padding-top: 6.5rem }
+      section:not(.reading) .story > div {
+        align-items: safe end;
+        padding-top: 6.5rem;
+      }
     }
     @media (min-width: 768px) and (max-height: 550px) {
-      section:not(.reading) article h2 { font-size: clamp(2rem, 8vh, 2.75rem) }
-      section:not(.reading) article > p { margin-bottom: .5rem }
-      section:not(.reading) article > div { margin-top: .75rem; line-height: 1.4 }
-      section:not(.reading) article > div p { margin-bottom: .5rem }
+      section:not(.reading) article h2 {
+        font-size: clamp(2rem, 8vh, 2.75rem);
+      }
+      section:not(.reading) article > p {
+        margin-bottom: 0.5rem;
+      }
+      section:not(.reading) article > div {
+        margin-top: 0.75rem;
+        line-height: 1.4;
+      }
+      section:not(.reading) article > div p {
+        margin-bottom: 0.5rem;
+      }
     }
-    .reading, .reading .story > div > div { min-height: 0 !important }
-    .reading .sticky, .reading .story, .reading article {
-      position: relative; height: auto; opacity: 1 !important;
-      transform: none !important; filter: none !important; pointer-events: auto !important;
+    .reading,
+    .reading .story > div > div {
+      min-height: 0 !important;
     }
-    .reading canvas { display: none }
-    .reading .story > div { height: auto; padding-bottom: 22vh }
-    .reading article { margin-bottom: 3rem }
-    .reading article > div { opacity: 1 !important }
+    .reading .sticky,
+    .reading .story,
+    .reading article {
+      position: relative;
+      height: auto;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      pointer-events: auto !important;
+    }
+    .reading canvas {
+      display: none;
+    }
+    .reading .story > div {
+      height: auto;
+      padding-bottom: 22vh;
+    }
+    .reading article {
+      margin-bottom: 3rem;
+    }
+    .reading article > div {
+      opacity: 1 !important;
+    }
   `,
 })
 export class ScrollExperienceShell implements AfterViewInit {
+  protected readonly commercialEnabled = commercialEnabled;
+  private readonly flow = inject(PricingExperienceCoordinator);
+  @ViewChild('interlude') private insert?: ElementRef<HTMLElement>;
+  private layout?: {
+    start: number;
+    price: number;
+    end: number;
+    reel: HTMLElement;
+    story: HTMLElement;
+  };
+  private measure() {
+    const section = this.sectionRef?.nativeElement;
+    const insert = this.insert?.nativeElement;
+    if (!insert || !section) return;
+    const top = section.getBoundingClientRect().top;
+    const offset = (node: Element) => node.getBoundingClientRect().top - top;
+    const reel = insert.querySelector<HTMLElement>('#selected-work')!;
+    this.layout = {
+      reel,
+      story: section.querySelector<HTMLElement>('.story')!,
+      start: offset(reel) - innerHeight * 0.5,
+
+      price: offset(insert.querySelector('#pricing')!),
+      end: section.offsetHeight - innerHeight,
+    };
+  }
   protected readonly reading = signal(false);
   private isDestroyed = false;
 
@@ -361,7 +438,7 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     return frames.map((frame, index) => {
       const copy = this.page?.frames[index];
-      if (copy && this.page?.slug === flagship) frame = { ...frame, ...copy };
+      if (copy && this.page?.slug===flagship) frame={...frame,...copy};
       else if (copy) {
         frame = {
           ...frame,
@@ -384,7 +461,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   protected readonly frameWeights = computed<number[]>(() => this.config().frameWeights);
 
   protected readonly frameRanges = computed<HeroFrameRange[]>(() =>
-    buildFrameRanges(this.frameWeights())
+    buildFrameRanges(this.frameWeights()),
   );
 
   protected readonly sceneHeight = computed(() =>
@@ -392,8 +469,8 @@ export class ScrollExperienceShell implements AfterViewInit {
       this.frameWeights(),
       this.isMobile() ? 46 : 58,
       this.isMobile() ? 18 : 68,
-      this.isMobile() ? 340 : 460
-    )
+      this.isMobile() ? 340 : 460,
+    ),
   );
 
   protected readonly frameStates = computed<HeroStageFrameState[]>(() => {
@@ -403,7 +480,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     const frameCount = this.frames().length;
 
     return this.frames().map((_, index) =>
-      buildHeroFrameState(index, frameCount, ranges[index], progress)
+      buildHeroFrameState(index, frameCount, ranges[index], progress),
     );
   });
 
@@ -445,18 +522,39 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     this.updateViewportWidth();
 
+    if (commercialEnabled) {
+      this.destroyRef.onDestroy(this.flow.motion.begin());
+      this.destroyRef.onDestroy(()=>this.flow.project.set(null));
+      const observer = new ResizeObserver(() => {
+        this.measure();
+        if (this.gl && !this.reading()) this.scheduleRender();
+      });
+      observer.observe(this.sectionRef!.nativeElement);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    }
     // Mobile browser chrome changes viewport height independently of motion preference.
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let startup: number | undefined;
     const updateMode = () => {
       if (startup !== undefined) window.cancelAnimationFrame(startup);
       this.reading.set(motion.matches);
-      if (motion.matches) return;
+      if (motion.matches) {
+        const section = this.sectionRef?.nativeElement;
+        if (section && commercialEnabled) {
+          section.style.removeProperty('--story');
+          section.querySelector<HTMLElement>('.story')?.removeAttribute('inert');
+          if (this.layout) this.layout.reel.inert = false;
+          section.classList.remove('commercial-visible');
+          this.flow.motion.travel(0, 0, 1, 'INTRODUCTION');
+        }
+        return;
+      }
 
       // Measure the visible sticky canvas after Angular applies the layout.
       startup = window.requestAnimationFrame(() => {
         startup = undefined;
         if (this.isDestroyed || this.reading()) return;
+        if (commercialEnabled) this.measure();
         if (!this.gl) {
           this.startShaderScene();
         } else {
@@ -497,7 +595,6 @@ export class ScrollExperienceShell implements AfterViewInit {
       this.analytics.trackEmailClick(this.config().id);
       return;
     }
-
   }
 
   protected frameTransform(frameIndex: number): string {
@@ -527,7 +624,7 @@ export class ScrollExperienceShell implements AfterViewInit {
         'What I want to talk about:',
         '',
         'Best,',
-      ].join('\n')
+      ].join('\n'),
     );
 
     return `mailto:etc@bretta.io?subject=${subject}&body=${body}`;
@@ -567,15 +664,11 @@ export class ScrollExperienceShell implements AfterViewInit {
       return;
     }
 
-    const vertexShader = this.createShader(
-      gl,
-      gl.VERTEX_SHADER,
-      HERO_VERTEX_SHADER
-    );
+    const vertexShader = this.createShader(gl, gl.VERTEX_SHADER, HERO_VERTEX_SHADER);
     const fragmentShader = this.createShader(
       gl,
       gl.FRAGMENT_SHADER,
-      this.config().fragmentShader || DEFAULT_FRAGMENT_SHADER
+      this.config().fragmentShader || DEFAULT_FRAGMENT_SHADER,
     );
 
     if (!vertexShader || !fragmentShader) {
@@ -603,11 +696,7 @@ export class ScrollExperienceShell implements AfterViewInit {
     }
 
     gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-      gl.STATIC_DRAW
-    );
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
     this.gl = gl;
     this.program = program;
@@ -621,15 +710,14 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     const onScroll = (): void => {
       if (this.reading()) return;
-      this.updateSceneFromScroll();
       this.scheduleRender();
     };
 
     const onResize = (): void => {
       this.updateViewportWidth();
       if (this.reading()) return;
+      if (commercialEnabled) this.measure();
       this.resizeCanvas();
-      this.updateSceneFromScroll();
       this.scheduleRender();
     };
 
@@ -689,7 +777,34 @@ export class ScrollExperienceShell implements AfterViewInit {
     const maxTravel = Math.max(rect.height - viewportHeight, 1);
 
     const rawProgress = -rect.top / maxTravel;
-    const progress = Math.min(Math.max(rawProgress, 0), 1);
+    let progress = Math.min(Math.max(rawProgress, 0), 1);
+    const layout = this.layout;
+    const down = this.previousScrollY !== undefined && window.scrollY > this.previousScrollY;
+    if (layout) {
+      const y = -rect.top,
+        v = viewportHeight;
+      const { start, price, end, reel, story } = layout;
+      const clamp = (n: number) => Math.max(0, Math.min(1, n));
+      progress = clamp(y / Math.max(1, start));
+      const reveal = clamp((y - start) / (0.46 * v));
+      section.style.setProperty('--story', String(1 - reveal));
+      story.inert = reveal > 0.9;
+      reel.inert = reveal < 0.1;
+      reel.style.setProperty('--reveal', String(reveal));
+      reel.style.setProperty('--drift', String(2 * clamp((y - start) / (price - start)) - 1));
+      section.classList.toggle('commercial-visible', y > start + 0.25 * v && y < price);
+      section.style.setProperty('--closing', String(clamp((y - end + v * 0.42) / (v * 0.25))));
+      this.flow.motion.travel(
+        y,
+        price - v,
+        end,
+        y >= start
+          ? 'PORTFOLIO'
+          : progress < this.frameRanges()[0].end
+            ? 'INTRODUCTION'
+            : 'NARRATIVE',
+      );
+    }
 
     const previous = this.scrollProgress();
     this.scrollProgress.set(progress);
@@ -699,14 +814,10 @@ export class ScrollExperienceShell implements AfterViewInit {
     const last = this.frameRanges().at(-1)!;
     const threshold = (last.start + last.end) / 2;
     // Mobile browsers can deliver resize before scroll in the same swipe.
-    const downward = this.previousScrollY !== undefined && window.scrollY > this.previousScrollY;
     this.previousScrollY = window.scrollY;
-    this.contact.updatePosition(previous, progress, threshold, downward);
+    if (!layout) this.contact.updatePosition(previous, progress, threshold, down);
 
-    this.shaderTime = buildShaderTimeFromScroll(
-      progress,
-      this.config().scrollTimeRange
-    );
+    this.shaderTime = buildShaderTimeFromScroll(progress, this.config().scrollTimeRange);
   }
 
   private scheduleRender(): void {
@@ -716,6 +827,15 @@ export class ScrollExperienceShell implements AfterViewInit {
 
     this.renderRequestId = window.requestAnimationFrame(() => {
       this.renderRequestId = null;
+      if (this.reading()) return;
+      this.updateSceneFromScroll();
+      const layout = this.layout;
+      if (
+        layout &&
+        scrollY >= layout.start + innerHeight * 0.55 &&
+        scrollY < layout.price - innerHeight
+      )
+        return;
       this.renderFrame();
     });
   }
@@ -783,7 +903,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   private createShader(
     gl: WebGLRenderingContext,
     type: number,
-    source: string
+    source: string,
   ): WebGLShader | null {
     const shader = gl.createShader(type);
 
@@ -806,7 +926,7 @@ export class ScrollExperienceShell implements AfterViewInit {
   private createProgram(
     gl: WebGLRenderingContext,
     vertexShader: WebGLShader,
-    fragmentShader: WebGLShader
+    fragmentShader: WebGLShader,
   ): WebGLProgram | null {
     const program = gl.createProgram();
 

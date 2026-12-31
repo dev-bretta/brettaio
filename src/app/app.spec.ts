@@ -3,6 +3,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { vi } from 'vitest';
+import { PricingExperienceCoordinator } from './commercial/pricing-experience.coordinator';
+import { commercialEnabled } from './pages/work/work.links';
 import { App } from './app';
 import { LeadForm } from './components/lead-form/lead-form';
 import { AnalyticsService } from './core/analytics/analytics.service';
@@ -88,10 +90,17 @@ describe('Bretta', () => {
     fixture.detectChanges();
     const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]');
     expect(Array.from(fields, (el) => el.name)).toEqual(['name','phone','email','message']);
+    if(commercialEnabled){
+      const coordinator=TestBed.inject(PricingExperienceCoordinator);
+      coordinator.selectPlan('growth');
+      coordinator.setInterest('geographic-pages');
+      coordinator.project.set('enzo-concrete');
+      fixture.detectChanges();
+    }
     const visible = Array.from(form.querySelectorAll('input,textarea,select')).filter(
       el => !el.matches('[type=hidden]') && !el.closest('[hidden], .hidden'),
     );
-    expect(visible.map(el => el.id)).toEqual(['name','phone-country','phone','email','businessName','website','message']);
+    expect(visible.map(el => el.id)).toEqual([...(commercialEnabled?['interest']:[]),'name','phone-country','phone','email','businessName','website','message']);
     expect(Array.from(fields, el => form.querySelector('label[for="' + el.id + '"]')?.textContent?.trim()))
       .toEqual(['Your name','Phone number', 'Email address', context.brief]);
     form.querySelector<HTMLElement>('.challenge')!.scrollIntoView = vi.fn();
@@ -140,7 +149,10 @@ describe('Bretta', () => {
       phone:'+442079460958',
       phoneExtension:'32',
     });
-    for (const key of ['interest', 'stage', 'role']) {
+    if(commercialEnabled)expect(first.request.body).toMatchObject({
+      pricingTier:'growth',interest:'geographic-pages',example_project:'enzo-concrete',
+    });
+    for (const key of [...(commercialEnabled?[]:['interest']), 'stage', 'role', 'example_keyword', 'example_variation', 'example_location']) {
       expect(first.request.body).not.toHaveProperty(key);
     }
     vi.spyOn(fixture.componentInstance.verification,'retry').mockImplementation(()=>fixture.componentInstance.verification.token.set('replacement'));

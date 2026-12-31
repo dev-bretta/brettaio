@@ -1,0 +1,193 @@
+<article class="portfolio" [attr.data-project]="project?.id">
+  <header class="cover">
+    <picture>
+      <source media="(max-width: 720px)" [srcset]="'/work-media/' + hero + '-small.webp'" />
+      <img
+        [src]="'/work-media/' + hero + '.webp'"
+        fetchpriority="high"
+        [alt]="project?.alt ?? 'A home among the trees in the Southern Highlands'"
+      />
+    </picture>
+    <div class="wrap lead">
+      <nav aria-label="Breadcrumb">
+        <a href="/">Bretta</a><span>/</span>
+        @if (project) {
+          <a href="/work">Selected Work</a><span aria-current="page">/ {{ project.name }}</span>
+        } @else {
+          <span aria-current="page">Portfolio</span>
+        }
+      </nav>
+      @if (project; as p) {
+        <h1>{{ p.name }}</h1>
+        <p class="intro">{{ p.description }}</p>
+      } @else {
+        <h1>Selected <em>work</em></h1>
+        <p class="intro">
+          A builder in Bowral. A patio in London. I build the path from a local search to a
+          conversation.
+        </p>
+      }
+      <div class="actions">
+        @if (project?.demo; as demo) {
+          <a class="button" [href]="demo">Visit restaurant website ↗</a>
+          <a class="button" [href]="demo + '#menu'">Explore menu ↓</a>
+        } @else if (project?.website; as website) {
+          <a class="button" [href]="website" rel="noreferrer nofollow" target="_blank"
+            >Visit website ↗</a
+          >
+        }
+      </div>
+      <div class="foot">
+        <a class="jump" [href]="workPath(project) + '#stories'"
+          ><span aria-hidden="true">↓</span>{{ project ? 'Read the story' : 'Browse the work' }}</a
+        >
+        <small>{{ project?.market ?? 'Southern Highlands, Australia' }}</small>
+      </div>
+    </div>
+  </header>
+
+  <div id="stories" class="wrap">
+    @if (project; as p) {
+      <section class="opening">
+        <div>
+          <small>{{ p.discipline }}</small>
+          <h2>{{ p.heading }}</h2>
+        </div>
+        <p>{{ p.story }}</p>
+      </section>
+      <section class="detail" aria-label="Project details">
+        <picture>
+          <source media="(max-width: 720px)" [srcset]="'/work-media/' + p.detail + '-small.webp'" />
+          <img [src]="'/work-media/' + p.detail + '.webp'" [alt]="p.detailAlt" loading="lazy" />
+        </picture>
+        <div>
+          @for (item of p.evidence; track item[0]) {
+            <h3>{{ item[0] }}</h3>
+            <p>{{ item[1] }}</p>
+          }
+          @if (p.demo) {
+            <a class="button" [href]="p.demo + '#menu'"
+              >Explore the menu <span aria-hidden="true">↗</span></a
+            >
+          }
+        </div>
+      </section>
+      @if (p.id === 'browning-build-group') {
+        <section class="future">
+          <small>Planned integration · No live estimates</small>
+          <h2>From a building question to a quote.</h2>
+          <ol>
+            @for (
+              step of [
+                'Customer enquiry',
+                'Qualification',
+                'Wunderbuild',
+                'Draft estimate',
+                'Human approval',
+                'Commercial follow-up',
+              ];
+              track step
+            ) {
+              <li>{{ step }}</li>
+            }
+          </ol>
+          <p>
+            I’d pass the scope and location to Wunderbuild after qualification. A builder would
+            check quantities, costs and exclusions before sending a quote.
+          </p>
+        </section>
+      }
+      @if (menuExamples[example()]; as sample) {
+        <section id="comparison" class="menu" aria-label="Interactive menu excerpts">
+          <small>From the menus · Sample listings</small>
+          <h2>Same dish, different details.</h2>
+          <div class="switch">
+            @for (option of menuExamples; track option.project.id; let i = $index) {
+              <button [attr.aria-pressed]="i === example()" (click)="example.set(i)">
+                {{ option.project.label }}
+              </button>
+            }
+          </div>
+          <div aria-live="polite">
+            <h3>{{ sample.menu.title }}</h3>
+            <p>{{ sample.menu.description }}</p>
+            @for (dish of sample.menu.items.slice(0, 3); track dish.name) {
+              <div class="dish">
+                <div>
+                  {{ dish.name }}
+                  <p>{{ dish.description }}</p>
+                </div>
+                <strong>{{ dish.price }}</strong>
+              </div>
+            }
+          </div>
+          <a class="button" [href]="sample.project.demo + '#menu'"
+            >See the full menu <span aria-hidden="true">↗</span></a
+          >
+        </section>
+      }
+    } @else {
+      <nav class="related" aria-label="Website planning"><a [href]="london">What does a London website cost? ↗</a></nav>
+      <div class="grid-work">
+        @for (item of projects; track item.id) {
+          <bretta-project-card
+            [attr.data-project]="item.id"
+            [class.featured]="$first"
+            [project]="item"
+          />
+        }
+      </div>
+    }
+  </div>
+  <section id="pricing" #pricing class="pricing-strip">
+    <div class="wrap">
+      <small>Managed services</small>
+      <h2>What would it take for your business?</h2>
+      <p>
+        I can look after your website, connect enquiries to your existing tools and report on the
+        work people ask for.
+      </p>
+      <button class="button" #plans (click)="flow.showPricing?.(plans)" aria-haspopup="dialog">
+        Compare pricing ↗
+      </button>
+    </div>
+  </section>
+  <div class="wrap">
+    @if (project) {
+      <nav class="related" aria-label="Related work and services">
+        <small>Bretta services</small>
+        @for (service of services; track service.slug) {
+          <a [href]="'/' + service.slug">{{ service.title }} ↗</a>
+        }
+      </nav>
+      <div class="grid-work">
+        @for (item of related; track item.id) {
+          <bretta-project-card [attr.data-project]="item.id" [project]="item" />
+        }
+      </div>
+    }
+    <section class="custom">
+      <small>Other ways to work together</small>
+      <h2>Something more specific?</h2>
+      <p>
+        Bring a difficult handoff, a spreadsheet you keep rebuilding or a process you want to learn.
+        We can design a solution or work through it together.
+      </p>
+      <div class="actions">
+        <button class="button" #custom (click)="ask(custom, 'custom-concept')">
+          Request a custom solution
+        </button>
+        <button class="button" #learn (click)="ask(learn, 'education-mentoring')">
+          Education and mentoring
+        </button>
+      </div>
+    </section>
+    <section id="contact" #ending class="outro">
+      <h2>Tell me about your project.</h2>
+      <button class="button" #trigger aria-haspopup="dialog" (click)="contact.open(trigger)">
+        Request a callback ↗
+      </button>
+    </section>
+  </div>
+  <bretta-contact-dialog #contact [reading]="true" />
+</article>

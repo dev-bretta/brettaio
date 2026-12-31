@@ -1,3 +1,4 @@
+import { commercialEnabled } from '../work/work.links';
 import { londonLinks } from '../../site/london-links';
 import type { ServicePage } from '../../site/service-pages';
 import { ActivatedRoute } from '@angular/router';
@@ -38,7 +39,7 @@ export class Home {
     | ServicePage
     | undefined;
 
-  protected readonly links = londonLinks(this.page?.slug);
+  protected readonly links = commercialEnabled ? [] : londonLinks(this.page?.slug);
   constructor() {
     applyHomeHead(this.page);
   }

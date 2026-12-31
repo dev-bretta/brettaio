@@ -31,7 +31,7 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css", "src/review.css"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
@@ -64,6 +64,17 @@
               "outputHashing": "all"
             },
             "development": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/pages/work/work.catalogue.ts",
+                  "with": "src/app/pages/work/work.local.ts"
+                }
+              ],
+              "assets": [
+                { "glob": "**/*", "input": "public", "ignore": ["service-data/**"] },
+                { "glob": "*.{webp,mp4,webm}", "input": ".generated/work-media", "output": "work-media",
+                  "ignore": ["highlands*.webp","overview*.webp","patio*.webp","wings*.webp","drive*.webp","finish*.webp","nachos*.webp","drinks*.webp","burger*.webp","fish*.webp"] }
+              ],
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

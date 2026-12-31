@@ -19,13 +19,7 @@ import type {
   RestaurantPageCopy,
   RestaurantSiteInput,
 } from '../../data/restaurant-site-input';
-import { jimbosPub } from '../../data/restaurants/jimbos-pub';
-import { scoresOriginalSportsGrill } from '../../data/restaurants/scores-original-sports-grill';
-
-const RESTAURANT_PAGES: Record<string, RestaurantSiteInput> = {
-  [jimbosPub.slug]: jimbosPub,
-  [scoresOriginalSportsGrill.slug]: scoresOriginalSportsGrill,
-};
+import { restaurantPages } from '../../data/restaurant-pages';
 
 const DEFAULT_PAGE_COPY: Required<RestaurantPageCopy> = {
   locationLabel: 'Restaurant in London, Ontario',
@@ -900,7 +894,7 @@ export class Restaurant {
   );
 
   protected readonly restaurant = computed(
-    () => RESTAURANT_PAGES[this.slug()] ?? null,
+    () => restaurantPages.get(this.slug()) ?? null,
   );
   protected readonly pageCopy = computed<Required<RestaurantPageCopy>>(() => ({
     ...DEFAULT_PAGE_COPY,

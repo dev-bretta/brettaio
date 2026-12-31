@@ -1,8 +1,17 @@
-import { Component, computed, inject } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  afterNextRender,
+  ViewContainerRef,
+  DestroyRef,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 
+import { commercialEnabled } from './pages/work/work.links';
+import { catalogue } from './pages/work/work.catalogue';
 import { Header } from './components/header/header';
 import { Footer } from './components/footer/footer';
 import { CtaDock, CtaDockAction } from './components/cta-dock/cta-dock';
@@ -14,14 +23,14 @@ import { AnalyticsService } from './core/analytics/analytics.service';
   imports: [RouterOutlet, Header, Footer, CtaDock, BackToTop],
   template: `
     @if (showBrettaChrome()) {
-      <bretta-header />
+      <bretta-header [path]="currentPath()" />
     }
 
     <main class="relative z-0 min-h-screen bg-black text-white">
       <router-outlet />
     </main>
 
-    @if (showBrettaChrome()) {
+    @if (showBrettaChrome() && !restaurant()) {
       <div class="md:hidden">
         <bretta-cta-dock
           [emailHref]="dockEmailHref"
@@ -41,9 +50,20 @@ import { AnalyticsService } from './core/analytics/analytics.service';
   styles: [],
 })
 export class App {
+  constructor() {
+    const view = inject(ViewContainerRef);
+    const destroy = inject(DestroyRef);
+    afterNextRender(async () => {
+      // The initial NavigationEnd may still be pending during hydration.
+      if (catalogue.loadPricing && this.hasChrome(window.location.pathname)) {
+        const component = await catalogue.loadPricing();
+        if (!destroy.destroyed) view.createComponent(component);
+      }
+    });
+  }
   private readonly analytics = inject(AnalyticsService);
   private readonly router = inject(Router);
-  private readonly currentPath = toSignal(
+  protected readonly currentPath = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       map((event) => event.urlAfterRedirects),
@@ -55,9 +75,12 @@ export class App {
   protected readonly dockEmailHref = this.buildEmailHref();
   protected readonly dockSmsHref = this.buildSmsHref();
   protected readonly dockCallHref = 'tel:+15195214260';
-  protected readonly showBrettaChrome = computed(
-    () => !this.currentPath().startsWith('/restaurants/'),
-  );
+  protected readonly restaurant = computed(() => this.currentPath().startsWith('/restaurants/'));
+  private hasChrome(path: string) {
+    if (commercialEnabled && path.startsWith('/restaurants/')) return true;
+    return !/^\/(restaurants\/|review(?:[?#]|$))/.test(path);
+  }
+  protected readonly showBrettaChrome = computed(() => this.hasChrome(this.currentPath()));
 
   protected handleDockAction(action: CtaDockAction): void {
     switch (action) {
@@ -105,16 +128,14 @@ export class App {
         'Timeline:',
         '',
         'Best,',
-      ].join('\n')
+      ].join('\n'),
     );
 
     return `mailto:etc@bretta.io?subject=${subject}&body=${body}`;
   }
 
   private buildSmsHref(): string {
-    const body = encodeURIComponent(
-      'Hi Bretta, would love to chat shop about my online presence'
-    );
+    const body = encodeURIComponent('Hi Bretta, would love to chat shop about my online presence');
 
     return `sms:+15195214260?&body=${body}`;
   }

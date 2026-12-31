@@ -1,4 +1,6 @@
 import { isDevMode } from '@angular/core';
+import { restaurantPages } from './app/data/restaurant-pages';
+import { galleryPaths, projectFor, workPaths } from './app/pages/work/work.links';
 import { contactPhone } from './app/site/contact-phone';
 import {configuration,verifyContact} from './contact-verification';
 import {
@@ -501,6 +503,29 @@ app.post('/api/contact', async (req, res) => {
       fields[key] = page[key];
     }
   }
+  const selected = getStringField(body, 'example_project', 100);
+  const work = projectFor(selected) ? '/work/' + selected : getStringField(body, 'workPath', 120);
+  if (workPaths.includes(work)) {
+    fields['workPath'] = work;
+    const project = projectFor(work.slice('/work/'.length));
+    if (project) {
+      fields['originatingProject'] = project.id;
+      fields['projectIndustry'] = project.industry;
+      fields['projectService'] = project.service;
+      fields['projectMarket'] = project.market;
+    }
+  }
+  const tier = getStringField(body, 'pricingTier', 20);
+  if (['essential', 'growth', 'enterprise'].includes(tier)) fields['pricingTier'] = tier;
+  // Demo selections are visitor context, distinct from the verified commercial landing record.
+  const conversion = getStringField(body,'conversionEntry',24);
+  if(['plan','navigation','custom','inline','final-scroll','contact','pricing-continue'].includes(conversion)) fields['conversionEntry']=conversion;
+  if (workPaths.length) {
+    for(const key of ['example_keyword','example_location','example_variation','example_project']){
+      const value = getStringField(body,key,100);
+      if (/^[a-zA-Z0-9 ,.-]+$/.test(value)) fields[key]=value;
+    }
+  }
   const experience = getStringField(body, 'experience');
   if (['connection', 'gratitude', 'kindness', 'presence', 'systems-belonging'].includes(experience)) {
     fields['experience'] = experience;
@@ -626,11 +651,10 @@ app.get('/api/commercial/:slug', (req, res) => {
   return res.json(page);
 });
 
-// A standalone, non-indexed Search Console pilot. Keep it outside both
-// published sitemap indexes and robots.txt during the controlled experiment.
+// Keep the standalone pilot available alongside the primary and legacy maps.
 app.get('/sitemap-google-pilot.xml', (_req, res) => {
   res.set('Cache-Control', 'public, max-age=300, must-revalidate');
-  res.type('application/xml').sendFile(join(browserDistFolder, 'sitemap-google-pilot.xml'));
+  res.type('application/xml').sendFile('sitemap-google-pilot.xml', {root:browserDistFolder});
 });
 
 // Root-level Google sitemap URLs share the organisational files. A child
@@ -639,7 +663,7 @@ app.get(/^\/sitemap-([a-z0-9-]+)\.xml$/, (req, res, next) => {
   const pair = req.params[0];
   if (!isSitemapPair(pair)) return next();
   res.set('Cache-Control', 'public, max-age=300, must-revalidate');
-  res.sendFile(join(browserDistFolder, 'sitemaps', pair + '.xml'));
+  res.type('application/xml').sendFile(pair + '.xml', { root:join(browserDistFolder, 'sitemaps') });
 });
 
 app.use(
@@ -661,7 +685,9 @@ app.use(
 
 app.use((req, res, next) => {
   const path = req.path.replace(/\/$/, '');
-  if (path && path !== '/thank-you' && !/^\/restaurants\/[^/]+$/.test(path) && !lookup(path.slice(1))) {
+  if (path && path !== '/thank-you' && !workPaths.includes(path) && !galleryPaths.includes(path.slice(1)) &&
+      !(path.startsWith('/restaurants/') && restaurantPages.has(path.slice('/restaurants/'.length))) &&
+      !lookup(path.slice(1))) {
     // Current routes always win. A target must itself be a live commercial
     // record, never a second redirect or a URL supplied in the request.
     const target = legacyDestinations.get(path);
