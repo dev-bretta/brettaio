@@ -1,21 +1,9 @@
 import editorial from './london-web.json';
 
 export const flagship = editorial.slug;
-export const seo = 'local-seo-london-ontario';
-export const automation = 'affordable-workflow-automation-london-ontario';
-const website = { href: '/' + flagship, label: 'London website costs' };
-export function londonLinks(slug?: string) {
-  switch (slug) {
-    case flagship:
-      return [
-        { href: '/' + seo, label: 'Local SEO' },
-        { href: '/' + automation, label: 'Automating follow-up' },
-      ];
-    case undefined:
-    case seo:
-    case automation:
-      return [website];
-    default:
-      return [];
-  }
+
+// Commercial routes remain discoverable by sitemap and direct entry. Brand navigation no longer
+// provides a crawl path to individual markets. Local previews still import this helper.
+export function londonLinks(_slug?: string): { href: string; label: string }[] {
+  return [];
 }

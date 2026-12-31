@@ -101,7 +101,7 @@ export class ContactDialog {
     if (commercialEnabled && trigger) {
       if (!['plan', 'custom'].includes(this.flow.entryPoint))
         this.flow.entryPoint = trigger.closest('bretta-header') ? 'navigation' : 'inline';
-      this.flow.motion.launch('contact', () => this.settle(trigger));
+      this.flow.motion.launch('contact', () => this.settle(trigger), trigger);
       return;
     }
     if (commercialEnabled) this.flow.entryPoint = 'final-scroll';
@@ -177,7 +177,7 @@ export class ContactDialog {
     this.panel().nativeElement.close();
     this.flow.contactDismissed();
     this.flow.entryPoint = 'contact';
-    this.flow.project.set(null);
+    if (!this.panel().nativeElement.closest('bretta-work')) this.flow.project.set(null);
     if (
       commercialEnabled ||
       !closeButton ||

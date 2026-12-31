@@ -80,7 +80,7 @@ require(len(aliases) == len(leaves) and all('/' not in a for a in aliases),
 require(len(seen) == 50000 and len(leaves) == 500 and len(files) == 522, 'Wrong inventory')
 primary = ['sitemap-core.xml', *[f'sitemap-commercial-{i:02d}.xml' for i in range(1, 6)]]
 require(entries('sitemap-google.xml', primary, True) == primary, 'Primary index order')
-entries(primary[0], [''])
+entries(primary[0], ['', 'work/bretta-io'])
 combined = set()
 for i, filename in enumerate(primary[1:]):
     expected = [f'{pair}-{mid}-ontario' for pair in list(inv.pairs)[100*i:100*(i+1)]

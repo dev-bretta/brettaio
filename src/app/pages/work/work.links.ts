@@ -16,13 +16,3 @@ export const workRoutes = workPaths.map((path) => ({
   data: { workPath: path },
   loadComponent: content.loadComponent,
 }));
-export const servicesFor = (project: Project) =>
-  content.services.filter((s) => s.project === project.id);
-
-export function selectedWork(path: string) {
-  if (!workPaths.length) return;
-  if (path === '/') return { path: '/work', label: 'Selected Work' };
-  const link = content.services.find((s) => '/' + s.slug === path.replace(/\/$/, ''));
-  const project = link && projectFor(link.project);
-  return project && { path: workPath(project), label: project.label };
-}

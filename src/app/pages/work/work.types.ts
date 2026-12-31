@@ -1,4 +1,4 @@
-export type Industry = 'construction' | 'hospitality';
+export type Industry = 'technology' | 'construction' | 'hospitality';
 export type ServiceId =
   | 'web-development'
   | 'web-application-development'
@@ -8,6 +8,7 @@ export type ServiceId =
   | 'lead-generation'
   | 'website-redesign';
 export type WorkId =
+  | 'bretta-io'
   | 'enzo-concrete'
   | 'browning-build-group'
   | 'jimbos-pub'
